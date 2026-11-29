@@ -90,6 +90,60 @@ const PROJECTS = [
 const VALID_ROUTES = ['work', 'projects', 'experience', 'about'];
 
 document.addEventListener('DOMContentLoaded', () => {
+  // Theme Switcher (persists manual choice, follows OS prefers-color-scheme otherwise)
+  const themeToggle = document.getElementById('themeToggle');
+  const themeLabel = document.getElementById('themeLabel');
+  const themeColorMeta = document.getElementById('themeColorMeta');
+
+  function applyTheme(theme, persist = false) {
+    const safeTheme = theme === 'light' ? 'light' : 'dark';
+    document.documentElement.setAttribute('data-theme', safeTheme);
+    if (themeColorMeta) {
+      themeColorMeta.setAttribute('content', safeTheme === 'light' ? '#f4f6fa' : '#0b0d12');
+    }
+    if (themeToggle) {
+      const isLight = safeTheme === 'light';
+      themeToggle.setAttribute('aria-pressed', String(isLight));
+      themeToggle.setAttribute('aria-label', isLight ? 'Switch to dark mode' : 'Switch to light mode');
+    }
+    if (themeLabel) {
+      themeLabel.textContent = safeTheme === 'light' ? 'Dark' : 'Light';
+    }
+    if (persist) {
+      try {
+        localStorage.setItem('portfolio-theme', safeTheme);
+      } catch {
+        // Ignore storage restrictions
+      }
+    }
+  }
+
+  const initialTheme = document.documentElement.getAttribute('data-theme') || 'dark';
+  applyTheme(initialTheme, false);
+
+  if (themeToggle) {
+    themeToggle.addEventListener('click', () => {
+      const current = document.documentElement.getAttribute('data-theme') === 'light' ? 'light' : 'dark';
+      applyTheme(current === 'light' ? 'dark' : 'light', true);
+    });
+  }
+
+  if (window.matchMedia) {
+    const mq = window.matchMedia('(prefers-color-scheme: light)');
+    const handleSystemTheme = (e) => {
+      try {
+        if (!localStorage.getItem('portfolio-theme')) {
+          applyTheme(e.matches ? 'light' : 'dark', false);
+        }
+      } catch {
+        applyTheme(e.matches ? 'light' : 'dark', false);
+      }
+    };
+    if (mq.addEventListener) {
+      mq.addEventListener('change', handleSystemTheme);
+    }
+  }
+
   // Upwork-safe mode: hide direct email/phone/WhatsApp links via ?source=upwork or ?upwork=1
   const params = new URLSearchParams(window.location.search);
   const isUpworkSafe =

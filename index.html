@@ -13,10 +13,24 @@
       content="Marwan El-Sawy, Software Engineer, Full-Stack Developer, React, TypeScript, Next.js, Node.js, PostgreSQL, Google Gemini AI, Auto-Care AI, Deskly, Billy's Belly, Mario Logic, Portfolio"
     />
     <meta name="author" content="Marwan El-Sawy" />
-    <meta name="theme-color" content="#0b0d12" />
+    <meta name="theme-color" content="#0b0d12" id="themeColorMeta" />
     <meta name="apple-mobile-web-app-capable" content="yes" />
     <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
     <meta name="robots" content="index, follow" />
+    <script>
+      (function () {
+        try {
+          var saved = localStorage.getItem('portfolio-theme');
+          var prefersLight = window.matchMedia && window.matchMedia('(prefers-color-scheme: light)').matches;
+          var theme = saved === 'light' || saved === 'dark' ? saved : (prefersLight ? 'light' : 'dark');
+          document.documentElement.setAttribute('data-theme', theme);
+          var meta = document.getElementById('themeColorMeta');
+          if (meta) meta.setAttribute('content', theme === 'light' ? '#f4f6fa' : '#0b0d12');
+        } catch (e) {
+          document.documentElement.setAttribute('data-theme', 'dark');
+        }
+      })();
+    </script>
     <meta property="og:title" content="Marwan El-Sawy — Software Engineer | Full-Stack &amp; Generative AI" />
     <meta
       property="og:description"
@@ -49,8 +63,25 @@
         <div class="topbar-actions">
           <p class="availability">
             <span class="status-dot" aria-hidden="true"></span>
-            Available for freelance &amp; full-time roles
+            Available for work
           </p>
+          <button
+            class="theme-toggle"
+            id="themeToggle"
+            type="button"
+            aria-label="Switch to light mode"
+            aria-pressed="false"
+            title="Toggle light / dark mode"
+          >
+            <svg class="theme-icon icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <circle cx="12" cy="12" r="4"/>
+              <path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/>
+            </svg>
+            <svg class="theme-icon icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/>
+            </svg>
+            <span class="theme-label" id="themeLabel">Light</span>
+          </button>
           <a
             class="contact-btn"
             href="https://github.com/AAST1M"
