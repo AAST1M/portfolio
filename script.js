@@ -1,4 +1,4 @@
-// Portfolio Interactive Script — Marwan El-Sawy
+// Marwan El-Sawy — Interactive Terminal & Orbital Portfolio
 
 const ASSETS = {
   autocare: new URL('./assets/autocare-showcase.webp', import.meta.url).href,
@@ -11,18 +11,25 @@ const ASSETS = {
 const PROJECTS = [
   {
     id: 'auto-care-ai',
+    domain: 'ai',
+    year: '2026',
     title: 'Auto-Care AI Platform',
-    category: 'Full-Stack + Multimodal AI',
-    role: 'Full-Stack Architect & Graduation Team Lead',
+    titleAr: 'منصة Auto-Care AI',
+    category: 'AI & Real-Time',
+    categoryAr: 'ذكاء اصطناعي ووقت حقيقي',
+    role: 'Full-Stack Architect & Graduation Team Lead (~95% built)',
+    roleAr: 'مهندس Full-Stack وقائد فريق التخرج (بنيت ~95% من المنصة)',
     image: ASSETS.autocare,
     gallery: [ASSETS.autocare, ASSETS.autocareDashboards],
     description:
-      'Real-time roadside assistance platform connecting stranded drivers with tow trucks and workshops, featuring Google Gemini multimodal vehicle diagnostics and live Socket.IO GPS dispatch.',
+      'Real-time roadside assistance platform connecting stranded drivers with tow trucks and workshops, featuring Google Gemini multimodal vehicle diagnostics and Socket.IO live GPS dispatch.',
+    descriptionAr:
+      'منصة إنقاذ طرق في الوقت الحقيقي تربط السائقين بالونش ومراكز الصيانة، بتشخيص أعطال متعدد الوسائط عبر Google Gemini وتتبع GPS لحظي عبر Socket.IO.',
     highlights: [
-      'Architected and built ~95% of the decoupled monorepo across React/TypeScript/Vite frontend, Node.js/Express/Prisma backend, PostgreSQL 16, and Redis.',
-      'Built 4 role-specific dashboards (Car Owner, Winch Driver, Workshop Manager, Admin) packaged for Android via Capacitor.',
-      'Integrated Google Gemini multimodal AI to analyze uploaded vehicle photos and audio into structured fault reports and severity ratings.',
-      'Implemented real-time geolocation dispatch with Socket.IO, JWT auth with mutex locks, Docker deployment, and automated Playwright E2E tests.',
+      'Architected and built ~95% of the decoupled monorepo across React 19, TypeScript, Vite, Node.js, Express, Prisma, PostgreSQL 16, and Redis.',
+      'Delivered 4 role-specific dashboards (Car Owner, Winch Driver, Workshop Manager, Admin) packaged for Android via Capacitor.',
+      'Integrated Google Gemini multimodal AI to turn uploaded vehicle photos and audio clips into structured fault reports and severity scores.',
+      'Protected concurrent driver job claims with atomic PostgreSQL transactions, Redis mutex locks, JWT RBAC, Docker, and Playwright E2E tests.',
     ],
     repo: 'https://github.com/AAST1M/auto-CARe',
     liveUrl: null,
@@ -30,121 +37,293 @@ const PROJECTS = [
   },
   {
     id: 'billys-belly',
+    domain: 'ecommerce',
+    year: '2026',
     title: "Billy's Belly Egypt",
-    category: 'Live Production E-Commerce',
+    titleAr: "متجر Billy's Belly مصر",
+    category: 'Live E-Commerce',
+    categoryAr: 'تجارة إلكترونية حية',
     role: 'Frontend & Ordering Integration Developer',
+    roleAr: 'مطور واجهات وربط أنظمة الطلبات الحية',
     image: ASSETS.billysBelly,
     gallery: [ASSETS.billysBelly],
     description:
-      "Live online ordering and customer loyalty storefront for Billy's Belly, a Nashville fried chicken brand in Egypt—built with Next.js and React integrated with the Prepits ordering REST API.",
+      "Live commercial online ordering and loyalty storefront for Billy's Belly in Egypt, built with Next.js (Pages Router) and React connected to the Prepits REST API.",
+    descriptionAr:
+      "موقع طلبات أونلاين ونظام ولاء حي لمطعم Billy's Belly في مصر، مبني بـ Next.js وReact ومربوط بواجهة برمجية حية (Prepits REST API).",
     highlights: [
-      'Delivered multi-branch dynamic menus, real-time item stock states, live search, list/grid views, and dynamic item and cart routes.',
-      'Supported 4 fulfillment workflows (Delivery, Car Pick-up, Pick-up, and Dine-in) with branch-specific pricing.',
-      'Built full English / Arabic bilingual UI alongside the BB Coins tiered loyalty rewards tracker (2,100 to 14,900 points).',
-      'Integrated Prepits REST API endpoints, GlitchTip error monitoring, and Meta Pixel conversion tracking.',
+      'Shipped multi-branch dynamic menus, live item stock availability, instant search, grid/list views, and branch-aware cart pricing.',
+      'Supported 4 fulfillment modes (Delivery, Car Pick-up, Pick-up, and Dine-in) in production.',
+      'Built full English and Arabic bilingual UI alongside the BB Coins tiered rewards tracker (2,100 to 14,900 points).',
+      'Integrated Prepits REST API, GlitchTip error tracking, and Meta Pixel conversion events.',
     ],
     repo: null,
     liveUrl: 'https://www.billysbellyeg.com',
-    tags: ['Next.js', 'React', 'REST API', 'CSS Modules', 'Bilingual EN/AR', 'E-Commerce', 'Meta Pixel'],
+    tags: ['Next.js', 'React', 'REST API', 'Bilingual EN/AR', 'E-Commerce', 'GlitchTip', 'Meta Pixel'],
   },
   {
     id: 'deskly-helpdesk',
+    domain: 'saas',
+    year: '2026',
     title: 'Deskly — HelpDesk Lite',
-    category: 'Enterprise SaaS Monorepo',
+    titleAr: 'Deskly — نظام تذاكر الدعم',
+    category: 'SaaS Monorepo',
+    categoryAr: 'نظام SaaS متكامل',
     role: 'Full-Stack Software Engineer',
+    roleAr: 'مهندس برمجيات Full-Stack',
     image: ASSETS.deskly,
     gallery: [ASSETS.deskly],
     description:
-      'Enterprise-grade support ticketing monorepo featuring a strict finite state machine, 0–100 SLA ticket health scoring, a 5-column live Kanban board, and BullMQ + Redis background workers.',
+      'TypeScript support ticketing monorepo with a strict finite state machine, 0-100 SLA health scoring, 5-column live Kanban board, and BullMQ + Redis cron workers.',
+    descriptionAr:
+      'نظام تذاكر دعم فني مبني بـ TypeScript Monorepo مع آلة حالات صارمة (409 Conflict)، تقييم SLA من 0 لـ 100، لوحة Kanban لحظية، وعمال BullMQ.',
     highlights: [
-      'Structured as a clean TypeScript monorepo across apps/web, apps/api, apps/worker, and packages/shared for end-to-end type safety.',
-      'Engineered deterministic ticket lifecycle transitions with 409 Conflict guards, heuristic intake classification, and zero-login /status/:publicToken tracking.',
-      'Built React 18, TypeScript, Tailwind CSS, and Recharts analytics dashboards synchronized live via Socket.IO.',
-      'Secured with Argon2 + JWT authentication and containerized with Docker Compose, Prisma ORM, and BullMQ SLA cron workers.',
+      'Organized as a strict TypeScript monorepo (apps/web, apps/api, apps/worker, packages/shared) for shared end-to-end types.',
+      'Enforced deterministic ticket lifecycle transitions with 409 Conflict guards, heuristic intake triage, and zero-login /status/:publicToken links.',
+      'Built React 18, Tailwind CSS, and Recharts analytics synchronized live over Socket.IO.',
+      'Secured with Argon2 + JWT auth and containerized with Docker Compose, Prisma, PostgreSQL, and BullMQ SLA workers.',
     ],
     repo: 'https://github.com/AAST1M/deskly-helpdesk-lite',
     liveUrl: null,
-    tags: ['React 18', 'TypeScript', 'Tailwind CSS', 'Node.js', 'Express', 'Prisma', 'BullMQ', 'Redis', 'Socket.IO', 'Docker'],
+    tags: ['React 18', 'TypeScript', 'Tailwind CSS', 'Node.js', 'Express', 'Prisma', 'PostgreSQL', 'BullMQ', 'Redis', 'Socket.IO', 'Docker'],
   },
   {
     id: 'mario-logic',
+    domain: 'tools',
+    year: '2025',
     title: 'Mario Logic & Algo Pro',
-    category: 'Interactive Engineering Tool',
+    titleAr: 'Mario Logic & Algo Pro',
+    category: 'Engineering Tool',
+    categoryAr: 'أداة هندسية تفاعلية',
     role: 'Frontend & Algorithms Engineer',
+    roleAr: 'مهندس واجهات وخوارزميات',
     image: ASSETS.marioLogic,
     gallery: [ASSETS.marioLogic],
     description:
-      'Browser-based HTML5 Canvas 2D digital logic circuit simulator with real-time signal propagation, custom DIP IC packaging, automated Quine-McCluskey K-Map solver, and printable PDF spec exports.',
+      'Browser-based HTML5 Canvas 2D digital logic circuit simulator with real-time signal propagation, custom DIP ICs, automated Quine-McCluskey K-Map solver, and PDF exports.',
+    descriptionAr:
+      'محاكي دوائر منطقية تفاعلي على HTML5 Canvas 2D مع انتشار إشارات لحظي، شرائح DIP مخصصة، محلل خرائط كارنو بـ Quine-McCluskey، وتصدير PDF.',
     highlights: [
-      'Implemented live circuit simulation on HTML5 Canvas 2D with reusable custom DIP integrated circuit packaging and timing waveform diagrams.',
-      'Built an automated 2-, 3-, and 4-variable Karnaugh Map minimizer using the Quine-McCluskey algorithm plus a boolean algebra parser and truth table matrix generator.',
-      'Added multi-format export pipelines for printable PDF spec sheets, PNG schematics, CSV truth tables, and JSON circuit saves.',
-      'Verified core boolean and solver correctness with 21/21 passing automated unit tests using the Node.js Test Runner.',
+      'Engineered live gate-level simulation on HTML5 Canvas 2D with reusable custom DIP IC packaging and timing waveform plots.',
+      'Implemented an automated 2-, 3-, and 4-variable Karnaugh Map minimizer using Quine-McCluskey plus a boolean parser and truth table generator.',
+      'Added multi-format exports for printable PDF spec sheets, PNG schematics, CSV tables, and JSON circuit saves.',
+      'Verified solver and parser accuracy with 21/21 passing automated unit tests via Node.js Test Runner.',
     ],
     repo: 'https://github.com/AAST1M/mario-logic-algo',
     liveUrl: null,
-    tags: ['JavaScript', 'HTML5 Canvas 2D', 'Quine-McCluskey', 'Boolean Parser', 'PDF / PNG / CSV', 'Node Test Runner'],
+    tags: ['JavaScript', 'HTML5 Canvas 2D', 'Quine-McCluskey', 'Boolean Parser', 'PDF / PNG / CSV', '21/21 Unit Tests'],
   },
 ];
 
-const VALID_ROUTES = ['work', 'projects', 'experience', 'about'];
+const MARQUEE_ROW_1 = [
+  { name: 'TypeScript', icon: 'https://cdn.jsdelivr.net/gh/devicons/devicon/icons/typescript/typescript-original.svg', ring: 'rgba(49,120,198,0.55)', glow: 'rgba(49,120,198,0.45)' },
+  { name: 'React 19', icon: 'https://cdn.jsdelivr.net/gh/devicons/devicon/icons/react/react-original.svg', ring: 'rgba(97,218,251,0.55)', glow: 'rgba(97,218,251,0.45)' },
+  { name: 'Next.js', icon: 'https://cdn.jsdelivr.net/gh/devicons/devicon/icons/nextjs/nextjs-original.svg', invert: true, ring: 'rgba(226,232,240,0.45)', glow: 'rgba(226,232,240,0.3)' },
+  { name: 'JavaScript', icon: 'https://cdn.jsdelivr.net/gh/devicons/devicon/icons/javascript/javascript-original.svg', ring: 'rgba(247,223,30,0.55)', glow: 'rgba(247,223,30,0.4)' },
+  { name: 'Node.js', icon: 'https://cdn.jsdelivr.net/gh/devicons/devicon/icons/nodejs/nodejs-original.svg', ring: 'rgba(104,160,99,0.55)', glow: 'rgba(104,160,99,0.45)' },
+  { name: 'Express', icon: 'https://cdn.jsdelivr.net/gh/devicons/devicon/icons/express/express-original.svg', invert: true, ring: 'rgba(203,213,225,0.4)', glow: 'rgba(203,213,225,0.28)' },
+  { name: 'PostgreSQL', icon: 'https://cdn.jsdelivr.net/gh/devicons/devicon/icons/postgresql/postgresql-original.svg', ring: 'rgba(51,103,145,0.6)', glow: 'rgba(51,103,145,0.5)' },
+  { name: 'Prisma', icon: 'https://cdn.jsdelivr.net/gh/devicons/devicon/icons/prisma/prisma-original.svg', invert: true, ring: 'rgba(42,207,244,0.5)', glow: 'rgba(42,207,244,0.38)' },
+  { name: 'Tailwind CSS', icon: 'https://cdn.jsdelivr.net/gh/devicons/devicon/icons/tailwindcss/tailwindcss-original.svg', ring: 'rgba(56,189,248,0.55)', glow: 'rgba(56,189,248,0.45)' },
+  { name: 'Vite', icon: 'https://cdn.jsdelivr.net/gh/devicons/devicon/icons/vite/vite-original.svg', ring: 'rgba(161,114,243,0.6)', glow: 'rgba(161,114,243,0.48)' },
+];
+
+const MARQUEE_ROW_2 = [
+  {
+    name: 'Google Gemini AI',
+    svg: '<svg viewBox="0 0 24 24" fill="url(#gemOrb)"><defs><linearGradient id="gemOrb" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#2ACFF4"/><stop offset="100%" stop-color="#A172F3"/></linearGradient></defs><path d="M12 2C12 7.5 16.5 12 22 12C16.5 12 12 16.5 12 22C12 16.5 7.5 12 2 12C7.5 12 12 7.5 12 2Z"/></svg>',
+    ring: 'rgba(161,114,243,0.65)',
+    glow: 'rgba(42,207,244,0.5)',
+  },
+  { name: 'Redis', icon: 'https://cdn.jsdelivr.net/gh/devicons/devicon/icons/redis/redis-original.svg', ring: 'rgba(220,56,45,0.55)', glow: 'rgba(220,56,45,0.42)' },
+  { name: 'Socket.IO', icon: 'https://cdn.jsdelivr.net/gh/devicons/devicon/icons/socketio/socketio-original.svg', invert: true, ring: 'rgba(37,228,139,0.55)', glow: 'rgba(37,228,139,0.42)' },
+  { name: 'Docker', icon: 'https://cdn.jsdelivr.net/gh/devicons/devicon/icons/docker/docker-original.svg', ring: 'rgba(36,150,237,0.55)', glow: 'rgba(36,150,237,0.42)' },
+  { name: 'Playwright', icon: 'https://cdn.jsdelivr.net/gh/devicons/devicon/icons/playwright/playwright-original.svg', ring: 'rgba(46,173,51,0.55)', glow: 'rgba(46,173,51,0.45)' },
+  { name: 'Python', icon: 'https://cdn.jsdelivr.net/gh/devicons/devicon/icons/python/python-original.svg', ring: 'rgba(55,118,171,0.55)', glow: 'rgba(255,212,59,0.35)' },
+  { name: 'Java', icon: 'https://cdn.jsdelivr.net/gh/devicons/devicon/icons/java/java-original.svg', ring: 'rgba(237,139,0,0.55)', glow: 'rgba(237,139,0,0.4)' },
+  { name: 'C++', icon: 'https://cdn.jsdelivr.net/gh/devicons/devicon/icons/cplusplus/cplusplus-original.svg', ring: 'rgba(0,89,156,0.55)', glow: 'rgba(0,89,156,0.45)' },
+  { name: 'Azure', icon: 'https://cdn.jsdelivr.net/gh/devicons/devicon/icons/azure/azure-original.svg', ring: 'rgba(0,137,214,0.55)', glow: 'rgba(0,137,214,0.42)' },
+  { name: 'Git', icon: 'https://cdn.jsdelivr.net/gh/devicons/devicon/icons/git/git-original.svg', ring: 'rgba(240,80,50,0.55)', glow: 'rgba(240,80,50,0.4)' },
+];
+
+const I18N = {
+  en: {
+    'brand.name': 'Marwan El-Sawy',
+    'brand.role': 'Full-Stack & AI Engineer',
+    'brand.badge': 'RISING TALENT',
+    'nav.home': 'home',
+    'nav.about': 'about',
+    'nav.projects': 'projects',
+    'nav.experience': 'experience',
+    'nav.contact': 'contact',
+    'nav.runCommand': 'run a command',
+    'hero.firstName': 'Marwan',
+    'hero.lastName': 'El-Sawy',
+    'hero.subtitle': 'Full-Stack & Generative AI Engineer. I turn complex product specs into fast, tested, production software.',
+    'hero.chip1': 'Full-Stack Engineering',
+    'hero.chip2': 'Generative AI',
+    'hero.chip3': 'Systems & Security',
+    'hero.ctaWork': 'view selected work',
+    'hero.ctaContact': 'work with me',
+    'hero.ctaResume': 'credentials / cv',
+    'metrics.m1': 'flagship apps shipped',
+    'metrics.m2': 'Auto-Care AI built as lead',
+    'metrics.m3': 'IBM, ITI & OHSC certs',
+    'metrics.m4': 'automated unit tests passing',
+    'caps.title': 'What I build and how it holds up.',
+    'caps.lead': 'I design relational schemas, ship typed React and Next.js frontends, wire up real-time Node.js backends, and integrate Google Gemini AI into production workflows.',
+    'caps.item1Title': 'Full-stack web & SaaS platforms:',
+    'caps.item1Desc': 'React 19, Next.js, TypeScript, Tailwind CSS, Node.js, Express, Prisma ORM, and PostgreSQL built for maintainability.',
+    'caps.item2Title': 'Multimodal AI & real-time infrastructure:',
+    'caps.item2Desc': 'Google Gemini photo/audio diagnostics, Socket.IO live GPS and Kanban sync, Redis mutex locks, and BullMQ background workers.',
+    'caps.item3Title': 'Security, testing & bilingual UX:',
+    'caps.item3Desc': 'Argon2/JWT RBAC, Playwright E2E test suites, Docker Compose, ITI security fundamentals, and native English/Arabic RTL-LTR interfaces.',
+    'principles.p1Title': 'Own the whole stack',
+    'principles.p1Desc': 'From PostgreSQL schema constraints to mobile PWA ergonomics, I close features end to end so nothing gets lost between frontend and backend handoffs.',
+    'principles.p2Title': 'Guard state before shipping',
+    'principles.p2Desc': 'Finite state machines, 409 Conflict guards, atomic transactions, and Redis locks stop race conditions and corrupt writes before users ever hit them.',
+    'principles.p3Title': 'Test what breaks in production',
+    'principles.p3Desc': 'Playwright end-to-end flows, unit test suites, and requirements-driven debugging mean every pull request ships with proof, not guesswork.',
+    'term.titlePre': 'Choose what to',
+    'term.titleAccent': 'inspect.',
+    'term.sub': 'Run projects, whoami, stack, certs, contact, or help for a direct route to the details.',
+    'work.title': 'Selected work',
+    'work.sub': 'AI workflows, live commercial storefronts, real-time infrastructure, and interactive engineering tools shipped end to end.',
+    'work.allBtn': 'all projects',
+    'whoami.titlePre': 'Engineering discipline and product speed,',
+    'whoami.titleAccent': 'in one seat.',
+    'whoami.p1': 'I am Marwan El-Sawy, a Software Engineering graduate from AASTMT (Smart Village, Giza) and former Full-Stack Development Trainee at Klenka IT Solutions, where HR leadership recognized my delivery on React, Node.js, and PostgreSQL production features.',
+    'whoami.p2': 'Whether leading a 6-person graduation team to ship a multimodal Gemini AI dispatch platform or wiring bilingual live ordering flows for a commercial restaurant brand, I focus on clean architecture, tested edge cases, and code teams can scale after handoff.',
+    'whoami.cta': 'how I work',
+    'whoami.ctaExp': 'experience & 8 certs',
+    'cta.titlePre': 'Building a web app or AI product?',
+    'cta.titleAccent': "Let's ship it cleanly.",
+    'cta.copy': 'Available for full-stack TypeScript builds, Next.js storefronts, SaaS backends, and Google Gemini AI integrations.',
+    'cta.btnStart': 'start a conversation',
+    'cta.upworkBtn': 'Message me on Upwork',
+    'about.h1Pre': 'Full-stack depth,',
+    'about.h1Accent': 'shipped with proof.',
+    'about.story1': "I'm Marwan El-Sawy, a Software Engineering graduate from the Arab Academy for Science, Technology & Maritime Transport (AASTMT, Smart Village, Giza, Egypt). I build full-stack web applications, real-time systems, and Generative AI features using React, Next.js, TypeScript, Node.js, and PostgreSQL.",
+    'about.story2': 'At Klenka IT Solutions, I worked inside a live React.js, Node.js, and PostgreSQL codebase, designing schemas, integrating REST APIs, and closing cross-stack bugs against formal specs. For my graduation project, Auto-Care AI, I led a 6-person team and built roughly 95% of the full-stack, mobile, real-time GPS dispatch, and Google Gemini diagnostic platform.',
+    'about.d1Title': 'Multimodal AI & WebSockets',
+    'about.d1Desc': 'Google Gemini vision/audio analysis piped into structured JSON reports, paired with Socket.IO live dispatch and Redis concurrency locks.',
+    'about.d2Title': 'Live Commercial Storefronts',
+    'about.d2Desc': 'Bilingual EN/AR Next.js ordering experiences integrated with live restaurant REST APIs, multi-branch menus, loyalty tiers, and conversion tracking.',
+    'about.d3Title': 'Type-Safe Backend Architecture',
+    'about.d3Desc': 'Shared-package TypeScript monorepos, Prisma/PostgreSQL models, strict finite state machines, BullMQ cron workers, and Docker Compose setups.',
+    'about.d4Title': 'Automated Testing & Hardening',
+    'about.d4Desc': 'Playwright E2E tests, Node.js test suites, Argon2/JWT authentication, rate limiting, and verified ITI Network Security & Ethical Hacking training.',
+    'projects.h1Pre': "Products I've",
+    'projects.h1Accent': 'shipped.',
+    'projects.sub': 'Every project below has real architecture, live commercial traffic, or verified automated tests. Click any card to inspect the full case study.',
+    'projects.fAll': 'All (4)',
+    'exp.h1Pre': 'Experience, education &',
+    'exp.h1Accent': '8 verified certs.',
+    'contact.h1Pre': "Let's build something that",
+    'contact.h1Accent': 'ships.',
+    'contact.sub': "Startups, founders, and engineering teams: if you need a full-stack web app, SaaS feature, or Gemini AI workflow built cleanly, let's talk.",
+    'contact.sendGmail': 'send via email',
+    'contact.copyEmail': 'copy email',
+    'footer.status': 'available — freelance · full-time · MVP builds',
+  },
+  ar: {
+    'brand.name': 'مروان الصاوي',
+    'brand.role': 'مهندس Full-Stack وذكاء اصطناعي',
+    'brand.badge': 'RISING TALENT',
+    'nav.home': 'الرئيسية',
+    'nav.about': 'عني',
+    'nav.projects': 'المشاريع',
+    'nav.experience': 'الخبرات',
+    'nav.contact': 'تواصل',
+    'nav.runCommand': 'تشغيل أمر',
+    'hero.firstName': 'مروان',
+    'hero.lastName': 'الصاوي',
+    'hero.subtitle': 'مهندس برمجيات Full-Stack وذكاء اصطناعي توليدي. أحوّل متطلبات المنتج المعقدة لأنظمة سريعة، مختبرة، وجاهزة للإنتاج.',
+    'hero.chip1': 'تطوير Full-Stack',
+    'hero.chip2': 'ذكاء اصطناعي توليدي',
+    'hero.chip3': 'أنظمة وأمن سيبراني',
+    'hero.ctaWork': 'تصفح أعمالي',
+    'hero.ctaContact': 'اشتغل معايا',
+    'hero.ctaResume': 'الخبرات والشهادات',
+    'metrics.m1': 'تطبيقات رئيسية منفذة',
+    'metrics.m2': 'نسبة بناء Auto-Care AI كقائد',
+    'metrics.m3': 'شهادات IBM وITI وOHSC',
+    'metrics.m4': 'اختبارات وحدة ناجحة',
+    'caps.title': 'ببني إيه وإزاي بيصمد في الإنتاج.',
+    'caps.lead': 'أصمم قواعد بيانات علائقية نظيفة، وأبني واجهات React وNext.js بـ TypeScript، وأربطها بخوادم Node.js لحظية ودمج Google Gemini AI.',
+    'caps.item1Title': 'منصات ويب وSaaS متكاملة:',
+    'caps.item1Desc': 'React 19 وNext.js وTypeScript وTailwind CSS مع Node.js وExpress وPrisma وPostgreSQL بهيكلة نظيفة.',
+    'caps.item2Title': 'ذكاء اصطناعي متعدد الوسائط وأنظمة لحظية:',
+    'caps.item2Desc': 'تحليل صور وصوت عبر Google Gemini، تتبع GPS ولوحات Kanban عبر Socket.IO، وأقفال Redis وعمال BullMQ.',
+    'caps.item3Title': 'أمان واختبارات وتجربة ثنائية اللغة:',
+    'caps.item3Desc': 'توثيق Argon2/JWT، اختبارات Playwright E2E، Docker Compose، أساسيات أمان ITI، وواجهات عربي/إنجليزي RTL-LTR.',
+    'principles.p1Title': 'مسؤولية الـ Stack بالكامل',
+    'principles.p1Desc': 'من قيود جداول PostgreSQL لحد تجربة الموبايل PWA، بقفّل الميزة من الأول للآخر بدون ثغرات بين الواجهة والسيرفر.',
+    'principles.p2Title': 'حماية الحالة قبل النشر',
+    'principles.p2Desc': 'آلات حالات صارمة (409 Conflict)، معاملات ذرية، وأقفال Redis تمنع تداخل الطلبات وتلف البيانات قبل ما المستخدم يشوفها.',
+    'principles.p3Title': 'اختبار اللي ممكن يبوظ فعلاً',
+    'principles.p3Desc': 'اختبارات Playwright الشاملة واختبارات الوحدة معناها إن كل تعديل بينزل بدليل فعلي مش بالتخمين.',
+    'term.titlePre': 'اختار اللي عايز',
+    'term.titleAccent': 'تفحصه.',
+    'term.sub': 'اكتب projects أو whoami أو stack أو certs أو help للوصول المباشر لأي تفصيلة.',
+    'work.title': 'أعمال مختارة',
+    'work.sub': 'أنظمة ذكاء اصطناعي، متجر إلكتروني تجاري حي، أنظمة SaaS لحظية، وأدوات هندسية تفاعلية.',
+    'work.allBtn': 'كل المشاريع',
+    'whoami.titlePre': 'انضباط هندسي وسرعة تنفيذ،',
+    'whoami.titleAccent': 'في شخص واحد.',
+    'whoami.p1': 'أنا مروان الصاوي، خريج هندسة برمجيات من الأكاديمية العربية (AASTMT - القرية الذكية) ومتدرب Full-Stack سابق في Klenka IT Solutions بتكريم من إدارة الموارد البشرية لأدائي في مشاريع React وNode.js وPostgreSQL.',
+    'whoami.p2': 'سواء في قيادة فريق من 6 مهندسين لبناء منصة Auto-Care AI أو تطوير تجربة طلبات ثنائية اللغة لمطعم تجاري حي، تركيزي دايمًا على كود نظيف قابل للتوسع واختبار الحالات الحرجة.',
+    'whoami.cta': 'طريقة شغلي',
+    'whoami.ctaExp': 'الخبرات و8 شهادات',
+    'cta.titlePre': 'بتبني تطبيق ويب أو ميزة ذكاء اصطناعي؟',
+    'cta.titleAccent': 'خلينا نطلّعها صح.',
+    'cta.copy': 'متاح لمشاريع Full-Stack TypeScript، متاجر Next.js، أنظمة SaaS، ودمج Google Gemini AI.',
+    'cta.btnStart': 'ابدأ محادثة',
+    'cta.upworkBtn': 'راسلني على Upwork',
+    'about.h1Pre': 'عمق هندسي،',
+    'about.h1Accent': 'ونتائج مثبتة.',
+    'about.story1': 'أنا مروان الصاوي، مهندس برمجيات خريج الأكاديمية العربية للعلوم والتكنولوجيا (AASTMT، القرية الذكية، الجيزة). أبني تطبيقات ويب متكاملة، وأنظمة وقت حقيقي، وميزات ذكاء اصطناعي باستخدام React وNext.js وTypeScript وNode.js وPostgreSQL.',
+    'about.story2': 'في Klenka IT Solutions عملت داخل كود فعلي بـ React.js وNode.js وPostgreSQL لتصميم الجداول وربط REST APIs وحل الأخطاء. وفي مشروع تخرجي Auto-Care AI قدت فريقًا من 6 طلاب وبنيت نحو 95% من المنصة بالكامل.',
+    'about.d1Title': 'ذكاء اصطناعي وWebSockets',
+    'about.d1Desc': 'تحليل صور وصوت عبر Google Gemini في تقارير JSON منظمة مع تتبع لحظي عبر Socket.IO وأقفال Redis.',
+    'about.d2Title': 'متاجر إلكترونية حية',
+    'about.d2Desc': 'تجارب طلب أونلاين ثنائية اللغة عربي/إنجليزي بـ Next.js مربوطة بـ REST APIs للفروع ونقاط الولاء.',
+    'about.d3Title': 'هندسة SaaS وMonorepo',
+    'about.d3Desc': 'مشاريع TypeScript Monorepo مع Prisma وPostgreSQL، آلات حالات صارمة، BullMQ، وDocker Compose.',
+    'about.d4Title': 'الاختبار الآلي والأمن السيبراني',
+    'about.d4Desc': 'اختبارات Playwright E2E، توثيق Argon2/JWT، وشهادات موثقة من ITI في أمن الشبكات والاختراق الأخلاقي.',
+    'projects.h1Pre': 'منتجات',
+    'projects.h1Accent': 'بنيتها وشغّلتها.',
+    'projects.sub': 'كل مشروع هنا مبني بهيكلة حقيقية أو مستخدم فعليًا أو مختبر آليًا. اضغط على أي بطاقة لتفاصيل دراسة الحالة.',
+    'projects.fAll': 'الكل (4)',
+    'exp.h1Pre': 'الخبرات، التعليم و',
+    'exp.h1Accent': '8 شهادات موثقة.',
+    'contact.h1Pre': 'خلينا نبني حاجة',
+    'contact.h1Accent': 'تشتغل صح.',
+    'contact.sub': 'للشركات الناشئة وفرق الهندسة: لو محتاج تطبيق ويب، نظام SaaS، أو دمج Gemini AI بكود نظيف، ابعتلي.',
+    'contact.sendGmail': 'إرسال بالإيميل',
+    'contact.copyEmail': 'نسخ الإيميل',
+    'footer.status': 'متاح — فريلانس · دوام كامل · بناء MVP',
+  },
+};
+
+const TYPEWRITER_LINES = {
+  en: [
+    'Full-Stack & Generative AI Engineer shipping React, Next.js, Node.js & PostgreSQL.',
+    'B.Sc. Software Engineering · AASTMT (2026) · Giza, Egypt (UTC+2).',
+    'Shipped Auto-Care AI, Billy\'s Belly Egypt, Deskly & Mario Logic Pro.',
+  ],
+  ar: [
+    'مهندس Full-Stack وذكاء اصطناعي — React وNext.js وNode.js وPostgreSQL.',
+    'بكالوريوس هندسة البرمجيات · الأكاديمية العربية AASTMT · الجيزة، مصر.',
+    'بنيت Auto-Care AI وBilly\'s Belly مصر وDeskly وMario Logic Pro.',
+  ],
+};
+
+const VALID_ROUTES = ['home', 'about', 'projects', 'experience', 'contact'];
 
 document.addEventListener('DOMContentLoaded', () => {
-  // Theme Switcher (persists manual choice, follows OS prefers-color-scheme otherwise)
-  const themeToggle = document.getElementById('themeToggle');
-  const themeLabel = document.getElementById('themeLabel');
-  const themeColorMeta = document.getElementById('themeColorMeta');
-
-  function applyTheme(theme, persist = false) {
-    const safeTheme = theme === 'light' ? 'light' : 'dark';
-    document.documentElement.setAttribute('data-theme', safeTheme);
-    if (themeColorMeta) {
-      themeColorMeta.setAttribute('content', safeTheme === 'light' ? '#f4f6fa' : '#0b0d12');
-    }
-    if (themeToggle) {
-      const isLight = safeTheme === 'light';
-      themeToggle.setAttribute('aria-pressed', String(isLight));
-      themeToggle.setAttribute('aria-label', isLight ? 'Switch to dark mode' : 'Switch to light mode');
-    }
-    if (themeLabel) {
-      themeLabel.textContent = safeTheme === 'light' ? 'Dark' : 'Light';
-    }
-    if (persist) {
-      try {
-        localStorage.setItem('portfolio-theme', safeTheme);
-      } catch {
-        // Ignore storage restrictions
-      }
-    }
-  }
-
-  const initialTheme = document.documentElement.getAttribute('data-theme') || 'dark';
-  applyTheme(initialTheme, false);
-
-  if (themeToggle) {
-    themeToggle.addEventListener('click', () => {
-      const current = document.documentElement.getAttribute('data-theme') === 'light' ? 'light' : 'dark';
-      applyTheme(current === 'light' ? 'dark' : 'light', true);
-    });
-  }
-
-  if (window.matchMedia) {
-    const mq = window.matchMedia('(prefers-color-scheme: light)');
-    const handleSystemTheme = (e) => {
-      try {
-        if (!localStorage.getItem('portfolio-theme')) {
-          applyTheme(e.matches ? 'light' : 'dark', false);
-        }
-      } catch {
-        applyTheme(e.matches ? 'light' : 'dark', false);
-      }
-    };
-    if (mq.addEventListener) {
-      mq.addEventListener('change', handleSystemTheme);
-    }
-  }
-
-  // Upwork-safe mode: hide direct email/phone/WhatsApp links via ?source=upwork or ?upwork=1
+  // ── Upwork-Safe Detection (?source=upwork or ?upwork=1) ─────────────────
   const params = new URLSearchParams(window.location.search);
   const isUpworkSafe =
     params.get('source') === 'upwork' ||
@@ -153,291 +332,665 @@ document.addEventListener('DOMContentLoaded', () => {
 
   if (isUpworkSafe) {
     document.body.classList.add('upwork-safe');
-    const contactCopy = document.getElementById('contactCopy');
-    if (contactCopy) {
-      contactCopy.textContent = 'Explore my repositories on GitHub or reach out directly via Upwork.';
+    const homeCtaCopy = document.getElementById('homeCtaCopy');
+    if (homeCtaCopy) {
+      homeCtaCopy.textContent =
+        'Inspect my repositories on GitHub or message me directly on Upwork (Rising Talent).';
+    }
+    const contactPageSub = document.getElementById('contactPageSub');
+    if (contactPageSub) {
+      contactPageSub.textContent =
+        'Viewing from Upwork: all communication stays on Upwork in full compliance with platform terms.';
     }
   }
 
-  // Navigation & Hash Routing
-  const menuLinks = document.querySelectorAll('.menu-link');
-  const routeTriggers = document.querySelectorAll('[data-route]');
+  // ── State ───────────────────────────────────────────────────────────────
+  let currentLang = document.documentElement.lang === 'ar' ? 'ar' : 'en';
+  let currentFilter = 'all';
+
+  // ── Theme Switcher ──────────────────────────────────────────────────────
+  const themeToggle = document.getElementById('themeToggle');
+  const themeColorMeta = document.getElementById('themeColorMeta');
+
+  function applyTheme(theme, persist = false) {
+    const isDark = theme !== 'light';
+    document.documentElement.classList.toggle('dark', isDark);
+    document.documentElement.setAttribute('data-theme', isDark ? 'dark' : 'light');
+    if (themeColorMeta) {
+      themeColorMeta.setAttribute('content', isDark ? '#07080e' : '#fcfaf8');
+    }
+    if (themeToggle) {
+      themeToggle.setAttribute('aria-pressed', String(!isDark));
+      themeToggle.setAttribute('aria-label', isDark ? 'Switch to light mode' : 'Switch to dark mode');
+    }
+    if (persist) {
+      try {
+        localStorage.setItem('marwan-theme', isDark ? 'dark' : 'light');
+      } catch {
+        // Ignore storage restrictions
+      }
+    }
+  }
+
+  applyTheme(document.documentElement.classList.contains('dark') ? 'dark' : 'light', false);
+  if (themeToggle) {
+    themeToggle.addEventListener('click', () => {
+      const next = document.documentElement.classList.contains('dark') ? 'light' : 'dark';
+      applyTheme(next, true);
+    });
+  }
+
+  // ── Language Switcher (EN / AR RTL) ─────────────────────────────────────
+  const langToggle = document.getElementById('langToggle');
+  const langLabel = document.getElementById('langLabel');
+
+  function applyLanguage(lang, persist = false) {
+    currentLang = lang === 'ar' ? 'ar' : 'en';
+    document.documentElement.lang = currentLang;
+    document.documentElement.dir = currentLang === 'ar' ? 'rtl' : 'ltr';
+    if (langLabel) {
+      langLabel.textContent = currentLang === 'ar' ? 'EN' : 'ع';
+    }
+    const dict = I18N[currentLang];
+    document.querySelectorAll('[data-i18n]').forEach((el) => {
+      const key = el.getAttribute('data-i18n');
+      if (dict[key]) el.textContent = dict[key];
+    });
+    if (isUpworkSafe) {
+      const homeCtaCopy = document.getElementById('homeCtaCopy');
+      if (homeCtaCopy) {
+        homeCtaCopy.textContent =
+          currentLang === 'ar'
+            ? 'استعرض مستودعاتي على GitHub أو راسلني مباشرة عبر حسابي على Upwork.'
+            : 'Inspect my repositories on GitHub or message me directly on Upwork (Rising Talent).';
+      }
+      const contactPageSub = document.getElementById('contactPageSub');
+      if (contactPageSub) {
+        contactPageSub.textContent =
+          currentLang === 'ar'
+            ? 'زائر من Upwork: جميع المراسلات والعقود تتم داخل Upwork التزامًا بسياسة المنصة.'
+            : 'Viewing from Upwork: all communication stays on Upwork in full compliance with platform terms.';
+      }
+    }
+    renderProjects();
+    if (persist) {
+      try {
+        localStorage.setItem('marwan-lang', currentLang);
+      } catch {
+        // Ignore storage restrictions
+      }
+    }
+  }
+
+  if (langToggle) {
+    langToggle.addEventListener('click', () => {
+      applyLanguage(currentLang === 'en' ? 'ar' : 'en', true);
+    });
+  }
+
+  // ── SPA Hash Routing + Mobile Drawer ────────────────────────────────────
+  const navLinks = document.querySelectorAll('.nav-link');
+  const mobileLinks = document.querySelectorAll('.mobile-link');
   const pageViews = document.querySelectorAll('.page-view');
+  const mobileMenuBtn = document.getElementById('mobileMenuBtn');
+  const mobileDrawer = document.getElementById('mobileDrawer');
+
+  function closeMobileMenu() {
+    if (!mobileDrawer || !mobileMenuBtn) return;
+    mobileDrawer.hidden = true;
+    mobileMenuBtn.setAttribute('aria-expanded', 'false');
+  }
+
+  if (mobileMenuBtn && mobileDrawer) {
+    mobileMenuBtn.addEventListener('click', () => {
+      const willOpen = mobileDrawer.hidden;
+      mobileDrawer.hidden = !willOpen;
+      mobileMenuBtn.setAttribute('aria-expanded', String(willOpen));
+    });
+  }
 
   function activateRoute(route, updateHash = true) {
-    const safeRoute = VALID_ROUTES.includes(route) ? route : 'work';
+    const safe = VALID_ROUTES.includes(route) ? route : 'home';
+    navLinks.forEach((l) => l.classList.toggle('active', l.getAttribute('data-route') === safe));
+    mobileLinks.forEach((l) => l.classList.toggle('active', l.getAttribute('data-route') === safe));
+    pageViews.forEach((v) => v.classList.toggle('is-active', v.getAttribute('data-view') === safe));
+    closeMobileMenu();
 
-    menuLinks.forEach((link) => {
-      link.classList.toggle('active', link.getAttribute('data-route') === safeRoute);
-    });
-
-    pageViews.forEach((view) => {
-      view.classList.toggle('is-active', view.getAttribute('data-view') === safeRoute);
-    });
-
-    if (updateHash && window.location.hash !== `#${safeRoute}`) {
-      history.replaceState(null, '', `${window.location.search}#${safeRoute}`);
+    // Ensure reveal elements inside active view appear immediately
+    const activeView = document.querySelector(`.page-view[data-view="${safe}"]`);
+    if (activeView) {
+      activeView.querySelectorAll('.reveal').forEach((el) => el.classList.add('reveal-visible'));
     }
+
+    if (updateHash && window.location.hash !== `#${safe}`) {
+      history.replaceState(null, '', `${window.location.search}#${safe}`);
+    }
+    window.scrollTo({ top: 0, behavior: 'smooth' });
   }
 
-  routeTriggers.forEach((trigger) => {
-    trigger.addEventListener('click', (e) => {
-      const targetRoute = trigger.getAttribute('data-route');
-      if (!targetRoute || !VALID_ROUTES.includes(targetRoute)) return;
+  document.querySelectorAll('[data-route]').forEach((el) => {
+    el.addEventListener('click', (e) => {
+      const target = el.getAttribute('data-route');
+      if (!target || !VALID_ROUTES.includes(target)) return;
       e.preventDefault();
-      activateRoute(targetRoute, true);
-      window.scrollTo({ top: 0, behavior: 'smooth' });
+      activateRoute(target, true);
     });
   });
 
   window.addEventListener('hashchange', () => {
-    const hashRoute = window.location.hash.replace('#', '');
-    if (VALID_ROUTES.includes(hashRoute)) {
-      activateRoute(hashRoute, false);
-    }
+    const h = window.location.hash.replace('#', '');
+    if (VALID_ROUTES.includes(h)) activateRoute(h, false);
   });
 
-  const initialHash = window.location.hash.replace('#', '');
-  activateRoute(VALID_ROUTES.includes(initialHash) ? initialHash : 'work', false);
+  const initialRoute = window.location.hash.replace('#', '');
+  activateRoute(VALID_ROUTES.includes(initialRoute) ? initialRoute : 'home', false);
 
-  // Featured Carousel
-  const carouselTrack = document.getElementById('carouselTrack');
-  const carouselViewport = document.getElementById('carouselViewport');
-  const carouselDots = document.getElementById('carouselDots');
-  const carouselCurrent = document.getElementById('carouselCurrent');
-  const carouselProgressBar = document.getElementById('carouselProgressBar');
-  const carouselRepoBtn = document.getElementById('carouselRepo');
-  const carouselLiveBtn = document.getElementById('carouselLive');
-  const carouselDetailBtn = document.getElementById('carouselDetail');
+  // ── Dual-Row Tech Stack Marquee ─────────────────────────────────────────
+  function buildMarqueeRow(containerId, items) {
+    const el = document.getElementById(containerId);
+    if (!el) return;
+    const doubled = [...items, ...items];
+    el.innerHTML = doubled
+      .map((item) => {
+        const inner = item.svg
+          ? item.svg
+          : `<img src="${item.icon}" alt="${item.name}" class="${item.invert ? 'invert-dark' : ''}" loading="lazy" />`;
+        return `<div class="tech-orb" title="${item.name}" style="--orb-ring:${item.ring};--orb-glow:${item.glow}">${inner}</div>`;
+      })
+      .join('');
+  }
+  buildMarqueeRow('marqueeRow1', MARQUEE_ROW_1);
+  buildMarqueeRow('marqueeRow2', MARQUEE_ROW_2);
 
-  let activeIndex = 0;
+  // ── Projects Renderer + Filter + Case Study Modal ───────────────────────
+  const homeProjectsGrid = document.getElementById('homeProjectsGrid');
+  const allProjectsGrid = document.getElementById('allProjectsGrid');
+  const projectFilters = document.getElementById('projectFilters');
 
-  function renderCarousel() {
-    if (!carouselTrack || !carouselDots) return;
-    carouselTrack.innerHTML = '';
-    carouselDots.innerHTML = '';
+  function makeProjectCard(p) {
+    const isAr = currentLang === 'ar';
+    const title = isAr ? p.titleAr : p.title;
+    const cat = isAr ? p.categoryAr : p.category;
+    const desc = isAr ? p.descriptionAr : p.description;
+    const caseTxt = isAr ? 'عرض دراسة الحالة' : 'View case study';
+    const arrow = isAr ? '&larr;' : '&rarr;';
 
-    PROJECTS.forEach((project, idx) => {
-      const card = document.createElement('article');
-      card.className = `portfolio-card ${idx === activeIndex ? 'is-active' : ''}`;
-      card.setAttribute('tabindex', '0');
-      card.setAttribute('role', 'button');
-      card.setAttribute('aria-label', `${project.title} — ${project.category}`);
+    const card = document.createElement('article');
+    card.className = 'project-card';
+    card.setAttribute('tabindex', '0');
+    card.setAttribute('role', 'button');
+    card.setAttribute('aria-label', `${title} — ${cat}`);
 
-      card.innerHTML = `
-        <img class="card-image" src="${project.image}" alt="${project.title} preview" loading="${idx === 0 ? 'eager' : 'lazy'}" />
-        <div class="card-scrim" aria-hidden="true"></div>
-        <div class="card-content">
-          <span class="card-pill">${project.category}</span>
-          <h2>${project.title}</h2>
-          <p>${project.description}</p>
+    const extLink = p.liveUrl
+      ? `<a class="ext-mini-link" href="${p.liveUrl}" target="_blank" rel="noopener noreferrer" onclick="event.stopPropagation()">live &nearr;</a>`
+      : p.repo
+      ? `<a class="ext-mini-link" href="${p.repo}" target="_blank" rel="noopener noreferrer" onclick="event.stopPropagation()">github &nearr;</a>`
+      : '';
+
+    card.innerHTML = `
+      <div class="project-thumb">
+        <img src="${p.image}" alt="${title} preview" loading="lazy" />
+      </div>
+      <div class="project-card-content">
+        <span class="project-badge">${cat}</span>
+        <h3>${title}</h3>
+        <p>${desc}</p>
+        <div class="project-mini-tags">
+          ${p.tags.slice(0, 5).map((t) => `<span>${t}</span>`).join('')}
         </div>
-      `;
+        <div class="project-card-footer">
+          <span class="case-link">${caseTxt} ${arrow}</span>
+          ${extLink}
+        </div>
+      </div>
+    `;
 
-      card.addEventListener('click', () => {
-        if (idx === activeIndex) {
-          openProjectModal(project);
-        } else {
-          setActiveProject(idx);
-        }
-      });
-
-      card.addEventListener('keydown', (e) => {
-        if (e.key === 'Enter' || e.key === ' ') {
-          e.preventDefault();
-          if (idx === activeIndex) {
-            openProjectModal(project);
-          } else {
-            setActiveProject(idx);
-          }
-        }
-      });
-
-      carouselTrack.appendChild(card);
-
-      const dot = document.createElement('button');
-      dot.type = 'button';
-      dot.className = `carousel-dot ${idx === activeIndex ? 'is-active' : ''}`;
-      dot.setAttribute('aria-label', `Show ${project.title}`);
-      dot.addEventListener('click', () => setActiveProject(idx));
-      carouselDots.appendChild(dot);
+    card.addEventListener('click', () => openProjectModal(p));
+    card.addEventListener('keydown', (e) => {
+      if (e.key === 'Enter' || e.key === ' ') {
+        e.preventDefault();
+        openProjectModal(p);
+      }
     });
-
-    updateCarouselMeta();
+    return card;
   }
 
-  function setActiveProject(idx) {
-    activeIndex = (idx + PROJECTS.length) % PROJECTS.length;
-    renderCarousel();
-  }
-
-  function updateCarouselMeta() {
-    const current = PROJECTS[activeIndex];
-    if (carouselCurrent) {
-      carouselCurrent.textContent = `${activeIndex + 1} / ${PROJECTS.length} — ${current.category}`;
+  function renderProjects() {
+    if (homeProjectsGrid) {
+      homeProjectsGrid.innerHTML = '';
+      PROJECTS.forEach((p) => homeProjectsGrid.appendChild(makeProjectCard(p)));
     }
-    if (carouselProgressBar) {
-      carouselProgressBar.style.width = `${((activeIndex + 1) / PROJECTS.length) * 100}%`;
-    }
-    if (carouselRepoBtn) {
-      if (current.repo) {
-        carouselRepoBtn.href = current.repo;
-        carouselRepoBtn.removeAttribute('hidden');
-      } else {
-        carouselRepoBtn.setAttribute('hidden', 'true');
-      }
-    }
-    if (carouselLiveBtn) {
-      if (current.liveUrl) {
-        carouselLiveBtn.href = current.liveUrl;
-        carouselLiveBtn.removeAttribute('hidden');
-      } else {
-        carouselLiveBtn.setAttribute('hidden', 'true');
-      }
+    if (allProjectsGrid) {
+      allProjectsGrid.innerHTML = '';
+      const filtered = currentFilter === 'all' ? PROJECTS : PROJECTS.filter((p) => p.domain === currentFilter);
+      filtered.forEach((p) => allProjectsGrid.appendChild(makeProjectCard(p)));
     }
   }
 
-  const prevBtn = document.querySelector('.nav-prev');
-  const nextBtn = document.querySelector('.nav-next');
-
-  if (prevBtn) prevBtn.addEventListener('click', () => setActiveProject(activeIndex - 1));
-  if (nextBtn) nextBtn.addEventListener('click', () => setActiveProject(activeIndex + 1));
-
-  // Touch swipe on carousel
-  if (carouselViewport) {
-    let touchStartX = 0;
-    carouselViewport.addEventListener(
-      'touchstart',
-      (e) => {
-        touchStartX = e.changedTouches[0].clientX;
-      },
-      { passive: true }
-    );
-    carouselViewport.addEventListener(
-      'touchend',
-      (e) => {
-        const dx = e.changedTouches[0].clientX - touchStartX;
-        if (Math.abs(dx) > 45) {
-          setActiveProject(dx < 0 ? activeIndex + 1 : activeIndex - 1);
-        }
-      },
-      { passive: true }
-    );
-  }
-
-  // Render Projects Grid Tab
-  const projectsGrid = document.getElementById('projectsGrid');
-  if (projectsGrid) {
-    PROJECTS.forEach((project) => {
-      const card = document.createElement('article');
-      card.className = 'project-item-card';
-
-      const primaryLinkHtml = project.liveUrl
-        ? `<a class="story-cta" href="${project.liveUrl}" target="_blank" rel="noopener noreferrer">Visit Live Site</a>`
-        : `<a class="story-cta" href="${project.repo}" target="_blank" rel="noopener noreferrer">GitHub Repo</a>`;
-
-      card.innerHTML = `
-        <div class="project-thumb-wrap" role="button" tabindex="0" aria-label="Open ${project.title} case study">
-          <img src="${project.image}" alt="${project.title} showcase" loading="lazy" />
-        </div>
-        <div class="project-card-body">
-          <span class="project-badge">${project.category}</span>
-          <h2>${project.title}</h2>
-          <p>${project.description}</p>
-          <div class="project-tags-row">
-            ${project.tags.slice(0, 6).map((t) => `<span>${t}</span>`).join('')}
-          </div>
-          <div class="project-card-actions">
-            <button type="button" class="story-cta primary js-open-case">Case Study &rarr;</button>
-            ${primaryLinkHtml}
-          </div>
-        </div>
-      `;
-
-      const thumb = card.querySelector('.project-thumb-wrap');
-      const caseBtn = card.querySelector('.js-open-case');
-      thumb.addEventListener('click', () => openProjectModal(project));
-      thumb.addEventListener('keydown', (e) => {
-        if (e.key === 'Enter' || e.key === ' ') {
-          e.preventDefault();
-          openProjectModal(project);
-        }
+  if (projectFilters) {
+    projectFilters.querySelectorAll('.filter-pill').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        currentFilter = btn.getAttribute('data-filter') || 'all';
+        projectFilters.querySelectorAll('.filter-pill').forEach((b) =>
+          b.classList.toggle('is-active', b === btn)
+        );
+        renderProjects();
       });
-      caseBtn.addEventListener('click', () => openProjectModal(project));
-
-      projectsGrid.appendChild(card);
     });
   }
 
   // Case Study Modal
   const projectModal = document.getElementById('projectModal');
-  const modalClose = document.getElementById('modalClose');
-  const modalBackdrop = document.getElementById('modalBackdrop');
-  const modalMedia = document.getElementById('modalMedia');
-  const modalKicker = document.getElementById('modalKicker');
-  const modalTitle = document.getElementById('modalTitle');
-  const modalRole = document.getElementById('modalRole');
-  const modalDescription = document.getElementById('modalDescription');
-  const modalHighlights = document.getElementById('modalHighlights');
-  const modalTags = document.getElementById('modalTags');
-  const modalLinks = document.getElementById('modalLinks');
+  const pmBarTitle = document.getElementById('pmBarTitle');
+  const pmGallery = document.getElementById('pmGallery');
+  const pmCategory = document.getElementById('pmCategory');
+  const pmYear = document.getElementById('pmYear');
+  const pmTitle = document.getElementById('pmTitle');
+  const pmRole = document.getElementById('pmRole');
+  const pmDesc = document.getElementById('pmDesc');
+  const pmHighlights = document.getElementById('pmHighlights');
+  const pmTags = document.getElementById('pmTags');
+  const pmLinks = document.getElementById('pmLinks');
 
-  function openProjectModal(project) {
+  function openProjectModal(p) {
     if (!projectModal) return;
+    const isAr = currentLang === 'ar';
+    pmBarTitle.textContent = `marwan@portfolio: ~/work/${p.id}`;
+    pmGallery.innerHTML = p.gallery.map((src, i) => `<img src="${src}" alt="${p.title} view ${i + 1}" />`).join('');
+    pmCategory.textContent = isAr ? p.categoryAr : p.category;
+    pmYear.textContent = p.year;
+    pmTitle.textContent = isAr ? p.titleAr : p.title;
+    pmRole.textContent = isAr ? p.roleAr : p.role;
+    pmDesc.textContent = isAr ? p.descriptionAr : p.description;
+    pmHighlights.innerHTML = p.highlights.map((h) => `<li>${h}</li>`).join('');
+    pmTags.innerHTML = p.tags.map((t) => `<span>${t}</span>`).join('');
 
-    if (modalMedia) {
-      modalMedia.innerHTML = project.gallery
-        .map((src, i) => `<img src="${src}" alt="${project.title} view ${i + 1}" />`)
-        .join('');
+    const links = [];
+    if (p.liveUrl) {
+      links.push(`<a class="btn btn-primary" href="${p.liveUrl}" target="_blank" rel="noopener noreferrer">live demo &nearr;</a>`);
     }
-    if (modalKicker) modalKicker.textContent = project.category;
-    if (modalTitle) modalTitle.textContent = project.title;
-    if (modalRole) modalRole.textContent = project.role;
-    if (modalDescription) modalDescription.textContent = project.description;
-    if (modalHighlights) {
-      modalHighlights.innerHTML = project.highlights.map((h) => `<li>${h}</li>`).join('');
+    if (p.repo) {
+      links.push(`<a class="btn ${p.liveUrl ? 'btn-outline' : 'btn-primary'}" href="${p.repo}" target="_blank" rel="noopener noreferrer">GitHub repo &nearr;</a>`);
     }
-    if (modalTags) {
-      modalTags.innerHTML = project.tags.map((t) => `<span>${t}</span>`).join('');
-    }
-    if (modalLinks) {
-      const links = [];
-      if (project.liveUrl) {
-        links.push(
-          `<a class="story-cta primary" href="${project.liveUrl}" target="_blank" rel="noopener noreferrer">Visit Live Website &rarr;</a>`
-        );
-      }
-      if (project.repo) {
-        links.push(
-          `<a class="story-cta ${project.liveUrl ? '' : 'primary'}" href="${project.repo}" target="_blank" rel="noopener noreferrer">View GitHub Repository &rarr;</a>`
-        );
-      }
-      modalLinks.innerHTML = links.join('');
-    }
-
-    projectModal.removeAttribute('hidden');
-    document.body.classList.add('modal-open');
-    const scrollBox = projectModal.querySelector('.modal-scroll');
-    if (scrollBox) scrollBox.scrollTop = 0;
+    pmLinks.innerHTML = links.join('');
+    projectModal.hidden = false;
+    document.body.style.overflow = 'hidden';
   }
 
-  function closeModal() {
+  function closeProjectModal() {
     if (!projectModal) return;
-    projectModal.setAttribute('hidden', 'true');
-    document.body.classList.remove('modal-open');
+    projectModal.hidden = true;
+    document.body.style.overflow = '';
   }
 
-  if (carouselDetailBtn) {
-    carouselDetailBtn.addEventListener('click', () => openProjectModal(PROJECTS[activeIndex]));
+  // ── Interactive Terminal & Global Command Palette (/ or Ctrl+K) ─────────
+  const inlineTermOutput = document.getElementById('inlineTermOutput');
+  const inlineTermForm = document.getElementById('inlineTermForm');
+  const inlineTermInput = document.getElementById('inlineTermInput');
+
+  const cmdModal = document.getElementById('cmdModal');
+  const cmdTrigger = document.getElementById('cmdTrigger');
+  const mobileCmdBtn = document.getElementById('mobileCmdBtn');
+  const cmdOutput = document.getElementById('cmdOutput');
+  const cmdForm = document.getElementById('cmdForm');
+  const cmdInput = document.getElementById('cmdInput');
+
+  function openCmdModal() {
+    if (!cmdModal) return;
+    closeMobileMenu();
+    cmdModal.hidden = false;
+    document.body.style.overflow = 'hidden';
+    setTimeout(() => cmdInput && cmdInput.focus(), 40);
   }
-  if (modalClose) modalClose.addEventListener('click', closeModal);
-  if (modalBackdrop) modalBackdrop.addEventListener('click', closeModal);
+
+  function closeCmdModal() {
+    if (!cmdModal) return;
+    cmdModal.hidden = true;
+    document.body.style.overflow = '';
+  }
+
+  if (cmdTrigger) cmdTrigger.addEventListener('click', openCmdModal);
+  if (mobileCmdBtn) mobileCmdBtn.addEventListener('click', openCmdModal);
+
+  document.querySelectorAll('[data-close="cmd"]').forEach((el) => el.addEventListener('click', closeCmdModal));
+  document.querySelectorAll('[data-close="project"]').forEach((el) => el.addEventListener('click', closeProjectModal));
 
   document.addEventListener('keydown', (e) => {
-    if (e.key === 'Escape' && projectModal && !projectModal.hasAttribute('hidden')) {
-      closeModal();
+    const tag = (document.activeElement && document.activeElement.tagName) || '';
+    const typing = tag === 'INPUT' || tag === 'TEXTAREA';
+
+    if (e.key === 'Escape') {
+      closeCmdModal();
+      closeProjectModal();
+      return;
+    }
+    if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'k') {
+      e.preventDefault();
+      if (cmdModal.hidden) openCmdModal();
+      else closeCmdModal();
+      return;
+    }
+    if (e.key === '/' && !typing && cmdModal.hidden && projectModal.hidden) {
+      e.preventDefault();
+      openCmdModal();
     }
   });
 
-  renderCarousel();
+  function appendLine(container, text, cls = '') {
+    const div = document.createElement('div');
+    div.className = `term-line ${cls}`.trim();
+    div.textContent = text;
+    container.appendChild(div);
+    container.scrollTop = container.scrollHeight;
+  }
+
+  function runTerminalCommand(raw, outputEl, isModal) {
+    const cmd = raw.trim().toLowerCase();
+    if (!cmd) return;
+    appendLine(outputEl, `marwan@work:~$ ${raw.trim()}`, 'term-accent');
+
+    switch (cmd) {
+      case 'help':
+        appendLine(outputEl, 'Available commands:', 'term-cyan');
+        appendLine(outputEl, '  whoami       — background, education & location');
+        appendLine(outputEl, '  projects     — list flagship apps & open /projects');
+        appendLine(outputEl, '  stack        — core frontend, backend, AI & DevOps stack');
+        appendLine(outputEl, '  experience   — Klenka IT Solutions & AASTMT degree');
+        appendLine(outputEl, '  certs        — all 8 verified IBM, ITI & OHSC credentials');
+        appendLine(outputEl, '  contact      — jump to contact / links');
+        appendLine(outputEl, '  socials      — GitHub, Upwork & direct links');
+        appendLine(outputEl, '  home | about — navigate sections');
+        appendLine(outputEl, '  theme | lang — toggle dark/light or English/Arabic');
+        appendLine(outputEl, '  version      — portfolio release info');
+        appendLine(outputEl, '  clear        — clear terminal output');
+        break;
+      case 'whoami':
+        appendLine(outputEl, 'Marwan El-Sawy — Full-Stack & Generative AI Engineer');
+        appendLine(outputEl, 'Base: Giza, Egypt (UTC+2) · Remote worldwide');
+        appendLine(outputEl, 'Degree: B.Sc. Software Engineering, AASTMT (2023-2026)');
+        appendLine(outputEl, 'Languages: Arabic (Native) · English (C1) · Russian (A2)');
+        break;
+      case 'stack':
+        appendLine(outputEl, 'Frontend: React 19, Next.js, TypeScript, Vite, Tailwind, Canvas 2D', 'term-cyan');
+        appendLine(outputEl, 'Backend:  Node.js, Express, Prisma ORM, PostgreSQL, Redis, BullMQ');
+        appendLine(outputEl, 'AI / RT:  Google Gemini multimodal AI, Socket.IO WebSockets');
+        appendLine(outputEl, 'QA / Ops: Playwright E2E, Capacitor Android, Docker, Azure, Python');
+        break;
+      case 'projects':
+        PROJECTS.forEach((p, idx) => {
+          appendLine(outputEl, `  ${idx + 1}. ${p.title} [${p.category}] -> ${p.liveUrl || p.repo}`);
+        });
+        if (isModal) {
+          closeCmdModal();
+          activateRoute('projects', true);
+        }
+        break;
+      case 'experience':
+        appendLine(outputEl, '• Full-Stack Development Trainee @ Klenka IT Solutions (May–Jul 2026)', 'term-cyan');
+        appendLine(outputEl, '• B.Sc. Software Engineering @ AASTMT Smart Village (2023–2026)');
+        if (isModal) {
+          closeCmdModal();
+          activateRoute('experience', true);
+        }
+        break;
+      case 'certs':
+        appendLine(outputEl, 'Security & Networking (Mahara-Tech/ITI & OHSC):', 'term-cyan');
+        appendLine(outputEl, '  - Network Security (QSBICOXTbH) | Ethical Hacking (qrB1GmZcEi)');
+        appendLine(outputEl, '  - Computer Network Fundamentals (MSkR7cxfJ0) | Cyber Security (822365)');
+        appendLine(outputEl, 'IBM / Coursera: Cloud Computing · Agility · Git/GitHub · Web Dev');
+        break;
+      case 'socials':
+        appendLine(outputEl, 'GitHub: https://github.com/AAST1M');
+        appendLine(outputEl, 'Upwork: https://www.upwork.com/freelancers/~0160098596f04b3d03');
+        if (!isUpworkSafe) {
+          appendLine(outputEl, 'Email:  marwan.sedky.elsawy@gmail.com');
+          appendLine(outputEl, 'WA:     https://wa.me/201202468444');
+        }
+        break;
+      case 'home':
+      case 'about':
+      case 'contact':
+        appendLine(outputEl, `Navigating to /${cmd}...`, 'term-cyan');
+        if (isModal) closeCmdModal();
+        activateRoute(cmd, true);
+        break;
+      case 'ls':
+        appendLine(outputEl, 'home/   about/   projects/   experience/   contact/', 'term-cyan');
+        break;
+      case 'theme':
+        applyTheme(document.documentElement.classList.contains('dark') ? 'light' : 'dark', true);
+        appendLine(outputEl, `Theme switched to ${document.documentElement.getAttribute('data-theme')}.`, 'term-cyan');
+        break;
+      case 'lang':
+        applyLanguage(currentLang === 'en' ? 'ar' : 'en', true);
+        appendLine(outputEl, `Language switched to ${currentLang.toUpperCase()}.`, 'term-cyan');
+        break;
+      case 'version':
+        appendLine(outputEl, 'marwan-elsawy-portfolio v.2026.12 (Vite + Canvas Cosmos + EN/AR)');
+        break;
+      case 'clear':
+        outputEl.innerHTML = '';
+        break;
+      default:
+        appendLine(outputEl, `command not found: '${cmd}'. Type 'help' to see available commands.`, 'term-error');
+    }
+  }
+
+  if (inlineTermForm && inlineTermInput && inlineTermOutput) {
+    inlineTermForm.addEventListener('submit', (e) => {
+      e.preventDefault();
+      runTerminalCommand(inlineTermInput.value, inlineTermOutput, false);
+      inlineTermInput.value = '';
+    });
+    document.querySelectorAll('[data-cmd]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        runTerminalCommand(btn.getAttribute('data-cmd') || '', inlineTermOutput, false);
+      });
+    });
+  }
+
+  if (cmdForm && cmdInput && cmdOutput) {
+    cmdForm.addEventListener('submit', (e) => {
+      e.preventDefault();
+      runTerminalCommand(cmdInput.value, cmdOutput, true);
+      cmdInput.value = '';
+    });
+    document.querySelectorAll('[data-modal-cmd]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        runTerminalCommand(btn.getAttribute('data-modal-cmd') || '', cmdOutput, true);
+      });
+    });
+  }
+
+  // ── Contact Form & Copy Email ───────────────────────────────────────────
+  const composeForm = document.getElementById('composeForm');
+  const copyEmailBtn = document.getElementById('copyEmailBtn');
+  const copyEmailText = document.getElementById('copyEmailText');
+
+  if (composeForm) {
+    composeForm.addEventListener('submit', (e) => {
+      e.preventDefault();
+      const name = document.getElementById('senderName').value.trim();
+      const email = document.getElementById('senderEmail').value.trim();
+      const msg = document.getElementById('senderMessage').value.trim();
+      const subject = encodeURIComponent(`Portfolio Inquiry from ${name}`);
+      const body = encodeURIComponent(`Name: ${name}\nEmail: ${email}\n\n${msg}`);
+      window.location.href = `mailto:marwan.sedky.elsawy@gmail.com?subject=${subject}&body=${body}`;
+    });
+  }
+
+  if (copyEmailBtn && copyEmailText) {
+    copyEmailBtn.addEventListener('click', async () => {
+      try {
+        await navigator.clipboard.writeText('marwan.sedky.elsawy@gmail.com');
+        const original = copyEmailText.textContent;
+        copyEmailText.textContent = currentLang === 'ar' ? 'تم النسخ ✓' : 'copied ✓';
+        setTimeout(() => {
+          copyEmailText.textContent = original;
+        }, 1800);
+      } catch {
+        window.location.href = 'mailto:marwan.sedky.elsawy@gmail.com';
+      }
+    });
+  }
+
+  // ── Typewriter Effect ───────────────────────────────────────────────────
+  const twEl = document.getElementById('typewriterText');
+  let twLineIdx = 0;
+  let twCharIdx = 0;
+  let twDeleting = false;
+
+  function tickTypewriter() {
+    if (!twEl) return;
+    const lines = TYPEWRITER_LINES[currentLang] || TYPEWRITER_LINES.en;
+    const full = lines[twLineIdx % lines.length];
+
+    if (!twDeleting) {
+      twCharIdx = Math.min(twCharIdx + 1, full.length);
+      twEl.textContent = full.slice(0, twCharIdx);
+      if (twCharIdx === full.length) {
+        twDeleting = true;
+        setTimeout(tickTypewriter, 2600);
+        return;
+      }
+      setTimeout(tickTypewriter, 32);
+    } else {
+      twCharIdx = Math.max(twCharIdx - 1, 0);
+      twEl.textContent = full.slice(0, twCharIdx);
+      if (twCharIdx === 0) {
+        twDeleting = false;
+        twLineIdx = (twLineIdx + 1) % lines.length;
+        setTimeout(tickTypewriter, 350);
+        return;
+      }
+      setTimeout(tickTypewriter, 16);
+    }
+  }
+  tickTypewriter();
+
+  // ── Scroll Reveal Observer ──────────────────────────────────────────────
+  if ('IntersectionObserver' in window) {
+    const io = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('reveal-visible');
+            io.unobserve(entry.target);
+          }
+        });
+      },
+      { threshold: 0.08 }
+    );
+    document.querySelectorAll('.reveal').forEach((el) => io.observe(el));
+  } else {
+    document.querySelectorAll('.reveal').forEach((el) => el.classList.add('reveal-visible'));
+  }
+
+  // ── Orbital Starfield Canvas (Dark Mode) ────────────────────────────────
+  const canvas = document.getElementById('cosmosCanvas');
+  const reducedMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if (canvas && !reducedMotion) {
+    const ctx = canvas.getContext('2d');
+    let W = 0;
+    let H = 0;
+    let stars = [];
+
+    const orbits = [
+      { rx: 220, ry: 82, rot: -0.52, speed: 0.0028, angle: 0.7, color: '#2ACFF4', size: 3.1 },
+      { rx: 310, ry: 120, rot: -0.68, speed: -0.0021, angle: 2.4, color: '#25E48B', size: 2.8 },
+      { rx: 410, ry: 155, rot: -0.35, speed: 0.0015, angle: 4.1, color: '#F59E0B', size: 3.0 },
+      { rx: 165, ry: 60, rot: 0.42, speed: 0.0038, angle: 5.2, color: '#F43F5E', size: 2.4 },
+    ];
+
+    function resize() {
+      const dpr = Math.min(window.devicePixelRatio || 1, 2);
+      W = window.innerWidth;
+      H = window.innerHeight;
+      canvas.width = W * dpr;
+      canvas.height = H * dpr;
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+
+      const count = Math.min(130, Math.floor((W * H) / 13000));
+      stars = Array.from({ length: count }, () => ({
+        x: Math.random() * W,
+        y: Math.random() * H,
+        r: Math.random() * 1.25 + 0.3,
+        a: Math.random() * 0.55 + 0.15,
+        phase: Math.random() * Math.PI * 2,
+      }));
+    }
+
+    resize();
+    window.addEventListener('resize', resize);
+
+    let t = 0;
+    function draw() {
+      requestAnimationFrame(draw);
+      if (!document.documentElement.classList.contains('dark')) return;
+      t += 0.015;
+      ctx.clearRect(0, 0, W, H);
+
+      // Subtle ambient emerald & cyan nebulae
+      const g1 = ctx.createRadialGradient(W * 0.12, H * 0.22, 0, W * 0.12, H * 0.22, W * 0.38);
+      g1.addColorStop(0, 'rgba(37, 228, 139, 0.08)');
+      g1.addColorStop(1, 'transparent');
+      ctx.fillStyle = g1;
+      ctx.fillRect(0, 0, W, H);
+
+      // Twinkling stars
+      for (const s of stars) {
+        const alpha = s.a * (0.65 + 0.35 * Math.sin(t * 1.4 + s.phase));
+        ctx.fillStyle = `rgba(226, 232, 240, ${alpha.toFixed(3)})`;
+        ctx.beginPath();
+        ctx.arc(s.x, s.y, s.r, 0, Math.PI * 2);
+        ctx.fill();
+      }
+
+      // Orbital core shifted to right-upper-mid like reference cosmos
+      const cx = W * 0.68;
+      const cy = H * 0.42;
+
+      // Glowing core star
+      const coreGlow = ctx.createRadialGradient(cx, cy, 0, cx, cy, 38);
+      coreGlow.addColorStop(0, 'rgba(255, 255, 255, 0.92)');
+      coreGlow.addColorStop(0.22, 'rgba(186, 240, 255, 0.35)');
+      coreGlow.addColorStop(1, 'transparent');
+      ctx.fillStyle = coreGlow;
+      ctx.beginPath();
+      ctx.arc(cx, cy, 38, 0, Math.PI * 2);
+      ctx.fill();
+
+      for (const o of orbits) {
+        o.angle += o.speed;
+        ctx.save();
+        ctx.translate(cx, cy);
+        ctx.rotate(o.rot);
+
+        // Orbit ellipse ring
+        ctx.strokeStyle = `${o.color}33`;
+        ctx.lineWidth = 1;
+        ctx.beginPath();
+        ctx.ellipse(0, 0, o.rx, o.ry, 0, 0, Math.PI * 2);
+        ctx.stroke();
+
+        // Orbiting glowing node
+        const px = Math.cos(o.angle) * o.rx;
+        const py = Math.sin(o.angle) * o.ry;
+        const ng = ctx.createRadialGradient(px, py, 0, px, py, o.size * 5);
+        ng.addColorStop(0, '#ffffff');
+        ng.addColorStop(0.35, o.color);
+        ng.addColorStop(1, 'transparent');
+        ctx.fillStyle = ng;
+        ctx.beginPath();
+        ctx.arc(px, py, o.size * 5, 0, Math.PI * 2);
+        ctx.fill();
+
+        ctx.restore();
+      }
+    }
+    draw();
+  }
+
+  // Initial language & project render
+  applyLanguage(currentLang, false);
 });

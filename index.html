@@ -1,644 +1,1076 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" class="dark" dir="ltr">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Marwan El-Sawy — Software Engineer | Full-Stack &amp; Generative AI</title>
+    <title>Marwan El-Sawy — Full-Stack &amp; Generative AI Engineer</title>
     <meta
       name="description"
-      content="Marwan El-Sawy is a Software Engineer (B.Sc. Software Engineering, AASTMT) specializing in full-stack React, TypeScript, Next.js, Node.js, PostgreSQL, and Generative AI systems."
+      content="Marwan El-Sawy — Full-Stack Software Engineer (B.Sc. AASTMT) building React, Next.js, TypeScript, Node.js, PostgreSQL, and Google Gemini AI products."
     />
     <meta
       name="keywords"
-      content="Marwan El-Sawy, Software Engineer, Full-Stack Developer, React, TypeScript, Next.js, Node.js, PostgreSQL, Google Gemini AI, Auto-Care AI, Deskly, Billy's Belly, Mario Logic, Portfolio"
+      content="Marwan El-Sawy, Full-Stack Developer, Software Engineer, React, Next.js, TypeScript, Node.js, PostgreSQL, Google Gemini AI, Auto-Care AI, Billy's Belly Egypt, Deskly, Mario Logic"
     />
     <meta name="author" content="Marwan El-Sawy" />
-    <meta name="theme-color" content="#0b0d12" id="themeColorMeta" />
-    <meta name="apple-mobile-web-app-capable" content="yes" />
-    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
-    <meta name="robots" content="index, follow" />
+    <meta name="theme-color" content="#07080e" id="themeColorMeta" />
+    <meta property="og:title" content="Marwan El-Sawy — Full-Stack &amp; Generative AI Engineer" />
+    <meta
+      property="og:description"
+      content="Full-Stack Software Engineer shipping React, Next.js, TypeScript, Node.js, PostgreSQL, and Google Gemini AI systems."
+    />
+    <meta property="og:type" content="website" />
     <script>
       (function () {
         try {
-          var saved = localStorage.getItem('portfolio-theme');
-          var prefersLight = window.matchMedia && window.matchMedia('(prefers-color-scheme: light)').matches;
-          var theme = saved === 'light' || saved === 'dark' ? saved : (prefersLight ? 'light' : 'dark');
+          var savedTheme = localStorage.getItem('marwan-theme');
+          var theme = savedTheme === 'light' || savedTheme === 'dark' ? savedTheme : 'dark';
+          document.documentElement.classList.toggle('dark', theme === 'dark');
           document.documentElement.setAttribute('data-theme', theme);
           var meta = document.getElementById('themeColorMeta');
-          if (meta) meta.setAttribute('content', theme === 'light' ? '#f4f6fa' : '#0b0d12');
+          if (meta) meta.setAttribute('content', theme === 'light' ? '#fcfaf8' : '#07080e');
+
+          var savedLang = localStorage.getItem('marwan-lang');
+          if (savedLang === 'ar') {
+            document.documentElement.lang = 'ar';
+            document.documentElement.dir = 'rtl';
+          }
         } catch (e) {
+          document.documentElement.classList.add('dark');
           document.documentElement.setAttribute('data-theme', 'dark');
         }
       })();
     </script>
-    <meta property="og:title" content="Marwan El-Sawy — Software Engineer | Full-Stack &amp; Generative AI" />
-    <meta
-      property="og:description"
-      content="Production full-stack web platforms, live commercial storefronts, enterprise ticketing monorepos, and Google Gemini multimodal AI applications."
-    />
-    <meta property="og:type" content="website" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
-      href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Syne:wght@600;700;800&display=swap"
+      href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&display=swap"
       rel="stylesheet"
     />
     <link rel="icon" type="image/svg+xml" href="./favicon.svg" />
     <link rel="stylesheet" href="./styles.css" />
   </head>
   <body>
-    <div class="noise" aria-hidden="true"></div>
-    <main class="frame">
-      <header class="topbar">
-        <a class="logo" href="#work" data-route="work" aria-label="Marwan El-Sawy Home">
-          <span class="logo-dot" aria-hidden="true"></span>
-          <span>Marwan El-Sawy</span>
-        </a>
-        <nav class="menu" aria-label="Primary Navigation">
-          <a href="#work" class="menu-link active" data-route="work">Work</a>
-          <a href="#projects" class="menu-link" data-route="projects">Projects</a>
-          <a href="#experience" class="menu-link" data-route="experience">Experience</a>
-          <a href="#about" class="menu-link" data-route="about">About</a>
-        </nav>
-        <div class="topbar-actions">
-          <p class="availability">
+    <!-- Ambient Space Cosmos (Dark) / Soft Sky (Light) + Architectural Grid -->
+    <canvas id="cosmosCanvas" class="cosmos-canvas" aria-hidden="true"></canvas>
+    <div class="sky-backdrop" aria-hidden="true"></div>
+    <div class="bg-grid-layer" aria-hidden="true"></div>
+
+    <!-- Top Sticky Glass Navbar -->
+    <header class="navbar" id="navbar">
+      <div class="container nav-inner">
+        <a href="#home" class="nav-brand" data-route="home" aria-label="Marwan El-Sawy Home">
+          <img
+            src="./assets/marwan-avatar.webp"
+            alt="Marwan El-Sawy"
+            class="nav-avatar"
+            width="38"
+            height="38"
+          />
+          <div class="nav-brand-text">
+            <span class="nav-name" data-i18n="brand.name">Marwan El-Sawy</span>
+            <span class="nav-role" data-i18n="brand.role">Full-Stack &amp; AI Engineer</span>
+          </div>
+          <span class="badge-pill">
             <span class="status-dot" aria-hidden="true"></span>
-            Available for work
-          </p>
+            <span data-i18n="brand.badge">RISING TALENT</span>
+          </span>
+        </a>
+
+        <nav class="nav-links" aria-label="Primary Navigation">
+          <a href="#home" class="nav-link active" data-route="home" data-i18n="nav.home">home</a>
+          <a href="#about" class="nav-link" data-route="about" data-i18n="nav.about">about</a>
+          <a href="#projects" class="nav-link" data-route="projects" data-i18n="nav.projects">projects</a>
+          <a href="#experience" class="nav-link" data-route="experience" data-i18n="nav.experience">experience</a>
+          <a href="#contact" class="nav-link" data-route="contact" data-i18n="nav.contact">contact</a>
+        </nav>
+
+        <div class="nav-actions">
           <button
-            class="theme-toggle"
-            id="themeToggle"
             type="button"
-            aria-label="Switch to light mode"
-            aria-pressed="false"
-            title="Toggle light / dark mode"
+            class="cmd-trigger"
+            id="cmdTrigger"
+            aria-label="Open command palette (press / or Ctrl+K)"
+            title="Command palette (/ or Ctrl+K)"
           >
-            <svg class="theme-icon icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-              <circle cx="12" cy="12" r="4"/>
-              <path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <polyline points="4 17 10 11 4 5" />
+              <line x1="12" y1="19" x2="20" y2="19" />
             </svg>
-            <svg class="theme-icon icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-              <path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/>
-            </svg>
-            <span class="theme-label" id="themeLabel">Light</span>
+            <span class="cmd-label">run</span>
+            <kbd>/</kbd>
           </button>
-          <a
-            class="contact-btn"
-            href="https://github.com/AAST1M"
-            target="_blank"
-            rel="noopener noreferrer"
+
+          <button
+            type="button"
+            class="icon-btn lang-btn"
+            id="langToggle"
+            aria-label="Switch language between English and Arabic"
+            title="Toggle English / Arabic"
           >
-            <svg class="btn-icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-              <path d="M12 2C6.48 2 2 6.58 2 12.26c0 4.53 2.87 8.37 6.84 9.73.5.09.68-.22.68-.49 0-.24-.01-.88-.01-1.72-2.78.62-3.37-1.37-3.37-1.37-.45-1.18-1.11-1.49-1.11-1.49-.91-.64.07-.63.07-.63 1 .07 1.53 1.06 1.53 1.06.89 1.57 2.34 1.12 2.91.85.09-.66.35-1.12.63-1.38-2.22-.26-4.56-1.14-4.56-5.08 0-1.12.39-2.04 1.03-2.76-.1-.26-.45-1.3.1-2.72 0 0 .84-.28 2.75 1.05A9.38 9.38 0 0 1 12 6.84c.85 0 1.71.12 2.51.35 1.91-1.33 2.75-1.05 2.75-1.05.55 1.42.2 2.46.1 2.72.64.72 1.03 1.64 1.03 2.76 0 3.95-2.34 4.82-4.57 5.07.36.32.68.94.68 1.9 0 1.37-.01 2.48-.01 2.82 0 .27.18.59.69.49A10.02 10.02 0 0 0 22 12.26C22 6.58 17.52 2 12 2Z" />
+            <span id="langLabel">ع</span>
+          </button>
+
+          <button
+            type="button"
+            class="icon-btn theme-btn"
+            id="themeToggle"
+            aria-label="Toggle light and dark theme"
+            aria-pressed="false"
+            title="Toggle Light / Dark Mode"
+          >
+            <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <circle cx="12" cy="12" r="4" />
+              <path d="M12 2v2" /><path d="M12 20v2" />
+              <path d="m4.93 4.93 1.41 1.41" /><path d="m17.66 17.66 1.41 1.41" />
+              <path d="M2 12h2" /><path d="M20 12h2" />
+              <path d="m6.34 17.66-1.41 1.41" /><path d="m19.07 4.93-1.41 1.41" />
             </svg>
-            GitHub
-          </a>
-        </div>
-      </header>
+            <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z" />
+            </svg>
+          </button>
 
-      <section class="view-stage" aria-live="polite">
-        <!-- ── Work Page ────────────────────────────────────── -->
-        <section class="page-view is-active" data-view="work" id="work">
-          <section class="intro intro-work">
-            <p class="eyebrow">SOFTWARE ENGINEER · FULL-STACK &amp; GENERATIVE AI</p>
-            <h1>Shipping production web platforms, real-time systems, and AI apps.</h1>
-            <p class="intro-copy">
-              Software Engineering graduate (AASTMT, 2026) building scalable TypeScript, React, Next.js, Node.js, and PostgreSQL applications—from live commercial ordering storefronts and enterprise ticketing monorepos to Google Gemini multimodal AI diagnostics.
-            </p>
-            <div class="hero-points">
-              <p><span>Degree:</span> B.Sc. Software Engineering · AASTMT (2026)</p>
-              <p><span>Experience:</span> Full-Stack Trainee @ Klenka IT Solutions</p>
-              <p><span>Core Stack:</span> React · TypeScript · Next.js · Node.js · PostgreSQL · Gemini AI</p>
-            </div>
-          </section>
-
-          <section
-            class="carousel-block"
-            aria-label="Featured portfolio projects"
+          <button
+            type="button"
+            class="icon-btn mobile-menu-btn"
+            id="mobileMenuBtn"
+            aria-label="Toggle navigation menu"
+            aria-expanded="false"
+            aria-controls="mobileDrawer"
           >
-            <div class="carousel-head">
-              <div>
-                <p class="section-kicker">Featured Work</p>
-                <p class="carousel-sub">Click any project to focus or open the full case study.</p>
+            <svg class="icon-menu" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <line x1="4" y1="6" x2="20" y2="6" />
+              <line x1="4" y1="12" x2="20" y2="12" />
+              <line x1="4" y1="18" x2="20" y2="18" />
+            </svg>
+            <svg class="icon-close" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <line x1="18" y1="6" x2="6" y2="18" />
+              <line x1="6" y1="6" x2="18" y2="18" />
+            </svg>
+          </button>
+        </div>
+      </div>
+
+      <!-- Mobile Dropdown Drawer -->
+      <div class="mobile-drawer" id="mobileDrawer" hidden>
+        <div class="container mobile-drawer-inner">
+          <a href="#home" class="mobile-link active" data-route="home" data-i18n="nav.home">home</a>
+          <a href="#about" class="mobile-link" data-route="about" data-i18n="nav.about">about</a>
+          <a href="#projects" class="mobile-link" data-route="projects" data-i18n="nav.projects">projects</a>
+          <a href="#experience" class="mobile-link" data-route="experience" data-i18n="nav.experience">experience</a>
+          <a href="#contact" class="mobile-link" data-route="contact" data-i18n="nav.contact">contact</a>
+          <button type="button" class="mobile-cmd-btn" id="mobileCmdBtn">
+            <span>&gt;_</span>
+            <span data-i18n="nav.runCommand">run a command</span>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <main class="main-stage">
+      <!-- ================================================================ -->
+      <!-- VIEW 1: HOME                                                     -->
+      <!-- ================================================================ -->
+      <section class="page-view is-active" data-view="home" id="home">
+        <!-- Hero Split -->
+        <section class="section hero-section">
+          <div class="container hero-grid">
+            <!-- Left Column -->
+            <div class="hero-left reveal">
+              <div class="corner-frame hero-title-box">
+                <span class="corner tl" aria-hidden="true"></span>
+                <span class="corner tr" aria-hidden="true"></span>
+                <span class="corner bl" aria-hidden="true"></span>
+                <span class="corner br" aria-hidden="true"></span>
+                <p class="terminal-prompt" dir="ltr">
+                  <span class="prompt-dollar">$</span> ./marwan --status
+                </p>
+                <h1 class="hero-h1">
+                  <span data-i18n="hero.firstName">Marwan</span>
+                  <span class="text-gradient" data-i18n="hero.lastName">El-Sawy</span>
+                </h1>
               </div>
-              <p id="carouselCurrent" class="carousel-current" aria-live="polite"></p>
-            </div>
 
-            <div class="carousel-shell">
-              <button
-                class="nav-arrow nav-prev"
-                type="button"
-                aria-label="Previous Project"
-              >
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                  <polyline points="15 18 9 12 15 6" />
-                </svg>
-              </button>
-
-              <div class="carousel-viewport" id="carouselViewport">
-                <div class="carousel-track" id="carouselTrack"></div>
+              <div class="typewriter-line" dir="ltr">
+                <span class="tw-tilde">~</span>
+                <span class="tw-dollar">$</span>
+                <span id="typewriterText" class="tw-text"></span><span class="terminal-caret" aria-hidden="true"></span>
               </div>
 
-              <button
-                class="nav-arrow nav-next"
-                type="button"
-                aria-label="Next Project"
-              >
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                  <polyline points="9 18 15 12 9 6" />
-                </svg>
-              </button>
-            </div>
-
-            <div class="carousel-progress" aria-hidden="true">
-              <div class="carousel-progress-bar" id="carouselProgressBar"></div>
-            </div>
-
-            <div class="carousel-meta">
-              <div id="carouselDots" class="carousel-dots" aria-label="Choose project"></div>
-              <div class="carousel-actions">
-                <a
-                  id="carouselLive"
-                  class="carousel-action-btn secondary"
-                  href="#"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  hidden
-                >
-                  Live Website
-                </a>
-                <a
-                  id="carouselRepo"
-                  class="carousel-action-btn secondary"
-                  href="#"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                >
-                  GitHub Repo
-                </a>
-                <button
-                  id="carouselDetail"
-                  class="carousel-action-btn detail"
-                  type="button"
-                >
-                  Case Study &rarr;
-                </button>
-              </div>
-            </div>
-          </section>
-
-          <!-- ── Systems & Technical Architecture Section ────────── -->
-          <section class="architecture-block" aria-label="Systems and Technical Architecture">
-            <div class="arch-head">
-              <p class="section-kicker">SYSTEMS &amp; TECHNICAL ARCHITECTURE</p>
-              <h2>Production Stack &amp; Engineering Capabilities</h2>
-              <p class="arch-sub">
-                End-to-end architecture layers—from typed frontends and transactional relational databases to WebSocket dispatch, background job queues, and multimodal AI.
+              <p class="hero-subtitle" data-i18n="hero.subtitle">
+                Full-Stack &amp; Generative AI Engineer. I turn complex product specs into fast, tested, production software.
               </p>
+
+              <div class="capability-chips">
+                <span class="cap-chip" data-i18n="hero.chip1">Full-Stack Engineering</span>
+                <span class="cap-chip" data-i18n="hero.chip2">Generative AI</span>
+                <span class="cap-chip" data-i18n="hero.chip3">Systems &amp; Security</span>
+              </div>
+
+              <div class="hero-cta-row">
+                <a href="#projects" class="btn btn-primary" data-route="projects">
+                  <span data-i18n="hero.ctaWork">view selected work</span>
+                  <span class="arrow-icon" aria-hidden="true">&rarr;</span>
+                </a>
+                <a href="#contact" class="btn btn-outline" data-route="contact">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M11 17a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2h5" />
+                    <path d="M13 7a2 2 0 0 1 2-2h5a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2h-5" />
+                    <path d="m9 12 6 0" />
+                  </svg>
+                  <span data-i18n="hero.ctaContact">work with me</span>
+                </a>
+                <a href="#experience" class="btn btn-ghost" data-route="experience">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z" />
+                    <polyline points="14 2 14 8 20 8" />
+                    <line x1="16" y1="13" x2="8" y2="13" />
+                    <line x1="16" y1="17" x2="8" y2="17" />
+                  </svg>
+                  <span data-i18n="hero.ctaResume">credentials / cv</span>
+                </a>
+              </div>
             </div>
 
-            <div class="architecture-grid">
-              <article class="arch-card">
-                <div class="arch-title-row">
-                  <span class="arch-icon" aria-hidden="true">
-                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>
-                  </span>
-                  <h3>Frontend Engineering</h3>
+            <!-- Right Column: Signature Profile Card with 6 Floating Pastel/Neon Pills -->
+            <div class="hero-right reveal">
+              <div class="profile-card-wrap">
+                <!-- Top Floating Rotated Pills -->
+                <div class="floating-pills pills-top" aria-hidden="true">
+                  <span class="float-pill pill-lime">Gemini AI</span>
+                  <span class="float-pill pill-violet">React &amp; Next.js</span>
+                  <span class="float-pill pill-sky">TypeScript</span>
                 </div>
-                <p>React 19, Next.js, TypeScript, Vite, Tailwind CSS, and HTML5 Canvas 2D interactive UIs.</p>
-                <div class="tech-logo-pills">
-                  <a class="tech-logo-pill" href="https://react.dev/" target="_blank" rel="noopener noreferrer">
-                    <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/react/react-original.svg" alt="" /> React
-                  </a>
-                  <a class="tech-logo-pill" href="https://nextjs.org/" target="_blank" rel="noopener noreferrer">
-                    <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/nextjs/nextjs-original.svg" class="icon-invert" alt="" /> Next.js
-                  </a>
-                  <a class="tech-logo-pill" href="https://www.typescriptlang.org/" target="_blank" rel="noopener noreferrer">
-                    <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/typescript/typescript-original.svg" alt="" /> TypeScript
-                  </a>
-                  <a class="tech-logo-pill" href="https://tailwindcss.com/" target="_blank" rel="noopener noreferrer">
-                    <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/tailwindcss/tailwindcss-original.svg" alt="" /> Tailwind
-                  </a>
-                </div>
-              </article>
 
-              <article class="arch-card">
-                <div class="arch-title-row">
-                  <span class="arch-icon" aria-hidden="true">
-                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="3" width="20" height="7" rx="2"/><rect x="2" y="14" width="20" height="7" rx="2"/><line x1="6" y1="6.5" x2="6.01" y2="6.5"/><line x1="6" y1="17.5" x2="6.01" y2="17.5"/></svg>
-                  </span>
-                  <h3>Backend, APIs &amp; Auth</h3>
-                </div>
-                <p>Node.js, Express, Prisma ORM, RESTful API design, finite state machines, and Argon2/JWT security.</p>
-                <div class="tech-logo-pills">
-                  <a class="tech-logo-pill" href="https://nodejs.org/" target="_blank" rel="noopener noreferrer">
-                    <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/nodejs/nodejs-original.svg" alt="" /> Node.js
-                  </a>
-                  <a class="tech-logo-pill" href="https://expressjs.com/" target="_blank" rel="noopener noreferrer">
-                    <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/express/express-original.svg" class="icon-invert" alt="" /> Express
-                  </a>
-                  <a class="tech-logo-pill" href="https://www.prisma.io/" target="_blank" rel="noopener noreferrer">
-                    <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/prisma/prisma-original.svg" class="icon-invert" alt="" /> Prisma
-                  </a>
-                  <a class="tech-logo-pill" href="https://jwt.io/" target="_blank" rel="noopener noreferrer">
-                    <svg class="inline-tech-icon" viewBox="0 0 24 24" fill="none" stroke="#f43f5e" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg> JWT / Argon2
-                  </a>
-                </div>
-              </article>
-
-              <article class="arch-card">
-                <div class="arch-title-row">
-                  <span class="arch-icon" aria-hidden="true">
-                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M21 12c0 1.66-4 3-9 3s-9-1.34-9-3"/><path d="M3 5v14c0 1.66 4 3 9 3s9-1.34 9-3V5"/></svg>
-                  </span>
-                  <h3>Databases &amp; Queues</h3>
-                </div>
-                <p>PostgreSQL relational modeling, Redis caching &amp; mutex locks, and BullMQ background cron workers.</p>
-                <div class="tech-logo-pills">
-                  <a class="tech-logo-pill" href="https://www.postgresql.org/" target="_blank" rel="noopener noreferrer">
-                    <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/postgresql/postgresql-original.svg" alt="" /> PostgreSQL
-                  </a>
-                  <a class="tech-logo-pill" href="https://redis.io/" target="_blank" rel="noopener noreferrer">
-                    <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/redis/redis-original.svg" alt="" /> Redis
-                  </a>
-                  <a class="tech-logo-pill" href="https://docs.bullmq.io/" target="_blank" rel="noopener noreferrer">
-                    <svg class="inline-tech-icon" viewBox="0 0 24 24" fill="none" stroke="#fb923c" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg> BullMQ
-                  </a>
-                </div>
-              </article>
-
-              <article class="arch-card">
-                <div class="arch-title-row">
-                  <span class="arch-icon" aria-hidden="true">
-                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2L14.8 9.2L22 12L14.8 14.8L12 22L9.2 14.8L2 12L9.2 9.2L12 2Z"/></svg>
-                  </span>
-                  <h3>AI &amp; Real-Time Systems</h3>
-                </div>
-                <p>Google Gemini multimodal AI (photo &amp; audio triage) and Socket.IO WebSockets for live GPS &amp; Kanban sync.</p>
-                <div class="tech-logo-pills">
-                  <a class="tech-logo-pill" href="https://ai.google.dev/" target="_blank" rel="noopener noreferrer">
-                    <svg class="inline-tech-icon" viewBox="0 0 24 24" fill="url(#geminiGrad)" aria-hidden="true"><defs><linearGradient id="geminiGrad" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#38bdf8"/><stop offset="100%" stop-color="#a855f7"/></linearGradient></defs><path d="M12 2C12 7.5 16.5 12 22 12C16.5 12 12 16.5 12 22C12 16.5 7.5 12 2 12C7.5 12 12 7.5 12 2Z"/></svg> Google Gemini
-                  </a>
-                  <a class="tech-logo-pill" href="https://socket.io/" target="_blank" rel="noopener noreferrer">
-                    <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/socketio/socketio-original.svg" class="icon-invert" alt="" /> Socket.IO
-                  </a>
-                </div>
-              </article>
-
-              <article class="arch-card">
-                <div class="arch-title-row">
-                  <span class="arch-icon" aria-hidden="true">
-                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
-                  </span>
-                  <h3>Mapping &amp; Mobile</h3>
-                </div>
-                <p>Leaflet geolocation dispatch, distance/fare calculation, and Android packaging via Capacitor PWA.</p>
-                <div class="tech-logo-pills">
-                  <a class="tech-logo-pill" href="https://leafletjs.com/" target="_blank" rel="noopener noreferrer">
-                    <svg class="inline-tech-icon" viewBox="0 0 24 24" fill="none" stroke="#4ade80" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 20A7 7 0 0 1 9.8 6.1C15.5 5 17 4.48 19 2c1 2 2 4.18 2 8 0 5.5-4.78 10-10 10Z"/><path d="M2 21c0-3 1.85-5.36 5.08-6C9.5 14.52 12 13 13 12"/></svg> Leaflet Maps
-                  </a>
-                  <a class="tech-logo-pill" href="https://capacitorjs.com/" target="_blank" rel="noopener noreferrer">
-                    <svg class="inline-tech-icon" viewBox="0 0 24 24" fill="none" stroke="#38bdf8" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="2" width="14" height="20" rx="2"/><line x1="12" y1="18" x2="12.01" y2="18"/></svg> Capacitor Android
-                  </a>
-                </div>
-              </article>
-
-              <article class="arch-card">
-                <div class="arch-title-row">
-                  <span class="arch-icon" aria-hidden="true">
-                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><polyline points="9 12 11 14 15 10"/></svg>
-                  </span>
-                  <h3>Testing, Security &amp; DevOps</h3>
-                </div>
-                <p>Playwright E2E test suites, Docker Compose workflows, Azure cloud, and ITI security fundamentals.</p>
-                <div class="tech-logo-pills">
-                  <a class="tech-logo-pill" href="https://playwright.dev/" target="_blank" rel="noopener noreferrer">
-                    <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/playwright/playwright-original.svg" alt="" /> Playwright
-                  </a>
-                  <a class="tech-logo-pill" href="https://www.docker.com/" target="_blank" rel="noopener noreferrer">
-                    <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/docker/docker-original.svg" alt="" /> Docker
-                  </a>
-                  <a class="tech-logo-pill" href="https://azure.microsoft.com/" target="_blank" rel="noopener noreferrer">
-                    <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/azure/azure-original.svg" alt="" /> Azure
-                  </a>
-                </div>
-              </article>
-            </div>
-          </section>
-        </section>
-
-        <!-- ── Projects Page ─────────────────────────────────── -->
-        <section class="page-view" data-view="projects" id="projects">
-          <section class="intro">
-            <p class="eyebrow">SELECTED PROJECTS</p>
-            <h1>Shipped software across AI, e-commerce, SaaS, and engineering tools.</h1>
-            <p class="intro-copy">
-              Every project below is built end-to-end with verified architecture, automated testing, or live commercial traffic. Click any card to inspect the full case study.
-            </p>
-          </section>
-
-          <div class="projects-grid" id="projectsGrid"></div>
-        </section>
-
-        <!-- ── Experience Page ───────────────────────────────── -->
-        <section class="page-view" data-view="experience" id="experience">
-          <section class="intro">
-            <p class="eyebrow">EXPERIENCE &amp; CREDENTIALS</p>
-            <h1>Practical delivery backed by a Software Engineering degree.</h1>
-            <p class="intro-copy">
-              Hands-on full-stack experience delivering production web features, relational schemas, REST APIs, and security-conscious code reviews.
-            </p>
-          </section>
-
-          <div class="exp-view-grid">
-            <div class="exp-view-col">
-              <p class="section-kicker" style="margin-bottom: 1rem">WORK EXPERIENCE</p>
-              <div class="experience-list">
-                <article class="exp-card">
-                  <div class="exp-header">
-                    <div>
-                      <h3 class="exp-role">Full-Stack Development Trainee</h3>
-                      <p class="exp-company">Klenka IT Solutions &nbsp;&middot;&nbsp; Cairo, Egypt</p>
+                <div class="profile-card">
+                  <div class="profile-card-glow" aria-hidden="true"></div>
+                  <div class="profile-card-body">
+                    <div class="profile-photo-frame">
+                      <img
+                        src="./assets/marwan-portrait.webp"
+                        alt="Marwan El-Sawy portrait"
+                        class="profile-photo"
+                        width="160"
+                        height="160"
+                      />
+                      <span class="photo-tag" dir="ltr">giza@utc+2</span>
                     </div>
-                    <span class="exp-period">May 2026 &ndash; Jul 2026</span>
-                  </div>
-                  <ul class="exp-bullets">
-                    <li>Built and tested full-stack features using React.js (frontend) and Node.js (backend) against a PostgreSQL database, validating behavior against formal requirements.</li>
-                    <li>Designed and queried PostgreSQL schemas and applied system design principles for clean REST API integration between frontend and backend services.</li>
-                    <li>Debugged cross-stack integration defects during weekly engineering check-ins and earned recognition from HR leadership for outstanding performance.</li>
-                  </ul>
-                  <div class="exp-tags">
-                    <span>React.js</span>
-                    <span>Node.js</span>
-                    <span>PostgreSQL</span>
-                    <span>REST APIs</span>
-                    <span>QA &amp; Debugging</span>
-                  </div>
-                </article>
-              </div>
 
-              <p class="section-kicker" style="margin: 1.8rem 0 1rem">EDUCATION</p>
-              <div class="experience-list">
-                <article class="exp-card">
-                  <div class="exp-header">
-                    <div>
-                      <h3 class="exp-role">B.Sc. in Software Engineering</h3>
-                      <p class="exp-company">Arab Academy for Science, Technology &amp; Maritime Transport (AASTMT) &nbsp;&middot;&nbsp; Smart Village, Giza</p>
-                    </div>
-                    <span class="exp-period">Feb 2023 &ndash; Jul 2026</span>
-                  </div>
-                  <ul class="exp-bullets">
-                    <li>Led a 6-person graduation team as Project Lead for <strong>Auto-Care AI</strong>, architecting and implementing ~95% of the full-stack, mobile, and Gemini AI platform.</li>
-                    <li>Focused on Software Architecture, Algorithms, Data Structures, Database Systems, and Automated Testing.</li>
-                  </ul>
-                  <div class="exp-tags">
-                    <span>Software Engineering</span>
-                    <span>System Design</span>
-                    <span>Algorithms</span>
-                    <span>Data Structures</span>
-                  </div>
-                </article>
-              </div>
-
-              <p class="section-kicker" style="margin: 1.8rem 0 1rem">CERTIFICATIONS &amp; LANGUAGES</p>
-              <div class="certs-grid">
-                <article class="cert-card">
-                  <h4>IBM / Coursera</h4>
-                  <ul>
-                    <li>Cloud Computing</li>
-                    <li>Delivering Quality Work with Agility</li>
-                    <li>Getting Started with Git and GitHub</li>
-                    <li>Web Development (HTML/CSS)</li>
-                  </ul>
-                </article>
-                <article class="cert-card">
-                  <h4>Mahara-Tech / ITI &amp; OHSC</h4>
-                  <ul>
-                    <li>Network Security <code>ID: QSBICOXTbH</code></li>
-                    <li>Ethical Hacking <code>ID: qrB1GmZcEi</code></li>
-                    <li>Computer Network Fundamentals <code>ID: MSkR7cxfJ0</code></li>
-                    <li>Cyber Security (OHSC) <code>ID: 822365</code></li>
-                  </ul>
-                </article>
-              </div>
-              <div class="lang-bar">
-                <span><strong>Arabic</strong> &middot; Native</span>
-                <span><strong>English</strong> &middot; Advanced (C1)</span>
-                <span><strong>Russian</strong> &middot; Elementary (A2)</span>
-              </div>
-            </div>
-
-            <div class="exp-view-col">
-              <p class="section-kicker" style="margin-bottom: 1rem">SKILLS &amp; TECH STACK</p>
-              <div class="stack-panel">
-                <div class="stack-group">
-                  <p class="stack-group-label">Languages</p>
-                  <div class="stack-tags">
-                    <a href="https://www.typescriptlang.org/" target="_blank" rel="noopener noreferrer"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/typescript/typescript-original.svg" alt="" /> TypeScript</a>
-                    <a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript" target="_blank" rel="noopener noreferrer"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/javascript/javascript-original.svg" alt="" /> JavaScript</a>
-                    <a href="https://www.python.org/" target="_blank" rel="noopener noreferrer"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/python/python-original.svg" alt="" /> Python</a>
-                    <a href="https://www.java.com/" target="_blank" rel="noopener noreferrer"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/java/java-original.svg" alt="" /> Java</a>
-                    <a href="https://isocpp.org/" target="_blank" rel="noopener noreferrer"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/cplusplus/cplusplus-original.svg" alt="" /> C / C++</a>
-                    <a href="https://www.postgresql.org/" target="_blank" rel="noopener noreferrer"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/postgresql/postgresql-original.svg" alt="" /> SQL</a>
+                    <dl class="profile-specs" dir="ltr">
+                      <div class="spec-row">
+                        <dt>degree:</dt>
+                        <dd>B.Sc. Software Eng &middot; AASTMT '26</dd>
+                      </div>
+                      <div class="spec-row">
+                        <dt>location:</dt>
+                        <dd>Giza, Egypt &middot; Remote worldwide</dd>
+                      </div>
+                      <div class="spec-row">
+                        <dt>role:</dt>
+                        <dd class="text-primary">Full-Stack &amp; AI Engineer</dd>
+                      </div>
+                      <div class="spec-row">
+                        <dt>status:</dt>
+                        <dd class="status-inline">
+                          <span class="status-dot" aria-hidden="true"></span>
+                          <span>available &mdash; freelance &middot; full-time &middot; MVP builds</span>
+                        </dd>
+                      </div>
+                      <div class="spec-row">
+                        <dt>shipped:</dt>
+                        <dd>4 flagship apps &middot; 8 certifications</dd>
+                      </div>
+                      <div class="spec-row">
+                        <dt>languages:</dt>
+                        <dd>Arabic (Native) &middot; English (C1) &middot; Russian (A2)</dd>
+                      </div>
+                      <div class="spec-row">
+                        <dt>version:</dt>
+                        <dd class="text-muted">v.2026.12</dd>
+                      </div>
+                    </dl>
                   </div>
                 </div>
 
-                <div class="stack-group">
-                  <p class="stack-group-label">Frontend</p>
-                  <div class="stack-tags">
-                    <a href="https://react.dev/" target="_blank" rel="noopener noreferrer"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/react/react-original.svg" alt="" /> React 19</a>
-                    <a href="https://nextjs.org/" target="_blank" rel="noopener noreferrer"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/nextjs/nextjs-original.svg" class="icon-invert" alt="" /> Next.js</a>
-                    <a href="https://vite.dev/" target="_blank" rel="noopener noreferrer"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/vite/vite-original.svg" alt="" /> Vite</a>
-                    <a href="https://tailwindcss.com/" target="_blank" rel="noopener noreferrer"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/tailwindcss/tailwindcss-original.svg" alt="" /> Tailwind CSS</a>
-                    <a href="https://developer.mozilla.org/en-US/docs/Web/API/Canvas_API" target="_blank" rel="noopener noreferrer"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/html5/html5-original.svg" alt="" /> HTML5 Canvas</a>
-                  </div>
-                </div>
-
-                <div class="stack-group">
-                  <p class="stack-group-label">Backend, Data &amp; Queues</p>
-                  <div class="stack-tags">
-                    <a href="https://nodejs.org/" target="_blank" rel="noopener noreferrer"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/nodejs/nodejs-original.svg" alt="" /> Node.js</a>
-                    <a href="https://expressjs.com/" target="_blank" rel="noopener noreferrer"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/express/express-original.svg" class="icon-invert" alt="" /> Express.js</a>
-                    <a href="https://www.prisma.io/" target="_blank" rel="noopener noreferrer"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/prisma/prisma-original.svg" class="icon-invert" alt="" /> Prisma ORM</a>
-                    <a href="https://www.postgresql.org/" target="_blank" rel="noopener noreferrer"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/postgresql/postgresql-original.svg" alt="" /> PostgreSQL</a>
-                    <a href="https://redis.io/" target="_blank" rel="noopener noreferrer"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/redis/redis-original.svg" alt="" /> Redis &amp; BullMQ</a>
-                  </div>
-                </div>
-
-                <div class="stack-group">
-                  <p class="stack-group-label">AI, Real-Time &amp; Testing</p>
-                  <div class="stack-tags">
-                    <a href="https://ai.google.dev/" target="_blank" rel="noopener noreferrer">
-                      <svg class="inline-tech-icon" viewBox="0 0 24 24" fill="#38bdf8" aria-hidden="true"><path d="M12 2C12 7.5 16.5 12 22 12C16.5 12 12 16.5 12 22C12 16.5 7.5 12 2 12C7.5 12 12 7.5 12 2Z"/></svg> Google Gemini AI
-                    </a>
-                    <a href="https://socket.io/" target="_blank" rel="noopener noreferrer"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/socketio/socketio-original.svg" class="icon-invert" alt="" /> Socket.IO</a>
-                    <a href="https://playwright.dev/" target="_blank" rel="noopener noreferrer"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/playwright/playwright-original.svg" alt="" /> Playwright E2E</a>
-                  </div>
-                </div>
-
-                <div class="stack-group">
-                  <p class="stack-group-label">Infrastructure &amp; Tools</p>
-                  <div class="stack-tags">
-                    <a href="https://www.docker.com/" target="_blank" rel="noopener noreferrer"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/docker/docker-original.svg" alt="" /> Docker Compose</a>
-                    <a href="https://azure.microsoft.com/" target="_blank" rel="noopener noreferrer"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/azure/azure-original.svg" alt="" /> Azure Cloud</a>
-                    <a href="https://git-scm.com/" target="_blank" rel="noopener noreferrer"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/git/git-original.svg" alt="" /> Git &amp; GitHub</a>
-                  </div>
+                <!-- Bottom Floating Rotated Pills -->
+                <div class="floating-pills pills-bottom" aria-hidden="true">
+                  <span class="float-pill pill-cyan">Node &amp; Postgres</span>
+                  <span class="float-pill pill-mint">real-time WS</span>
+                  <span class="float-pill pill-amber">Playwright &amp; Docker</span>
                 </div>
               </div>
             </div>
           </div>
         </section>
 
-        <!-- ── About Page ────────────────────────────────────── -->
-        <section class="page-view" data-view="about" id="about">
-          <section class="intro about-intro">
-            <p class="eyebrow">ABOUT ME</p>
-            <h1>Engineering full-stack products that are fast, clean, and built to ship.</h1>
-            <p class="intro-copy">
-              I'm Marwan El-Sawy, a Software Engineering graduate from AASTMT (Smart Village, Giza, Egypt). I design and ship end-to-end web applications, real-time backends, and Generative AI integrations—combining clean data modeling with automated testing and practical product polish.
-            </p>
-            <div class="story-cta-row">
-              <a class="story-cta primary direct-contact" href="mailto:marwan.sedky.elsawy@gmail.com">
-                Work With Me
-              </a>
-              <a
-                class="story-cta"
-                href="https://github.com/AAST1M"
-                target="_blank"
-                rel="noopener noreferrer"
-              >
-                Explore GitHub
-              </a>
-              <a class="story-cta" href="#projects" data-route="projects">
-                Browse Case Studies
+        <!-- KPI Metrics Strip -->
+        <section class="section metrics-section reveal">
+          <div class="container">
+            <div class="metrics-grid">
+              <div class="metric-item">
+                <span class="metric-value">4</span>
+                <span class="metric-label" data-i18n="metrics.m1">flagship apps shipped</span>
+              </div>
+              <div class="metric-item">
+                <span class="metric-value">95%</span>
+                <span class="metric-label" data-i18n="metrics.m2">Auto-Care AI built as lead</span>
+              </div>
+              <div class="metric-item">
+                <span class="metric-value">8</span>
+                <span class="metric-label" data-i18n="metrics.m3">IBM, ITI &amp; OHSC certs</span>
+              </div>
+              <div class="metric-item">
+                <span class="metric-value">21/21</span>
+                <span class="metric-label" data-i18n="metrics.m4">automated unit tests passing</span>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- Dual-Row Tech Stack Marquee -->
+        <section class="section marquee-section reveal" aria-label="Technology stack">
+          <div class="marquee-wrap" dir="ltr">
+            <div class="marquee-track track-left" id="marqueeRow1"></div>
+            <div class="marquee-track track-right" id="marqueeRow2"></div>
+          </div>
+        </section>
+
+        <!-- // CAT ~/CAPABILITIES.MD -->
+        <section class="section capabilities-section reveal">
+          <div class="container">
+            <div class="corner-frame section-header-box">
+              <span class="corner tl" aria-hidden="true"></span>
+              <span class="corner tr" aria-hidden="true"></span>
+              <span class="corner bl" aria-hidden="true"></span>
+              <span class="corner br" aria-hidden="true"></span>
+              <p class="section-kicker" dir="ltr">// CAT ~/CAPABILITIES.MD</p>
+              <h2 class="section-title" data-i18n="caps.title">
+                What I build and how it holds up.
+              </h2>
+            </div>
+
+            <div class="terminal-window">
+              <div class="terminal-bar" dir="ltr">
+                <div class="traffic-lights" aria-hidden="true">
+                  <span class="tl-red"></span>
+                  <span class="tl-yellow"></span>
+                  <span class="tl-green"></span>
+                </div>
+                <span class="terminal-bar-title">marwan@portfolio: ~/capabilities.md</span>
+              </div>
+              <div class="terminal-body caps-body">
+                <p class="caps-lead">
+                  <span class="prompt-dollar" dir="ltr">$</span>
+                  <span data-i18n="caps.lead">
+                    I design relational schemas, ship typed React and Next.js frontends, wire up real-time Node.js backends, and integrate Google Gemini AI into production workflows.
+                  </span>
+                </p>
+                <ul class="caps-list">
+                  <li>
+                    <span class="gt-accent" aria-hidden="true">&gt;</span>
+                    <div>
+                      <strong data-i18n="caps.item1Title">Full-stack web &amp; SaaS platforms:</strong>
+                      <span data-i18n="caps.item1Desc">React 19, Next.js, TypeScript, Tailwind CSS, Node.js, Express, Prisma ORM, and PostgreSQL built for maintainability.</span>
+                    </div>
+                  </li>
+                  <li>
+                    <span class="gt-accent" aria-hidden="true">&gt;</span>
+                    <div>
+                      <strong data-i18n="caps.item2Title">Multimodal AI &amp; real-time infrastructure:</strong>
+                      <span data-i18n="caps.item2Desc">Google Gemini photo/audio diagnostics, Socket.IO live GPS and Kanban sync, Redis mutex locks, and BullMQ background workers.</span>
+                    </div>
+                  </li>
+                  <li>
+                    <span class="gt-accent" aria-hidden="true">&gt;</span>
+                    <div>
+                      <strong data-i18n="caps.item3Title">Security, testing &amp; bilingual UX:</strong>
+                      <span data-i18n="caps.item3Desc">Argon2/JWT RBAC, Playwright E2E test suites, Docker Compose, ITI security fundamentals, and native English/Arabic RTL-LTR interfaces.</span>
+                    </div>
+                  </li>
+                </ul>
+              </div>
+            </div>
+
+            <div class="principles-stack">
+              <article class="principle-card">
+                <h3><span class="gt-accent">&gt;</span> <span data-i18n="principles.p1Title">Own the whole stack</span></h3>
+                <p data-i18n="principles.p1Desc">From PostgreSQL schema constraints to mobile PWA ergonomics, I close features end to end so nothing gets lost between frontend and backend handoffs.</p>
+              </article>
+              <article class="principle-card">
+                <h3><span class="gt-accent">&gt;</span> <span data-i18n="principles.p2Title">Guard state before shipping</span></h3>
+                <p data-i18n="principles.p2Desc">Finite state machines, 409 Conflict guards, atomic transactions, and Redis locks stop race conditions and corrupt writes before users ever hit them.</p>
+              </article>
+              <article class="principle-card">
+                <h3><span class="gt-accent">&gt;</span> <span data-i18n="principles.p3Title">Test what breaks in production</span></h3>
+                <p data-i18n="principles.p3Desc">Playwright end-to-end flows, unit test suites, and requirements-driven debugging mean every pull request ships with proof, not guesswork.</p>
+              </article>
+            </div>
+          </div>
+        </section>
+
+        <!-- // RUN --INTERACTIVE -->
+        <section class="section interactive-section reveal">
+          <div class="container">
+            <div class="corner-frame section-header-box centered">
+              <span class="corner tl" aria-hidden="true"></span>
+              <span class="corner tr" aria-hidden="true"></span>
+              <span class="corner bl" aria-hidden="true"></span>
+              <span class="corner br" aria-hidden="true"></span>
+              <p class="section-kicker" dir="ltr">// RUN --INTERACTIVE</p>
+              <h2 class="section-title">
+                <span data-i18n="term.titlePre">Choose what to</span>
+                <span class="text-gradient" data-i18n="term.titleAccent">inspect.</span>
+              </h2>
+              <p class="section-sub" data-i18n="term.sub">
+                Run projects, whoami, stack, certs, contact, or help for a direct route to the details.
+              </p>
+            </div>
+
+            <div class="terminal-window interactive-terminal" dir="ltr">
+              <div class="terminal-bar">
+                <div class="traffic-lights" aria-hidden="true">
+                  <span class="tl-red"></span>
+                  <span class="tl-yellow"></span>
+                  <span class="tl-green"></span>
+                </div>
+                <span class="terminal-bar-title">marwan@portfolio: ~$</span>
+                <span class="terminal-bar-hint">press / anywhere</span>
+              </div>
+              <div class="terminal-output" id="inlineTermOutput" aria-live="polite">
+                <div class="term-line term-accent">Marwan El-Sawy &mdash; full-stack &amp; generative AI software engineer.</div>
+                <div class="term-line term-muted">run 'projects', 'whoami', 'stack', 'certs', or 'help'.</div>
+              </div>
+              <form class="terminal-input-row" id="inlineTermForm" autocomplete="off">
+                <label class="term-prompt-label" for="inlineTermInput">marwan@work:~$</label>
+                <input
+                  type="text"
+                  id="inlineTermInput"
+                  class="term-input"
+                  placeholder="type 'help' to begin"
+                  spellcheck="false"
+                  aria-label="Interactive portfolio terminal command input"
+                />
+              </form>
+              <div class="terminal-quick-chips" aria-label="Quick terminal commands">
+                <button type="button" class="quick-cmd" data-cmd="help">help</button>
+                <button type="button" class="quick-cmd" data-cmd="whoami">whoami</button>
+                <button type="button" class="quick-cmd" data-cmd="projects">projects</button>
+                <button type="button" class="quick-cmd" data-cmd="stack">stack</button>
+                <button type="button" class="quick-cmd" data-cmd="certs">certs</button>
+                <button type="button" class="quick-cmd" data-cmd="experience">experience</button>
+                <button type="button" class="quick-cmd" data-cmd="clear">clear</button>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- // LS ~/WORK (Selected Work) -->
+        <section class="section work-section reveal">
+          <div class="container">
+            <div class="work-header-row">
+              <div class="corner-frame section-header-box work-header-box">
+                <span class="corner tl" aria-hidden="true"></span>
+                <span class="corner tr" aria-hidden="true"></span>
+                <span class="corner bl" aria-hidden="true"></span>
+                <span class="corner br" aria-hidden="true"></span>
+                <p class="section-kicker" dir="ltr">// LS ~/WORK</p>
+                <h2 class="section-title" data-i18n="work.title">Selected work</h2>
+                <p class="section-sub" data-i18n="work.sub">
+                  AI workflows, live commercial storefronts, real-time infrastructure, and interactive engineering tools shipped end to end.
+                </p>
+              </div>
+              <a href="#projects" class="btn btn-outline work-all-btn" data-route="projects">
+                <span data-i18n="work.allBtn">all projects</span>
+                <span aria-hidden="true">&rarr;</span>
               </a>
             </div>
-          </section>
 
-          <section class="about-layout" aria-label="About Marwan El-Sawy">
-            <article class="about-card about-highlight">
-              <p class="about-kicker">What I Focus On</p>
-              <h2>Full-Stack Web Apps, SaaS Systems &amp; Multimodal AI</h2>
-              <p>
-                From multi-role dashboards and live GPS dispatch to finite-state ticketing workflows and bilingual commercial storefronts, I own features across the entire stack—frontend UI, API architecture, database design, and E2E verification.
-              </p>
-              <p class="about-card-note">
-                Shipped <strong>Auto-Care AI</strong>, <strong>Billy's Belly Egypt</strong>, <strong>Deskly</strong>, and <strong>Mario Logic &amp; Algo Pro</strong>.
-              </p>
-            </article>
+            <div class="projects-grid" id="homeProjectsGrid"></div>
+          </div>
+        </section>
 
-            <article class="about-card">
-              <p class="about-kicker">Engineering Philosophy</p>
-              <p>
-                Good software starts with a solid relational schema and strict state transitions, and finishes with automated tests and clear PRs. I favor maintainable architecture over brittle hacks so teams can iterate confidently after launch.
-              </p>
-            </article>
-
-            <article class="about-card">
-              <p class="about-kicker">What Clients &amp; Teams Expect</p>
-              <ul class="about-list">
-                <li>Clean, typed React / Next.js / TypeScript UIs and scalable Node.js APIs</li>
-                <li>Practical Generative AI integration (Google Gemini &amp; LLM workflows)</li>
-                <li>Requirements-driven Playwright E2E and unit test coverage</li>
-                <li>Clear written English (C1), Agile/Scrum cadence, and fast turnaround</li>
-              </ul>
-            </article>
-
-            <article class="about-card">
-              <p class="about-kicker">Core Capabilities</p>
-              <div class="about-tags">
-                <span>React &amp; Next.js</span>
-                <span>TypeScript</span>
-                <span>Node.js &amp; Express</span>
-                <span>PostgreSQL &amp; Prisma</span>
-                <span>Redis &amp; BullMQ</span>
-                <span>Socket.IO</span>
-                <span>Google Gemini AI</span>
-                <span>Playwright E2E</span>
-                <span>Docker</span>
-                <span>Python / Java / C++</span>
+        <!-- // WHOAMI Split Narrative -->
+        <section class="section whoami-section reveal">
+          <div class="container whoami-grid">
+            <div class="whoami-left">
+              <div class="corner-frame section-header-box">
+                <span class="corner tl" aria-hidden="true"></span>
+                <span class="corner tr" aria-hidden="true"></span>
+                <span class="corner bl" aria-hidden="true"></span>
+                <span class="corner br" aria-hidden="true"></span>
+                <p class="section-kicker" dir="ltr">// WHOAMI</p>
+                <h2 class="section-title">
+                  <span data-i18n="whoami.titlePre">Engineering discipline and product speed,</span>
+                  <span class="text-gradient" data-i18n="whoami.titleAccent">in one seat.</span>
+                </h2>
               </div>
-            </article>
-          </section>
+
+              <p class="narrative-p" data-i18n="whoami.p1">
+                I am Marwan El-Sawy, a Software Engineering graduate from AASTMT (Smart Village, Giza) and former Full-Stack Development Trainee at Klenka IT Solutions, where HR leadership recognized my delivery on React, Node.js, and PostgreSQL production features.
+              </p>
+              <p class="narrative-p" data-i18n="whoami.p2">
+                Whether leading a 6-person graduation team to ship a multimodal Gemini AI dispatch platform or wiring bilingual live ordering flows for a commercial restaurant brand, I focus on clean architecture, tested edge cases, and code teams can scale after handoff.
+              </p>
+
+              <div class="whoami-actions">
+                <a href="#about" class="btn btn-primary" data-route="about">
+                  <span data-i18n="whoami.cta">how I work</span>
+                  <span aria-hidden="true">&rarr;</span>
+                </a>
+                <a href="#experience" class="btn btn-outline" data-route="experience">
+                  <span data-i18n="whoami.ctaExp">experience &amp; 8 certs</span>
+                </a>
+              </div>
+            </div>
+
+            <div class="terminal-window whoami-card" dir="ltr">
+              <div class="terminal-bar">
+                <div class="traffic-lights" aria-hidden="true">
+                  <span class="tl-red"></span>
+                  <span class="tl-yellow"></span>
+                  <span class="tl-green"></span>
+                </div>
+                <span class="terminal-bar-title">marwan@portfolio: ~$ whoami</span>
+              </div>
+              <div class="terminal-body whoami-spec-body">
+                <p class="whoami-cmd"><span class="prompt-dollar">$</span> cat profile.json</p>
+                <pre class="whoami-json">{
+  "name": "Marwan El-Sawy",
+  "base": "Giza, Egypt (UTC+2)",
+  "degree": "B.Sc. Software Engineering (AASTMT)",
+  "recent_role": "Full-Stack Trainee @ Klenka IT",
+  "core_stack": [
+    "React", "Next.js", "TypeScript",
+    "Node.js", "PostgreSQL", "Gemini AI"
+  ],
+  "security_certs": [
+    "ITI Network Security",
+    "ITI Ethical Hacking",
+    "OHSC Cyber Security"
+  ],
+  "languages": ["Arabic", "English (C1)", "Russian (A2)"],
+  "open_to": "Freelance · Full-Time · MVP Builds"
+}</pre>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- Collaborate CTA Card -->
+        <section class="section cta-section reveal">
+          <div class="container">
+            <div class="terminal-window cta-terminal">
+              <div class="cta-glow" aria-hidden="true"></div>
+              <div class="terminal-bar" dir="ltr">
+                <div class="traffic-lights" aria-hidden="true">
+                  <span class="tl-red"></span>
+                  <span class="tl-yellow"></span>
+                  <span class="tl-green"></span>
+                </div>
+                <span class="terminal-bar-title">marwan@portfolio: ~$ collaborate</span>
+              </div>
+              <div class="cta-body">
+                <p class="cta-eyebrow" dir="ltr"><span class="prompt-dollar">$</span> partner</p>
+                <h2 class="cta-title">
+                  <span data-i18n="cta.titlePre">Building a web app or AI product?</span>
+                  <span class="text-gradient" data-i18n="cta.titleAccent">Let's ship it cleanly.</span>
+                </h2>
+                <p class="cta-copy" id="homeCtaCopy" data-i18n="cta.copy">
+                  Available for full-stack TypeScript builds, Next.js storefronts, SaaS backends, and Google Gemini AI integrations.
+                </p>
+
+                <!-- Normal Public Mode Actions -->
+                <div class="cta-buttons direct-contact-group">
+                  <a href="mailto:marwan.sedky.elsawy@gmail.com" class="btn btn-primary direct-contact">
+                    marwan.sedky.elsawy@gmail.com
+                  </a>
+                  <a href="#contact" class="btn btn-outline" data-route="contact">
+                    <span data-i18n="cta.btnStart">start a conversation</span>
+                  </a>
+                </div>
+
+                <!-- Upwork-Safe Mode Actions (?source=upwork) -->
+                <div class="cta-buttons upwork-only-group" hidden>
+                  <a
+                    href="https://www.upwork.com/freelancers/~0160098596f04b3d03"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    class="btn btn-primary"
+                  >
+                    <span data-i18n="cta.upworkBtn">Message me on Upwork</span> &nearr;
+                  </a>
+                  <a
+                    href="https://github.com/AAST1M"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    class="btn btn-outline"
+                  >
+                    GitHub (@AAST1M) &nearr;
+                  </a>
+                </div>
+              </div>
+            </div>
+          </div>
         </section>
       </section>
 
-      <footer id="contact" class="contact" aria-label="Contact links">
-        <p class="contact-copy" id="contactCopy">
-          Looking for a full-stack or AI engineer for your next build? Let's connect.
-        </p>
-        <div class="contact-links">
-          <a class="contact-link-btn direct-contact" href="mailto:marwan.sedky.elsawy@gmail.com">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-              <rect x="2" y="4" width="20" height="16" rx="2"/>
-              <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/>
-            </svg>
-            Email
-          </a>
-          <a class="contact-link-btn direct-contact" href="tel:+201202468444">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-              <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/>
-            </svg>
-            Phone
-          </a>
-          <a
-            class="contact-link-btn direct-contact"
-            href="https://wa.me/201202468444"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <svg viewBox="0 0 24 24" fill="none" stroke="#4ade80" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-              <path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/>
-            </svg>
-            WhatsApp
-          </a>
-          <a
-            class="contact-link-btn"
-            href="https://github.com/AAST1M"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-              <path d="M12 2C6.48 2 2 6.58 2 12.26c0 4.53 2.87 8.37 6.84 9.73.5.09.68-.22.68-.49 0-.24-.01-.88-.01-1.72-2.78.62-3.37-1.37-3.37-1.37-.45-1.18-1.11-1.49-1.11-1.49-.91-.64.07-.63.07-.63 1 .07 1.53 1.06 1.53 1.06.89 1.57 2.34 1.12 2.91.85.09-.66.35-1.12.63-1.38-2.22-.26-4.56-1.14-4.56-5.08 0-1.12.39-2.04 1.03-2.76-.1-.26-.45-1.3.1-2.72 0 0 .84-.28 2.75 1.05A9.38 9.38 0 0 1 12 6.84c.85 0 1.71.12 2.51.35 1.91-1.33 2.75-1.05 2.75-1.05.55 1.42.2 2.46.1 2.72.64.72 1.03 1.64 1.03 2.76 0 3.95-2.34 4.82-4.57 5.07.36.32.68.94.68 1.9 0 1.37-.01 2.48-.01 2.82 0 .27.18.59.69.49A10.02 10.02 0 0 0 22 12.26C22 6.58 17.52 2 12 2Z" />
-            </svg>
-            GitHub
-          </a>
-        </div>
-      </footer>
+      <!-- ================================================================ -->
+      <!-- VIEW 2: ABOUT                                                    -->
+      <!-- ================================================================ -->
+      <section class="page-view" data-view="about" id="about">
+        <section class="section">
+          <div class="container">
+            <div class="corner-frame section-header-box">
+              <span class="corner tl" aria-hidden="true"></span>
+              <span class="corner tr" aria-hidden="true"></span>
+              <span class="corner bl" aria-hidden="true"></span>
+              <span class="corner br" aria-hidden="true"></span>
+              <p class="section-kicker" dir="ltr">// WHOAMI</p>
+              <h1 class="page-h1">
+                <span data-i18n="about.h1Pre">Full-stack depth,</span>
+                <span class="text-gradient" data-i18n="about.h1Accent">shipped with proof.</span>
+              </h1>
+            </div>
+
+            <div class="terminal-window about-hero-terminal">
+              <div class="terminal-bar" dir="ltr">
+                <div class="traffic-lights" aria-hidden="true">
+                  <span class="tl-red"></span>
+                  <span class="tl-yellow"></span>
+                  <span class="tl-green"></span>
+                </div>
+                <span class="terminal-bar-title">marwan@portfolio: ~$ whoami --verbose</span>
+              </div>
+              <div class="about-hero-body">
+                <img
+                  src="./assets/marwan-portrait.webp"
+                  alt="Marwan El-Sawy"
+                  class="about-portrait"
+                  width="200"
+                  height="200"
+                />
+                <div class="about-story">
+                  <p data-i18n="about.story1">
+                    I'm Marwan El-Sawy, a Software Engineering graduate from the Arab Academy for Science, Technology &amp; Maritime Transport (AASTMT, Smart Village, Giza, Egypt). I build full-stack web applications, real-time systems, and Generative AI features using React, Next.js, TypeScript, Node.js, and PostgreSQL.
+                  </p>
+                  <p data-i18n="about.story2">
+                    At Klenka IT Solutions, I worked inside a live React.js, Node.js, and PostgreSQL codebase, designing schemas, integrating REST APIs, and closing cross-stack bugs against formal specs. For my graduation project, Auto-Care AI, I led a 6-person team and built roughly 95% of the full-stack, mobile, real-time GPS dispatch, and Google Gemini diagnostic platform.
+                  </p>
+                  <div class="lang-pills">
+                    <span class="cap-chip">Arabic &middot; Native</span>
+                    <span class="cap-chip">English &middot; Fluent (C1)</span>
+                    <span class="cap-chip">Russian &middot; Basic (A2)</span>
+                    <span class="cap-chip">UTC+2 &middot; EU &amp; US Overlap</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="domains-grid">
+              <article class="domain-card">
+                <p class="domain-index" dir="ltr">01 // AI &amp; REAL-TIME</p>
+                <h3 data-i18n="about.d1Title">Multimodal AI &amp; WebSockets</h3>
+                <p data-i18n="about.d1Desc">Google Gemini vision/audio analysis piped into structured JSON reports, paired with Socket.IO live dispatch and Redis concurrency locks.</p>
+              </article>
+              <article class="domain-card">
+                <p class="domain-index" dir="ltr">02 // E-COMMERCE</p>
+                <h3 data-i18n="about.d2Title">Live Commercial Storefronts</h3>
+                <p data-i18n="about.d2Desc">Bilingual EN/AR Next.js ordering experiences integrated with live restaurant REST APIs, multi-branch menus, loyalty tiers, and conversion tracking.</p>
+              </article>
+              <article class="domain-card">
+                <p class="domain-index" dir="ltr">03 // SAAS &amp; MONOREPOS</p>
+                <h3 data-i18n="about.d3Title">Type-Safe Backend Architecture</h3>
+                <p data-i18n="about.d3Desc">Shared-package TypeScript monorepos, Prisma/PostgreSQL models, strict finite state machines, BullMQ cron workers, and Docker Compose setups.</p>
+              </article>
+              <article class="domain-card">
+                <p class="domain-index" dir="ltr">04 // QUALITY &amp; SECURITY</p>
+                <h3 data-i18n="about.d4Title">Automated Testing &amp; Hardening</h3>
+                <p data-i18n="about.d4Desc">Playwright E2E tests, Node.js test suites, Argon2/JWT authentication, rate limiting, and verified ITI Network Security &amp; Ethical Hacking training.</p>
+              </article>
+            </div>
+          </div>
+        </section>
+      </section>
+
+      <!-- ================================================================ -->
+      <!-- VIEW 3: PROJECTS                                                 -->
+      <!-- ================================================================ -->
+      <section class="page-view" data-view="projects" id="projects">
+        <section class="section">
+          <div class="container">
+            <div class="corner-frame section-header-box">
+              <span class="corner tl" aria-hidden="true"></span>
+              <span class="corner tr" aria-hidden="true"></span>
+              <span class="corner bl" aria-hidden="true"></span>
+              <span class="corner br" aria-hidden="true"></span>
+              <p class="section-kicker" dir="ltr">// LS ~/WORK --ALL</p>
+              <h1 class="page-h1">
+                <span data-i18n="projects.h1Pre">Products I've</span>
+                <span class="text-gradient" data-i18n="projects.h1Accent">shipped.</span>
+              </h1>
+              <p class="section-sub" data-i18n="projects.sub">
+                Every project below has real architecture, live commercial traffic, or verified automated tests. Click any card to inspect the full case study.
+              </p>
+            </div>
+
+            <div class="filter-bar" id="projectFilters" role="tablist" aria-label="Filter projects by domain">
+              <button type="button" class="filter-pill is-active" data-filter="all" data-i18n="projects.fAll">All (4)</button>
+              <button type="button" class="filter-pill" data-filter="ai">AI &amp; Real-Time</button>
+              <button type="button" class="filter-pill" data-filter="ecommerce">Live E-Commerce</button>
+              <button type="button" class="filter-pill" data-filter="saas">SaaS Monorepo</button>
+              <button type="button" class="filter-pill" data-filter="tools">Engineering Tool</button>
+            </div>
+
+            <div class="projects-grid" id="allProjectsGrid"></div>
+          </div>
+        </section>
+      </section>
+
+      <!-- ================================================================ -->
+      <!-- VIEW 4: EXPERIENCE & CREDENTIALS                                 -->
+      <!-- ================================================================ -->
+      <section class="page-view" data-view="experience" id="experience">
+        <section class="section">
+          <div class="container">
+            <div class="corner-frame section-header-box">
+              <span class="corner tl" aria-hidden="true"></span>
+              <span class="corner tr" aria-hidden="true"></span>
+              <span class="corner bl" aria-hidden="true"></span>
+              <span class="corner br" aria-hidden="true"></span>
+              <p class="section-kicker" dir="ltr">// CAT ~/EXPERIENCE.LOG</p>
+              <h1 class="page-h1">
+                <span data-i18n="exp.h1Pre">Experience, education &amp;</span>
+                <span class="text-gradient" data-i18n="exp.h1Accent">8 verified certs.</span>
+              </h1>
+            </div>
+
+            <div class="exp-grid">
+              <!-- Timeline Column -->
+              <div class="exp-col">
+                <article class="terminal-window exp-card">
+                  <div class="terminal-bar" dir="ltr">
+                    <div class="traffic-lights" aria-hidden="true">
+                      <span class="tl-red"></span><span class="tl-yellow"></span><span class="tl-green"></span>
+                    </div>
+                    <span class="terminal-bar-title">work_experience // klenka_it</span>
+                  </div>
+                  <div class="terminal-body">
+                    <div class="exp-top">
+                      <div>
+                        <h3>Full-Stack Development Trainee</h3>
+                        <p class="exp-org">Klenka IT Solutions &middot; Cairo, Egypt</p>
+                      </div>
+                      <span class="exp-date" dir="ltr">May 2026 &ndash; Jul 2026</span>
+                    </div>
+                    <ul class="exp-list">
+                      <li>Built and verified full-stack features inside an existing React.js, Node.js, and PostgreSQL codebase against formal engineering requirements.</li>
+                      <li>Designed and queried relational PostgreSQL tables and wired clean REST API contracts between frontend views and backend services.</li>
+                      <li>Debugged cross-stack defects during engineering reviews and earned recognition from HR leadership for outstanding performance.</li>
+                    </ul>
+                    <div class="exp-tags">
+                      <span>React.js</span><span>Node.js</span><span>PostgreSQL</span><span>REST APIs</span><span>Debugging</span>
+                    </div>
+                  </div>
+                </article>
+
+                <article class="terminal-window exp-card">
+                  <div class="terminal-bar" dir="ltr">
+                    <div class="traffic-lights" aria-hidden="true">
+                      <span class="tl-red"></span><span class="tl-yellow"></span><span class="tl-green"></span>
+                    </div>
+                    <span class="terminal-bar-title">education // aastmt_se</span>
+                  </div>
+                  <div class="terminal-body">
+                    <div class="exp-top">
+                      <div>
+                        <h3>B.Sc. in Software Engineering</h3>
+                        <p class="exp-org">Arab Academy for Science, Technology &amp; Maritime Transport (AASTMT) &middot; Smart Village, Giza</p>
+                      </div>
+                      <span class="exp-date" dir="ltr">Feb 2023 &ndash; Jul 2026</span>
+                    </div>
+                    <ul class="exp-list">
+                      <li>Graduation Project Team Lead for <strong>Auto-Care AI</strong>, architecting and writing ~95% of the full-stack, mobile PWA, real-time dispatch, and Google Gemini AI platform.</li>
+                      <li>Core coursework: Software Architecture, Database Systems, Algorithms, Data Structures, Networking, and Automated Testing.</li>
+                    </ul>
+                    <div class="exp-tags">
+                      <span>Software Architecture</span><span>Algorithms</span><span>Databases</span><span>Testing</span>
+                    </div>
+                  </div>
+                </article>
+              </div>
+
+              <!-- Certifications Column -->
+              <div class="exp-col">
+                <article class="terminal-window exp-card">
+                  <div class="terminal-bar" dir="ltr">
+                    <div class="traffic-lights" aria-hidden="true">
+                      <span class="tl-red"></span><span class="tl-yellow"></span><span class="tl-green"></span>
+                    </div>
+                    <span class="terminal-bar-title">certs // mahara-tech_iti &amp; ohsc</span>
+                  </div>
+                  <div class="terminal-body">
+                    <h3 class="cert-group-title">Security &amp; Networking (4 Verified IDs)</h3>
+                    <ul class="cert-list">
+                      <li>
+                        <span>Network Security &mdash; Mahara-Tech / ITI</span>
+                        <code dir="ltr">ID: QSBICOXTbH</code>
+                      </li>
+                      <li>
+                        <span>Ethical Hacking &mdash; Mahara-Tech / ITI</span>
+                        <code dir="ltr">ID: qrB1GmZcEi</code>
+                      </li>
+                      <li>
+                        <span>Computer Network Fundamentals &mdash; Mahara-Tech / ITI</span>
+                        <code dir="ltr">ID: MSkR7cxfJ0</code>
+                      </li>
+                      <li>
+                        <span>Cyber Security &mdash; Oxford Home Study Centre (OHSC)</span>
+                        <code dir="ltr">ID: 822365</code>
+                      </li>
+                    </ul>
+                  </div>
+                </article>
+
+                <article class="terminal-window exp-card">
+                  <div class="terminal-bar" dir="ltr">
+                    <div class="traffic-lights" aria-hidden="true">
+                      <span class="tl-red"></span><span class="tl-yellow"></span><span class="tl-green"></span>
+                    </div>
+                    <span class="terminal-bar-title">certs // ibm_coursera</span>
+                  </div>
+                  <div class="terminal-body">
+                    <h3 class="cert-group-title">Cloud, Agile &amp; Engineering (IBM / Coursera)</h3>
+                    <ul class="cert-list">
+                      <li><span>Introduction to Cloud Computing</span><code dir="ltr">IBM</code></li>
+                      <li><span>Delivering Quality Work with Agility</span><code dir="ltr">IBM</code></li>
+                      <li><span>Getting Started with Git and GitHub</span><code dir="ltr">IBM</code></li>
+                      <li><span>Introduction to Web Development (HTML/CSS/JS)</span><code dir="ltr">IBM</code></li>
+                    </ul>
+                  </div>
+                </article>
+              </div>
+            </div>
+          </div>
+        </section>
+      </section>
+
+      <!-- ================================================================ -->
+      <!-- VIEW 5: CONTACT                                                  -->
+      <!-- ================================================================ -->
+      <section class="page-view" data-view="contact" id="contact">
+        <section class="section">
+          <div class="container">
+            <div class="corner-frame section-header-box">
+              <span class="corner tl" aria-hidden="true"></span>
+              <span class="corner tr" aria-hidden="true"></span>
+              <span class="corner bl" aria-hidden="true"></span>
+              <span class="corner br" aria-hidden="true"></span>
+              <p class="section-kicker" dir="ltr">// $ PARTNER</p>
+              <h1 class="page-h1">
+                <span data-i18n="contact.h1Pre">Let's build something that</span>
+                <span class="text-gradient" data-i18n="contact.h1Accent">ships.</span>
+              </h1>
+              <p class="section-sub" id="contactPageSub" data-i18n="contact.sub">
+                Startups, founders, and engineering teams: if you need a full-stack web app, SaaS feature, or Gemini AI workflow built cleanly, let's talk.
+              </p>
+            </div>
+
+            <!-- Standard Public Contact Grid -->
+            <div class="contact-grid direct-contact-group">
+              <!-- Left: Terminal Message Composer -->
+              <div class="terminal-window">
+                <div class="terminal-bar" dir="ltr">
+                  <div class="traffic-lights" aria-hidden="true">
+                    <span class="tl-red"></span><span class="tl-yellow"></span><span class="tl-green"></span>
+                  </div>
+                  <span class="terminal-bar-title">marwan@giza: ~$ compose --to work</span>
+                </div>
+                <form class="terminal-body compose-form" id="composeForm">
+                  <div class="field-group">
+                    <label for="senderName" dir="ltr"><span class="prompt-dollar">$</span> your_name</label>
+                    <input type="text" id="senderName" placeholder="Alex Mercer" required />
+                  </div>
+                  <div class="field-group">
+                    <label for="senderEmail" dir="ltr"><span class="prompt-dollar">$</span> your_email</label>
+                    <input type="email" id="senderEmail" placeholder="alex@company.com" required />
+                  </div>
+                  <div class="field-group">
+                    <label for="senderMessage" dir="ltr"><span class="prompt-dollar">$</span> message</label>
+                    <textarea id="senderMessage" rows="5" placeholder="Tell me about your project, stack, timeline, or role..." required></textarea>
+                  </div>
+                  <div class="compose-actions">
+                    <button type="submit" class="btn btn-primary">
+                      <span data-i18n="contact.sendGmail">send via email</span> &rarr;
+                    </button>
+                    <button type="button" class="btn btn-outline" id="copyEmailBtn">
+                      <span id="copyEmailText" data-i18n="contact.copyEmail">copy email</span>
+                    </button>
+                  </div>
+                </form>
+              </div>
+
+              <!-- Right: Socials Terminal Card -->
+              <div class="terminal-window">
+                <div class="terminal-bar" dir="ltr">
+                  <div class="traffic-lights" aria-hidden="true">
+                    <span class="tl-red"></span><span class="tl-yellow"></span><span class="tl-green"></span>
+                  </div>
+                  <span class="terminal-bar-title">marwan@giza: ~$ cat ~/socials</span>
+                </div>
+                <div class="terminal-body socials-list">
+                  <a class="social-row direct-contact" href="mailto:marwan.sedky.elsawy@gmail.com">
+                    <div>
+                      <strong>Email</strong>
+                      <span dir="ltr">marwan.sedky.elsawy@gmail.com</span>
+                    </div>
+                    <span class="social-arrow" aria-hidden="true">&nearr;</span>
+                  </a>
+                  <a class="social-row" href="https://github.com/AAST1M" target="_blank" rel="noopener noreferrer">
+                    <div>
+                      <strong>GitHub</strong>
+                      <span dir="ltr">github.com/AAST1M</span>
+                    </div>
+                    <span class="social-arrow" aria-hidden="true">&nearr;</span>
+                  </a>
+                  <a class="social-row" href="https://www.upwork.com/freelancers/~0160098596f04b3d03" target="_blank" rel="noopener noreferrer">
+                    <div>
+                      <strong>Upwork (Rising Talent)</strong>
+                      <span dir="ltr">upwork.com/freelancers/~0160098596f04b3d03</span>
+                    </div>
+                    <span class="social-arrow" aria-hidden="true">&nearr;</span>
+                  </a>
+                  <a class="social-row direct-contact" href="https://wa.me/201202468444" target="_blank" rel="noopener noreferrer">
+                    <div>
+                      <strong>WhatsApp</strong>
+                      <span dir="ltr">wa.me/201202468444</span>
+                    </div>
+                    <span class="social-arrow" aria-hidden="true">&nearr;</span>
+                  </a>
+                  <a class="social-row direct-contact" href="tel:+201202468444">
+                    <div>
+                      <strong>Phone</strong>
+                      <span dir="ltr">+20 120 246 8444</span>
+                    </div>
+                    <span class="social-arrow" aria-hidden="true">&nearr;</span>
+                  </a>
+                </div>
+              </div>
+            </div>
+
+            <!-- Upwork-Safe Contact Replacement (?source=upwork) -->
+            <div class="terminal-window upwork-safe-contact upwork-only-group" hidden>
+              <div class="terminal-bar" dir="ltr">
+                <div class="traffic-lights" aria-hidden="true">
+                  <span class="tl-red"></span><span class="tl-yellow"></span><span class="tl-green"></span>
+                </div>
+                <span class="terminal-bar-title">marwan@upwork: ~$ cat ~/links</span>
+              </div>
+              <div class="terminal-body">
+                <p class="narrative-p">
+                  Viewing via Upwork? All communication and contracts stay on Upwork in full compliance with Upwork's Terms of Service. Inspect my code on GitHub or message me directly on my Rising Talent profile.
+                </p>
+                <div class="socials-list">
+                  <a class="social-row" href="https://www.upwork.com/freelancers/~0160098596f04b3d03" target="_blank" rel="noopener noreferrer">
+                    <div>
+                      <strong>Upwork Profile (Rising Talent)</strong>
+                      <span dir="ltr">upwork.com/freelancers/~0160098596f04b3d03</span>
+                    </div>
+                    <span class="social-arrow" aria-hidden="true">&nearr;</span>
+                  </a>
+                  <a class="social-row" href="https://github.com/AAST1M" target="_blank" rel="noopener noreferrer">
+                    <div>
+                      <strong>GitHub Repositories</strong>
+                      <span dir="ltr">github.com/AAST1M</span>
+                    </div>
+                    <span class="social-arrow" aria-hidden="true">&nearr;</span>
+                  </a>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+      </section>
     </main>
 
-    <!-- Fixed Viewport Project Case Study Modal -->
-    <div
-      class="project-modal"
-      id="projectModal"
-      role="dialog"
-      aria-modal="true"
-      aria-labelledby="modalTitle"
-      hidden
-    >
-      <div class="modal-backdrop" id="modalBackdrop"></div>
-      <div class="modal-panel" role="document">
-        <button
-          class="modal-close"
-          id="modalClose"
-          type="button"
-          aria-label="Close project details"
-        >
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-            <line x1="18" y1="6" x2="6" y2="18"/>
-            <line x1="6" y1="6" x2="18" y2="18"/>
-          </svg>
-        </button>
-        <div class="modal-scroll">
-          <div class="modal-media" id="modalMedia"></div>
-          <div class="modal-body">
-            <p class="modal-kicker" id="modalKicker"></p>
-            <h2 class="modal-title" id="modalTitle"></h2>
-            <p class="modal-role" id="modalRole"></p>
-            <p class="modal-description" id="modalDescription"></p>
-            <ul class="modal-highlights" id="modalHighlights"></ul>
-            <div class="modal-tags" id="modalTags"></div>
-            <div class="modal-links" id="modalLinks"></div>
+    <!-- Footer -->
+    <footer class="site-footer">
+      <div class="container footer-inner">
+        <p class="footer-left" dir="ltr">
+          <span class="prompt-dollar">$</span> &copy; 2026 Marwan El-Sawy &mdash; Full-Stack &amp; AI Engineer <span class="text-muted">v.2026.12</span>
+        </p>
+        <div class="footer-right">
+          <span class="footer-status">
+            <span class="status-dot" aria-hidden="true"></span>
+            <span data-i18n="footer.status">available &mdash; freelance &middot; full-time &middot; MVP builds</span>
+          </span>
+          <div class="footer-links">
+            <a href="mailto:marwan.sedky.elsawy@gmail.com" class="direct-contact">Email</a>
+            <a href="https://github.com/AAST1M" target="_blank" rel="noopener noreferrer">GitHub</a>
+            <a href="https://www.upwork.com/freelancers/~0160098596f04b3d03" target="_blank" rel="noopener noreferrer">Upwork</a>
+            <a href="https://wa.me/201202468444" target="_blank" rel="noopener noreferrer" class="direct-contact">WhatsApp</a>
+            <a href="#experience" data-route="experience">credentials</a>
+          </div>
+        </div>
+      </div>
+    </footer>
+
+    <!-- Command Palette Modal (/ or Ctrl+K) -->
+    <div class="modal-overlay" id="cmdModal" role="dialog" aria-modal="true" aria-label="Command palette" hidden>
+      <div class="modal-backdrop" data-close="cmd"></div>
+      <div class="terminal-window cmd-dialog" dir="ltr">
+        <div class="terminal-bar">
+          <div class="traffic-lights" aria-hidden="true">
+            <span class="tl-red"></span><span class="tl-yellow"></span><span class="tl-green"></span>
+          </div>
+          <span class="terminal-bar-title">marwan-elsawy ~ $</span>
+          <button type="button" class="modal-x" data-close="cmd" aria-label="Close command palette">ESC</button>
+        </div>
+        <div class="terminal-output cmd-output" id="cmdOutput">
+          <div class="term-line term-accent">Command Palette &mdash; jump anywhere or inspect stack.</div>
+          <div class="term-line term-muted">Try: projects, about, experience, contact, whoami, stack, certs, theme, lang, clear</div>
+        </div>
+        <form class="terminal-input-row" id="cmdForm" autocomplete="off">
+          <label class="term-prompt-label" for="cmdInput">marwan@work:~$</label>
+          <input type="text" id="cmdInput" class="term-input" placeholder="type a command or click below..." spellcheck="false" />
+        </form>
+        <div class="cmd-shortcuts">
+          <button type="button" class="quick-cmd" data-modal-cmd="home">home</button>
+          <button type="button" class="quick-cmd" data-modal-cmd="projects">projects</button>
+          <button type="button" class="quick-cmd" data-modal-cmd="about">about</button>
+          <button type="button" class="quick-cmd" data-modal-cmd="experience">experience</button>
+          <button type="button" class="quick-cmd" data-modal-cmd="contact">contact</button>
+          <button type="button" class="quick-cmd" data-modal-cmd="theme">toggle theme</button>
+          <button type="button" class="quick-cmd" data-modal-cmd="lang">EN / ع</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Project Case Study Modal -->
+    <div class="modal-overlay" id="projectModal" role="dialog" aria-modal="true" aria-labelledby="pmTitle" hidden>
+      <div class="modal-backdrop" data-close="project"></div>
+      <div class="terminal-window project-dialog">
+        <div class="terminal-bar" dir="ltr">
+          <div class="traffic-lights" aria-hidden="true">
+            <span class="tl-red"></span><span class="tl-yellow"></span><span class="tl-green"></span>
+          </div>
+          <span class="terminal-bar-title" id="pmBarTitle">marwan@portfolio: ~/work/case-study</span>
+          <button type="button" class="modal-x" data-close="project" aria-label="Close case study">ESC</button>
+        </div>
+        <div class="pm-scroll">
+          <div class="pm-gallery" id="pmGallery"></div>
+          <div class="pm-body">
+            <div class="pm-meta-row">
+              <span class="pm-category" id="pmCategory"></span>
+              <span class="pm-year" id="pmYear" dir="ltr"></span>
+            </div>
+            <h2 class="pm-title" id="pmTitle"></h2>
+            <p class="pm-role" id="pmRole"></p>
+            <p class="pm-desc" id="pmDesc"></p>
+            <h3 class="pm-subhead" dir="ltr">// KEY ARCHITECTURE &amp; IMPACT</h3>
+            <ul class="pm-highlights" id="pmHighlights"></ul>
+            <div class="pm-tags" id="pmTags"></div>
+            <div class="pm-links" id="pmLinks"></div>
           </div>
         </div>
       </div>
