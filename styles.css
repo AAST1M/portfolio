@@ -2079,7 +2079,7 @@ html.dark .tech-orb img.invert-dark {
 
 .reveal.reveal-visible {
   opacity: 1;
-  transform: translateY(0);
+  transform: none;
 }
 
 /* ── Responsive Breakpoints ─────────────────────────────────────────────── */
