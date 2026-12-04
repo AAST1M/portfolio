@@ -1081,13 +1081,7 @@ html.dark .tech-orb img.invert-dark {
   gap: 0.46rem;
 }
 
-.traffic-lights span {
-  width: 11px;
-  height: 11px;
-  border-radius: 999px;
-  display: inline-block;
-}
-
+.traffic-lights span,
 .traffic-lights .tl-btn {
   width: 12px;
   height: 12px;
@@ -1097,26 +1091,36 @@ html.dark .tech-orb img.invert-dark {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  cursor: pointer;
   position: relative;
   transition: transform 0.15s ease, filter 0.15s ease;
 }
 
+.traffic-lights span {
+  cursor: default;
+}
+
+.traffic-lights .tl-btn {
+  cursor: pointer;
+}
+
+.traffic-lights span::after,
 .traffic-lights .tl-btn::after {
   font-family: var(--font-mono);
   font-size: 9px;
   font-weight: 800;
   line-height: 1;
-  color: rgba(0, 0, 0, 0.65);
+  color: rgba(0, 0, 0, 0.68);
   opacity: 0;
   transition: opacity 0.15s ease;
 }
 
+.traffic-lights:hover span::after,
 .traffic-lights:hover .tl-btn::after,
 .traffic-lights .tl-btn:focus-visible::after {
   opacity: 1;
 }
 
+.traffic-lights span:hover,
 .traffic-lights .tl-btn:hover {
   transform: scale(1.12);
   filter: brightness(1.06);
