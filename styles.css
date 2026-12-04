@@ -2096,6 +2096,129 @@ html.dark .tech-orb img.invert-dark {
   gap: 0.75rem;
 }
 
+/* ── Tech Stack Inspector Pop-Out Modal ─────────────────────────────────── */
+.tech-dialog {
+  position: relative;
+  z-index: 2;
+  width: min(560px, 100%);
+  box-shadow: var(--shadow-glow);
+  animation: fadeSlideIn 0.22s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.tm-body {
+  padding: 1.65rem 1.75rem 1.75rem;
+}
+
+.tm-header {
+  display: flex;
+  align-items: center;
+  gap: 1.1rem;
+  margin-bottom: 1.15rem;
+}
+
+.tm-orb {
+  width: 64px;
+  height: 64px;
+  border-radius: 999px;
+  background: var(--bg);
+  border: 1.5px solid var(--orb-ring, rgba(var(--primary-rgb), 0.5));
+  box-shadow: 0 0 28px -6px var(--orb-glow, rgba(var(--primary-rgb), 0.45));
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.tm-orb img,
+.tm-orb svg {
+  width: 32px;
+  height: 32px;
+}
+
+html.dark .tm-orb img.invert-dark {
+  filter: invert(1) brightness(1.1);
+}
+
+.tm-category {
+  margin: 0 0 0.2rem;
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--primary);
+}
+
+.tm-title {
+  margin: 0;
+  font-size: 1.45rem;
+  color: var(--fg);
+}
+
+.tm-desc {
+  margin: 0 0 1.25rem;
+  font-size: 0.96rem;
+  color: var(--muted-fg);
+  line-height: 1.65;
+}
+
+.tm-used-block {
+  margin-bottom: 1.4rem;
+}
+
+.tm-subhead {
+  margin: 0 0 0.6rem;
+  font-family: var(--font-mono);
+  font-size: 0.74rem;
+  letter-spacing: 0.08em;
+  color: var(--primary);
+}
+
+.tm-projects {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.tm-proj-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  padding: 0.38rem 0.8rem;
+  border-radius: 10px;
+  background: rgba(var(--primary-rgb), 0.1);
+  border: 1px solid rgba(var(--primary-rgb), 0.32);
+  color: var(--primary);
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: transform 0.16s ease, background-color 0.16s ease;
+}
+
+.tm-proj-chip:hover {
+  transform: translateY(-1px);
+  background: rgba(var(--primary-rgb), 0.18);
+}
+
+.tm-proj-badge {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.38rem 0.8rem;
+  border-radius: 10px;
+  background: var(--muted-bg);
+  border: 1px solid var(--border);
+  color: var(--muted-fg);
+  font-family: var(--font-mono);
+  font-size: 0.76rem;
+}
+
+.tm-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.7rem;
+  padding-top: 0.25rem;
+}
+
 /* ── Reveal Animation ───────────────────────────────────────────────────── */
 .reveal {
   opacity: 0;

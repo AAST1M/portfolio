@@ -1079,6 +1079,42 @@
       </div>
     </div>
 
+    <!-- Tech Stack Inspector Pop-Out Window -->
+    <div class="modal-overlay" id="techModal" role="dialog" aria-modal="true" aria-labelledby="tmTitle" hidden>
+      <div class="modal-backdrop" data-close="tech"></div>
+      <div class="terminal-window tech-dialog">
+        <div class="terminal-bar" dir="ltr">
+          <div class="traffic-lights">
+            <button type="button" class="tl-btn tl-red" data-close="tech" aria-label="Close window" title="Close"></button>
+            <span class="tl-yellow" aria-hidden="true"></span>
+            <span class="tl-green" aria-hidden="true"></span>
+          </div>
+          <span class="terminal-bar-title" id="tmBarTitle">marwan@stack: ~$ inspect</span>
+          <button type="button" class="modal-x" data-close="tech" aria-label="Close tech details">ESC</button>
+        </div>
+        <div class="tm-body">
+          <div class="tm-header">
+            <div class="tm-orb" id="tmOrb"></div>
+            <div>
+              <p class="tm-category" id="tmCategory" dir="ltr"></p>
+              <h2 class="tm-title" id="tmTitle"></h2>
+            </div>
+          </div>
+          <p class="tm-desc" id="tmDesc"></p>
+          <div class="tm-used-block" id="tmUsedBlock">
+            <p class="tm-subhead" dir="ltr">// USED IN MY SHIPPED WORK</p>
+            <div class="tm-projects" id="tmProjects"></div>
+          </div>
+          <div class="tm-actions">
+            <a id="tmOfficialLink" class="btn btn-primary" href="#" target="_blank" rel="noopener noreferrer">
+              <span id="tmOfficialLabel">Visit official website</span> &nearr;
+            </a>
+            <button type="button" class="btn btn-outline" data-close="tech" id="tmCloseBtn">close</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
     <script type="module" src="./script.js"></script>
   </body>
 </html>

@@ -116,35 +116,243 @@ const PROJECTS = [
 ];
 
 const MARQUEE_ROW_1 = [
-  { name: 'TypeScript', url: 'https://www.typescriptlang.org/', icon: 'https://cdn.jsdelivr.net/gh/devicons/devicon/icons/typescript/typescript-original.svg', ring: 'rgba(49,120,198,0.55)', glow: 'rgba(49,120,198,0.45)' },
-  { name: 'React 19', url: 'https://react.dev/', icon: 'https://cdn.jsdelivr.net/gh/devicons/devicon/icons/react/react-original.svg', ring: 'rgba(97,218,251,0.55)', glow: 'rgba(97,218,251,0.45)' },
-  { name: 'Next.js', url: 'https://nextjs.org/', icon: 'https://cdn.jsdelivr.net/gh/devicons/devicon/icons/nextjs/nextjs-original.svg', invert: true, ring: 'rgba(226,232,240,0.45)', glow: 'rgba(226,232,240,0.3)' },
-  { name: 'JavaScript', url: 'https://developer.mozilla.org/en-US/docs/Web/JavaScript', icon: 'https://cdn.jsdelivr.net/gh/devicons/devicon/icons/javascript/javascript-original.svg', ring: 'rgba(247,223,30,0.55)', glow: 'rgba(247,223,30,0.4)' },
-  { name: 'Node.js', url: 'https://nodejs.org/', icon: 'https://cdn.jsdelivr.net/gh/devicons/devicon/icons/nodejs/nodejs-original.svg', ring: 'rgba(104,160,99,0.55)', glow: 'rgba(104,160,99,0.45)' },
-  { name: 'Express', url: 'https://expressjs.com/', icon: 'https://cdn.jsdelivr.net/gh/devicons/devicon/icons/express/express-original.svg', invert: true, ring: 'rgba(203,213,225,0.4)', glow: 'rgba(203,213,225,0.28)' },
-  { name: 'PostgreSQL', url: 'https://www.postgresql.org/', icon: 'https://cdn.jsdelivr.net/gh/devicons/devicon/icons/postgresql/postgresql-original.svg', ring: 'rgba(51,103,145,0.6)', glow: 'rgba(51,103,145,0.5)' },
-  { name: 'Prisma', url: 'https://www.prisma.io/', icon: 'https://cdn.jsdelivr.net/gh/devicons/devicon/icons/prisma/prisma-original.svg', invert: true, ring: 'rgba(42,207,244,0.5)', glow: 'rgba(42,207,244,0.38)' },
-  { name: 'Tailwind CSS', url: 'https://tailwindcss.com/', icon: 'https://cdn.jsdelivr.net/gh/devicons/devicon/icons/tailwindcss/tailwindcss-original.svg', ring: 'rgba(56,189,248,0.55)', glow: 'rgba(56,189,248,0.45)' },
-  { name: 'Vite', url: 'https://vite.dev/', icon: 'https://cdn.jsdelivr.net/gh/devicons/devicon/icons/vite/vite-original.svg', ring: 'rgba(161,114,243,0.6)', glow: 'rgba(161,114,243,0.48)' },
+  {
+    name: 'TypeScript',
+    category: 'Language · Type Safety',
+    url: 'https://www.typescriptlang.org/',
+    icon: 'https://cdn.jsdelivr.net/gh/devicons/devicon/icons/typescript/typescript-original.svg',
+    ring: 'rgba(49,120,198,0.55)',
+    glow: 'rgba(49,120,198,0.45)',
+    howIUse: 'Primary language across my full-stack monorepos, React UIs, Express APIs, and Prisma schemas to catch contract mismatches before runtime.',
+    howIUseAr: 'لغتي الأساسية في مشاريع Full-Stack Monorepo وواجهات React وخوادم Express وPrisma لضمان تطابق الأنواع قبل التشغيل.',
+    projects: ['auto-care-ai', 'deskly-helpdesk'],
+  },
+  {
+    name: 'React 19',
+    category: 'Frontend Library',
+    url: 'https://react.dev/',
+    icon: 'https://cdn.jsdelivr.net/gh/devicons/devicon/icons/react/react-original.svg',
+    ring: 'rgba(97,218,251,0.55)',
+    glow: 'rgba(97,218,251,0.45)',
+    howIUse: 'Built multi-role dashboards, live Kanban boards, real-time GPS views, and production storefront flows at Klenka IT and in flagship apps.',
+    howIUseAr: 'بنيت بها لوحات تحكم متعددة الأدوار ولوحات Kanban وتتبع GPS لحظي وواجهات إنتاجية في Klenka IT ومشاريعي الرئيسية.',
+    projects: ['auto-care-ai', 'billys-belly', 'deskly-helpdesk'],
+    extra: ['Klenka IT Solutions'],
+  },
+  {
+    name: 'Next.js',
+    category: 'React Framework',
+    url: 'https://nextjs.org/',
+    icon: 'https://cdn.jsdelivr.net/gh/devicons/devicon/icons/nextjs/nextjs-original.svg',
+    invert: true,
+    ring: 'rgba(226,232,240,0.45)',
+    glow: 'rgba(226,232,240,0.3)',
+    howIUse: "Shipped Billy's Belly Egypt's live commercial online ordering & loyalty storefront (Pages Router) with multi-branch menus and bilingual EN/AR routing.",
+    howIUseAr: "طورت به متجر Billy's Belly مصر الحي للطلبات أونلاين ونظام الولاء بصفحات ديناميكية ودعم ثنائي اللغة عربي/إنجليزي.",
+    projects: ['billys-belly'],
+  },
+  {
+    name: 'JavaScript',
+    category: 'Core Web Language',
+    url: 'https://developer.mozilla.org/en-US/docs/Web/JavaScript',
+    icon: 'https://cdn.jsdelivr.net/gh/devicons/devicon/icons/javascript/javascript-original.svg',
+    ring: 'rgba(247,223,30,0.55)',
+    glow: 'rgba(247,223,30,0.4)',
+    howIUse: 'Used for zero-framework interactive Canvas 2D simulation engines, boolean algebra parsers, orbital visuals, and fast browser tooling.',
+    howIUseAr: 'أستخدمها في محركات المحاكاة التفاعلية على Canvas 2D ومحللات الجبر البوليني وتطبيقات المتصفح السريعة.',
+    projects: ['mario-logic'],
+    extra: ['This Portfolio'],
+  },
+  {
+    name: 'Node.js',
+    category: 'Backend Runtime',
+    url: 'https://nodejs.org/',
+    icon: 'https://cdn.jsdelivr.net/gh/devicons/devicon/icons/nodejs/nodejs-original.svg',
+    ring: 'rgba(104,160,99,0.55)',
+    glow: 'rgba(104,160,99,0.45)',
+    howIUse: 'Powers my REST APIs, real-time WebSocket servers, BullMQ background cron workers, and native Node Test Runner unit test suites.',
+    howIUseAr: 'العمود الفقري لواجهات REST APIs وخوادم WebSockets اللحظية وعمال BullMQ واختبارات الوحدة الأصلية.',
+    projects: ['auto-care-ai', 'deskly-helpdesk', 'mario-logic'],
+    extra: ['Klenka IT Solutions'],
+  },
+  {
+    name: 'Express',
+    category: 'Backend Framework',
+    url: 'https://expressjs.com/',
+    icon: 'https://cdn.jsdelivr.net/gh/devicons/devicon/icons/express/express-original.svg',
+    invert: true,
+    ring: 'rgba(203,213,225,0.4)',
+    glow: 'rgba(203,213,225,0.28)',
+    howIUse: 'Structured REST services with RBAC JWT/Argon2 middleware, rate limiting, finite state-machine 409 guards, and typed request validation.',
+    howIUseAr: 'بناء خدمات REST منظمة مع JWT/Argon2 وتحديد المعدلات وحماية آلات الحالات برموز 409 Conflict.',
+    projects: ['auto-care-ai', 'deskly-helpdesk'],
+  },
+  {
+    name: 'PostgreSQL',
+    category: 'Relational Database',
+    url: 'https://www.postgresql.org/',
+    icon: 'https://cdn.jsdelivr.net/gh/devicons/devicon/icons/postgresql/postgresql-original.svg',
+    ring: 'rgba(51,103,145,0.6)',
+    glow: 'rgba(51,103,145,0.5)',
+    howIUse: 'Designed normalized schemas, atomic transactions to stop dispatch race conditions, and production SQL queries across apps and Klenka IT.',
+    howIUseAr: 'تصميم قواعد بيانات علائقية ومعاملات ذرية لمنع تداخل الطلبات واستعلامات SQL إنتاجية في Klenka IT ومشاريعي.',
+    projects: ['auto-care-ai', 'deskly-helpdesk'],
+    extra: ['Klenka IT Solutions'],
+  },
+  {
+    name: 'Prisma',
+    category: 'Type-Safe ORM',
+    url: 'https://www.prisma.io/',
+    icon: 'https://cdn.jsdelivr.net/gh/devicons/devicon/icons/prisma/prisma-original.svg',
+    invert: true,
+    ring: 'rgba(42,207,244,0.5)',
+    glow: 'rgba(42,207,244,0.38)',
+    howIUse: 'Manages PostgreSQL migrations, relational modeling, and fully typed database queries shared cleanly across monorepo packages.',
+    howIUseAr: 'إدارة ترحيلات PostgreSQL ونمذجة العلاقات واستعلامات قواعد البيانات الآمنة بالأنواع عبر الـ Monorepo.',
+    projects: ['auto-care-ai', 'deskly-helpdesk'],
+  },
+  {
+    name: 'Tailwind CSS',
+    category: 'Utility CSS Framework',
+    url: 'https://tailwindcss.com/',
+    icon: 'https://cdn.jsdelivr.net/gh/devicons/devicon/icons/tailwindcss/tailwindcss-original.svg',
+    ring: 'rgba(56,189,248,0.55)',
+    glow: 'rgba(56,189,248,0.45)',
+    howIUse: 'Builds crisp, responsive dashboard UIs, Kanban layouts, and accessible component systems rapidly without stylesheet bloat.',
+    howIUseAr: 'بناء واجهات لوحات تحكم متجاوبة وأنظمة مكونات نظيفة وسريعة التطوير.',
+    projects: ['auto-care-ai', 'deskly-helpdesk'],
+  },
+  {
+    name: 'Vite',
+    category: 'Frontend Build Tool',
+    url: 'https://vite.dev/',
+    icon: 'https://cdn.jsdelivr.net/gh/devicons/devicon/icons/vite/vite-original.svg',
+    ring: 'rgba(161,114,243,0.6)',
+    glow: 'rgba(161,114,243,0.48)',
+    howIUse: 'Fast HMR dev server and optimized production bundler powering Auto-Care AI, Deskly, Mario Logic Pro, and this portfolio.',
+    howIUseAr: 'أداة التطوير والبناء السريع التي تشغّل Auto-Care AI وDeskly وMario Logic Pro وهذا البورتفوليو.',
+    projects: ['auto-care-ai', 'deskly-helpdesk', 'mario-logic'],
+    extra: ['This Portfolio'],
+  },
 ];
 
 const MARQUEE_ROW_2 = [
   {
     name: 'Google Gemini AI',
+    category: 'Multimodal Generative AI',
     url: 'https://ai.google.dev/',
     svg: '<svg viewBox="0 0 24 24" fill="url(#gemOrb)"><defs><linearGradient id="gemOrb" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#2ACFF4"/><stop offset="100%" stop-color="#A172F3"/></linearGradient></defs><path d="M12 2C12 7.5 16.5 12 22 12C16.5 12 12 16.5 12 22C12 16.5 7.5 12 2 12C7.5 12 12 7.5 12 2Z"/></svg>',
     ring: 'rgba(161,114,243,0.65)',
     glow: 'rgba(42,207,244,0.5)',
+    howIUse: 'Integrated Gemini multimodal APIs in Auto-Care AI to analyze uploaded vehicle photos and audio into structured JSON fault reports and severity ratings.',
+    howIUseAr: 'دمجت واجهات Google Gemini متعددة الوسائط في Auto-Care AI لتحليل صور وصوت الأعطال إلى تقارير JSON منظمة وتقييم خطورة.',
+    projects: ['auto-care-ai'],
   },
-  { name: 'Redis', url: 'https://redis.io/', icon: 'https://cdn.jsdelivr.net/gh/devicons/devicon/icons/redis/redis-original.svg', ring: 'rgba(220,56,45,0.55)', glow: 'rgba(220,56,45,0.42)' },
-  { name: 'Socket.IO', url: 'https://socket.io/', icon: 'https://cdn.jsdelivr.net/gh/devicons/devicon/icons/socketio/socketio-original.svg', invert: true, ring: 'rgba(37,228,139,0.55)', glow: 'rgba(37,228,139,0.42)' },
-  { name: 'Docker', url: 'https://www.docker.com/', icon: 'https://cdn.jsdelivr.net/gh/devicons/devicon/icons/docker/docker-original.svg', ring: 'rgba(36,150,237,0.55)', glow: 'rgba(36,150,237,0.42)' },
-  { name: 'Playwright', url: 'https://playwright.dev/', icon: 'https://cdn.jsdelivr.net/gh/devicons/devicon/icons/playwright/playwright-original.svg', ring: 'rgba(46,173,51,0.55)', glow: 'rgba(46,173,51,0.45)' },
-  { name: 'Python', url: 'https://www.python.org/', icon: 'https://cdn.jsdelivr.net/gh/devicons/devicon/icons/python/python-original.svg', ring: 'rgba(55,118,171,0.55)', glow: 'rgba(255,212,59,0.35)' },
-  { name: 'Java', url: 'https://www.java.com/', icon: 'https://cdn.jsdelivr.net/gh/devicons/devicon/icons/java/java-original.svg', ring: 'rgba(237,139,0,0.55)', glow: 'rgba(237,139,0,0.4)' },
-  { name: 'C++', url: 'https://isocpp.org/', icon: 'https://cdn.jsdelivr.net/gh/devicons/devicon/icons/cplusplus/cplusplus-original.svg', ring: 'rgba(0,89,156,0.55)', glow: 'rgba(0,89,156,0.45)' },
-  { name: 'Azure', url: 'https://azure.microsoft.com/', icon: 'https://cdn.jsdelivr.net/gh/devicons/devicon/icons/azure/azure-original.svg', ring: 'rgba(0,137,214,0.55)', glow: 'rgba(0,137,214,0.42)' },
-  { name: 'Git', url: 'https://git-scm.com/', icon: 'https://cdn.jsdelivr.net/gh/devicons/devicon/icons/git/git-original.svg', ring: 'rgba(240,80,50,0.55)', glow: 'rgba(240,80,50,0.4)' },
+  {
+    name: 'Redis',
+    category: 'In-Memory Store & Locks',
+    url: 'https://redis.io/',
+    icon: 'https://cdn.jsdelivr.net/gh/devicons/devicon/icons/redis/redis-original.svg',
+    ring: 'rgba(220,56,45,0.55)',
+    glow: 'rgba(220,56,45,0.42)',
+    howIUse: 'Used for distributed mutex locks preventing double-claimed dispatch jobs, caching, and backing BullMQ SLA background queues.',
+    howIUseAr: 'تُستخدم لأقفال Mutex لمنع ازدواج حجز الطلبات، والتخزين المؤقت، وتشغيل طوابير BullMQ للخلفية.',
+    projects: ['auto-care-ai', 'deskly-helpdesk'],
+  },
+  {
+    name: 'Socket.IO',
+    category: 'Real-Time WebSockets',
+    url: 'https://socket.io/',
+    icon: 'https://cdn.jsdelivr.net/gh/devicons/devicon/icons/socketio/socketio-original.svg',
+    invert: true,
+    ring: 'rgba(37,228,139,0.55)',
+    glow: 'rgba(37,228,139,0.42)',
+    howIUse: 'Powers live tow-truck GPS telemetry, instant booking state updates, and multi-agent Kanban board synchronization.',
+    howIUseAr: 'تشغّل تتبع GPS اللحظي للونش وتحديثات حالة الطلبات ومزامنة لوحة Kanban الفورية.',
+    projects: ['auto-care-ai', 'deskly-helpdesk'],
+  },
+  {
+    name: 'Docker',
+    category: 'Containerization & DevOps',
+    url: 'https://www.docker.com/',
+    icon: 'https://cdn.jsdelivr.net/gh/devicons/devicon/icons/docker/docker-original.svg',
+    ring: 'rgba(36,150,237,0.55)',
+    glow: 'rgba(36,150,237,0.42)',
+    howIUse: 'Multi-service Docker Compose stacks orchestrating web frontends, APIs, PostgreSQL, Redis, and background worker containers cleanly.',
+    howIUseAr: 'تجهيز بيئات Docker Compose متعددة الخدمات لتشغيل الواجهة والخادم وPostgreSQL وRedis وعمال الخلفية بسهولة.',
+    projects: ['auto-care-ai', 'deskly-helpdesk'],
+  },
+  {
+    name: 'Playwright',
+    category: 'E2E Test Automation',
+    url: 'https://playwright.dev/',
+    icon: 'https://cdn.jsdelivr.net/gh/devicons/devicon/icons/playwright/playwright-original.svg',
+    ring: 'rgba(46,173,51,0.55)',
+    glow: 'rgba(46,173,51,0.45)',
+    howIUse: 'Automated end-to-end browser tests covering authentication, role dashboards, concurrent dispatch edge cases, and regression checks.',
+    howIUseAr: 'كتابة اختبارات E2E شاملة تغطي التوثيق ولوحات الأدوار وتزامن الطلبات ومنع الأخطاء عند التحديث.',
+    projects: ['auto-care-ai'],
+  },
+  {
+    name: 'Python',
+    category: 'Scripting & Automation',
+    url: 'https://www.python.org/',
+    icon: 'https://cdn.jsdelivr.net/gh/devicons/devicon/icons/python/python-original.svg',
+    ring: 'rgba(55,118,171,0.55)',
+    glow: 'rgba(255,212,59,0.35)',
+    howIUse: 'Used for backend services, REST API automation tools, data processing pipelines, and software engineering coursework.',
+    howIUseAr: 'أستخدمها لخدمات الخلفية وأدوات أتمتة REST APIs ومعالجة البيانات والمشاريع الهندسية.',
+    projects: ['auto-care-ai'],
+    extra: ['AASTMT Software Eng'],
+  },
+  {
+    name: 'Java',
+    category: 'Object-Oriented Systems',
+    url: 'https://www.java.com/',
+    icon: 'https://cdn.jsdelivr.net/gh/devicons/devicon/icons/java/java-original.svg',
+    ring: 'rgba(237,139,0,0.55)',
+    glow: 'rgba(237,139,0,0.4)',
+    howIUse: 'Core OOP, design patterns, software architecture, and algorithms foundation from B.Sc. Software Engineering at AASTMT.',
+    howIUseAr: 'أساس البرمجة كائنية التوجه وأنماط التصميم وهندسة البرمجيات والخوارزميات في بكالوريوس AASTMT.',
+    projects: [],
+    extra: ['B.Sc. Software Eng (AASTMT)'],
+  },
+  {
+    name: 'C++',
+    category: 'Algorithms & Systems',
+    url: 'https://isocpp.org/',
+    icon: 'https://cdn.jsdelivr.net/gh/devicons/devicon/icons/cplusplus/cplusplus-original.svg',
+    ring: 'rgba(0,89,156,0.55)',
+    glow: 'rgba(0,89,156,0.45)',
+    howIUse: 'Data structures, algorithmic problem solving, memory fundamentals, and systems programming coursework.',
+    howIUseAr: 'هياكل البيانات وحل المسائل الخوارزمية وأساسيات الذاكرة وبرمجة الأنظمة.',
+    projects: [],
+    extra: ['B.Sc. Software Eng (AASTMT)'],
+  },
+  {
+    name: 'Azure',
+    category: 'Cloud Infrastructure',
+    url: 'https://azure.microsoft.com/',
+    icon: 'https://cdn.jsdelivr.net/gh/devicons/devicon/icons/azure/azure-original.svg',
+    ring: 'rgba(0,137,214,0.55)',
+    glow: 'rgba(0,137,214,0.42)',
+    howIUse: 'Cloud deployment fundamentals, containerized hosting, and IBM Cloud Computing certified architecture workflows.',
+    howIUseAr: 'أساسيات النشر السحابي واستضافة الحاويات مدعومة بشهادة IBM Cloud Computing.',
+    projects: [],
+    extra: ['IBM Cloud Computing Cert'],
+  },
+  {
+    name: 'Git',
+    category: 'Version Control & CI',
+    url: 'https://git-scm.com/',
+    icon: 'https://cdn.jsdelivr.net/gh/devicons/devicon/icons/git/git-original.svg',
+    ring: 'rgba(240,80,50,0.55)',
+    glow: 'rgba(240,80,50,0.4)',
+    howIUse: 'Clean branch workflows, small reviewable PRs, GitHub collaboration, and automated Cloudflare Pages deployments.',
+    howIUseAr: 'إدارة الفروع وطلبات الدمج المنظمة والتعاون على GitHub والنشر التلقائي عبر Cloudflare Pages.',
+    projects: ['auto-care-ai', 'deskly-helpdesk', 'mario-logic'],
+    extra: ['IBM Git & GitHub Cert'],
+  },
 ];
 
 const I18N = {
@@ -486,19 +694,87 @@ document.addEventListener('DOMContentLoaded', () => {
   const initialRoute = window.location.hash.replace('#', '');
   activateRoute(VALID_ROUTES.includes(initialRoute) ? initialRoute : 'home', false);
 
-  // ── Dual-Row Tech Stack Marquee ─────────────────────────────────────────
+  // ── Dual-Row Tech Stack Marquee + Terminal Pop-Out Inspector ────────────
+  const techModal = document.getElementById('techModal');
+  const tmBarTitle = document.getElementById('tmBarTitle');
+  const tmOrb = document.getElementById('tmOrb');
+  const tmCategory = document.getElementById('tmCategory');
+  const tmTitle = document.getElementById('tmTitle');
+  const tmDesc = document.getElementById('tmDesc');
+  const tmProjects = document.getElementById('tmProjects');
+  const tmOfficialLink = document.getElementById('tmOfficialLink');
+  const tmOfficialLabel = document.getElementById('tmOfficialLabel');
+
+  function openTechModal(item) {
+    if (!techModal) return;
+    const isAr = currentLang === 'ar';
+    const slug = item.name.toLowerCase().replace(/[^a-z0-9]+/g, '-');
+    tmBarTitle.textContent = `marwan@stack: ~$ inspect ${slug}`;
+    tmOrb.style.setProperty('--orb-ring', item.ring);
+    tmOrb.style.setProperty('--orb-glow', item.glow);
+    tmOrb.innerHTML = item.svg
+      ? item.svg
+      : `<img src="${item.icon}" alt="${item.name}" class="${item.invert ? 'invert-dark' : ''}" />`;
+    tmCategory.textContent = item.category || 'Technology';
+    tmTitle.textContent = item.name;
+    tmDesc.textContent = isAr && item.howIUseAr ? item.howIUseAr : item.howIUse;
+
+    tmProjects.innerHTML = '';
+    (item.projects || []).forEach((pid) => {
+      const proj = PROJECTS.find((p) => p.id === pid);
+      if (!proj) return;
+      const chip = document.createElement('button');
+      chip.type = 'button';
+      chip.className = 'tm-proj-chip';
+      chip.textContent = `${isAr ? proj.titleAr : proj.title} →`;
+      chip.addEventListener('click', () => {
+        closeTechModal();
+        openProjectModal(proj);
+      });
+      tmProjects.appendChild(chip);
+    });
+    (item.extra || []).forEach((label) => {
+      const badge = document.createElement('span');
+      badge.className = 'tm-proj-badge';
+      badge.textContent = label;
+      tmProjects.appendChild(badge);
+    });
+
+    tmOfficialLink.href = item.url;
+    tmOfficialLabel.textContent = isAr ? `زيارة موقع ${item.name} الرسمي` : `Visit ${item.name} official site`;
+    techModal.hidden = false;
+    document.body.style.overflow = 'hidden';
+  }
+
+  function closeTechModal() {
+    if (!techModal) return;
+    techModal.hidden = true;
+    if (cmdModal.hidden && projectModal.hidden && !maximizedInlineWin) {
+      document.body.style.overflow = '';
+    }
+  }
+
+  document.querySelectorAll('[data-close="tech"]').forEach((el) => el.addEventListener('click', closeTechModal));
+
   function buildMarqueeRow(containerId, items) {
     const el = document.getElementById(containerId);
     if (!el) return;
+    el.innerHTML = '';
     const doubled = [...items, ...items];
-    el.innerHTML = doubled
-      .map((item) => {
-        const inner = item.svg
-          ? item.svg
-          : `<img src="${item.icon}" alt="${item.name}" class="${item.invert ? 'invert-dark' : ''}" loading="lazy" />`;
-        return `<a class="tech-orb" href="${item.url}" target="_blank" rel="noopener noreferrer" data-label="${item.name}" aria-label="Visit ${item.name} official website" style="--orb-ring:${item.ring};--orb-glow:${item.glow}">${inner}</a>`;
-      })
-      .join('');
+    doubled.forEach((item) => {
+      const btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = 'tech-orb';
+      btn.setAttribute('data-label', item.name);
+      btn.setAttribute('aria-label', `Inspect ${item.name}`);
+      btn.style.setProperty('--orb-ring', item.ring);
+      btn.style.setProperty('--orb-glow', item.glow);
+      btn.innerHTML = item.svg
+        ? item.svg
+        : `<img src="${item.icon}" alt="${item.name}" class="${item.invert ? 'invert-dark' : ''}" loading="lazy" />`;
+      btn.addEventListener('click', () => openTechModal(item));
+      el.appendChild(btn);
+    });
   }
   buildMarqueeRow('marqueeRow1', MARQUEE_ROW_1);
   buildMarqueeRow('marqueeRow2', MARQUEE_ROW_2);
@@ -788,6 +1064,7 @@ document.addEventListener('DOMContentLoaded', () => {
       unmaximizeInline();
       closeCmdModal();
       closeProjectModal();
+      closeTechModal();
       return;
     }
     if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'k') {
