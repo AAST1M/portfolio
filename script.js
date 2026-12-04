@@ -682,7 +682,25 @@ document.addEventListener('DOMContentLoaded', () => {
     div.className = `term-line ${cls}`.trim();
     div.textContent = text;
     container.appendChild(div);
-    container.scrollTop = container.scrollHeight;
+    requestAnimationFrame(() => {
+      container.scrollTop = container.scrollHeight;
+    });
+  }
+
+  function appendHelpCommand(container, cmdName, desc, isModal) {
+    const div = document.createElement('div');
+    div.className = 'term-line';
+    const pad = ' '.repeat(Math.max(1, 13 - cmdName.length));
+    const btn = document.createElement('button');
+    btn.type = 'button';
+    btn.className = 'term-cmd-link';
+    btn.textContent = cmdName;
+    btn.addEventListener('click', () => runTerminalCommand(cmdName, container, isModal));
+    div.append('  ', btn, `${pad}— ${desc}`);
+    container.appendChild(div);
+    requestAnimationFrame(() => {
+      container.scrollTop = container.scrollHeight;
+    });
   }
 
   function runTerminalCommand(raw, outputEl, isModal) {
@@ -692,18 +710,20 @@ document.addEventListener('DOMContentLoaded', () => {
 
     switch (cmd) {
       case 'help':
-        appendLine(outputEl, 'Available commands:', 'term-cyan');
-        appendLine(outputEl, '  whoami       — background, education & location');
-        appendLine(outputEl, '  projects     — list flagship apps & open /projects');
-        appendLine(outputEl, '  stack        — core frontend, backend, AI & DevOps stack');
-        appendLine(outputEl, '  experience   — Klenka IT Solutions & AASTMT degree');
-        appendLine(outputEl, '  certs        — all 8 verified IBM, ITI & OHSC credentials');
-        appendLine(outputEl, '  contact      — jump to contact / links');
-        appendLine(outputEl, '  socials      — GitHub, Upwork & direct links');
-        appendLine(outputEl, '  home | about — navigate sections');
-        appendLine(outputEl, '  theme | lang — toggle dark/light or English/Arabic');
-        appendLine(outputEl, '  version      — portfolio release info');
-        appendLine(outputEl, '  clear        — clear terminal output');
+        appendLine(outputEl, 'Available commands (click any command or type it):', 'term-cyan');
+        appendHelpCommand(outputEl, 'whoami', 'background, education & location', isModal);
+        appendHelpCommand(outputEl, 'projects', 'list flagship apps & open /projects', isModal);
+        appendHelpCommand(outputEl, 'stack', 'core frontend, backend, AI & DevOps stack', isModal);
+        appendHelpCommand(outputEl, 'experience', 'Klenka IT Solutions & AASTMT degree', isModal);
+        appendHelpCommand(outputEl, 'certs', 'all 8 verified IBM, ITI & OHSC credentials', isModal);
+        appendHelpCommand(outputEl, 'contact', 'jump to contact / links', isModal);
+        appendHelpCommand(outputEl, 'socials', 'GitHub, Upwork & direct links', isModal);
+        appendHelpCommand(outputEl, 'home', 'navigate to home', isModal);
+        appendHelpCommand(outputEl, 'about', 'navigate to about', isModal);
+        appendHelpCommand(outputEl, 'theme', 'toggle dark / light mode', isModal);
+        appendHelpCommand(outputEl, 'lang', 'toggle English / Arabic (RTL)', isModal);
+        appendHelpCommand(outputEl, 'version', 'portfolio release info', isModal);
+        appendHelpCommand(outputEl, 'clear', 'clear terminal output', isModal);
         break;
       case 'whoami':
         appendLine(outputEl, 'Marwan El-Sawy — Full-Stack & Generative AI Engineer');

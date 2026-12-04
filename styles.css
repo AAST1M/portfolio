@@ -1850,7 +1850,24 @@ html.dark .tech-orb img.invert-dark {
 }
 
 .cmd-output {
-  max-height: 240px;
+  max-height: 310px;
+}
+
+.term-cmd-link {
+  background: transparent;
+  border: 0;
+  padding: 0;
+  color: var(--primary);
+  font-family: var(--font-mono);
+  font-size: inherit;
+  cursor: pointer;
+  text-decoration: underline;
+  text-decoration-color: rgba(var(--primary-rgb), 0.45);
+  text-underline-offset: 3px;
+}
+
+.term-cmd-link:hover {
+  color: var(--accent);
 }
 
 .modal-x {
