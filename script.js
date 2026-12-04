@@ -116,34 +116,35 @@ const PROJECTS = [
 ];
 
 const MARQUEE_ROW_1 = [
-  { name: 'TypeScript', icon: 'https://cdn.jsdelivr.net/gh/devicons/devicon/icons/typescript/typescript-original.svg', ring: 'rgba(49,120,198,0.55)', glow: 'rgba(49,120,198,0.45)' },
-  { name: 'React 19', icon: 'https://cdn.jsdelivr.net/gh/devicons/devicon/icons/react/react-original.svg', ring: 'rgba(97,218,251,0.55)', glow: 'rgba(97,218,251,0.45)' },
-  { name: 'Next.js', icon: 'https://cdn.jsdelivr.net/gh/devicons/devicon/icons/nextjs/nextjs-original.svg', invert: true, ring: 'rgba(226,232,240,0.45)', glow: 'rgba(226,232,240,0.3)' },
-  { name: 'JavaScript', icon: 'https://cdn.jsdelivr.net/gh/devicons/devicon/icons/javascript/javascript-original.svg', ring: 'rgba(247,223,30,0.55)', glow: 'rgba(247,223,30,0.4)' },
-  { name: 'Node.js', icon: 'https://cdn.jsdelivr.net/gh/devicons/devicon/icons/nodejs/nodejs-original.svg', ring: 'rgba(104,160,99,0.55)', glow: 'rgba(104,160,99,0.45)' },
-  { name: 'Express', icon: 'https://cdn.jsdelivr.net/gh/devicons/devicon/icons/express/express-original.svg', invert: true, ring: 'rgba(203,213,225,0.4)', glow: 'rgba(203,213,225,0.28)' },
-  { name: 'PostgreSQL', icon: 'https://cdn.jsdelivr.net/gh/devicons/devicon/icons/postgresql/postgresql-original.svg', ring: 'rgba(51,103,145,0.6)', glow: 'rgba(51,103,145,0.5)' },
-  { name: 'Prisma', icon: 'https://cdn.jsdelivr.net/gh/devicons/devicon/icons/prisma/prisma-original.svg', invert: true, ring: 'rgba(42,207,244,0.5)', glow: 'rgba(42,207,244,0.38)' },
-  { name: 'Tailwind CSS', icon: 'https://cdn.jsdelivr.net/gh/devicons/devicon/icons/tailwindcss/tailwindcss-original.svg', ring: 'rgba(56,189,248,0.55)', glow: 'rgba(56,189,248,0.45)' },
-  { name: 'Vite', icon: 'https://cdn.jsdelivr.net/gh/devicons/devicon/icons/vite/vite-original.svg', ring: 'rgba(161,114,243,0.6)', glow: 'rgba(161,114,243,0.48)' },
+  { name: 'TypeScript', url: 'https://www.typescriptlang.org/', icon: 'https://cdn.jsdelivr.net/gh/devicons/devicon/icons/typescript/typescript-original.svg', ring: 'rgba(49,120,198,0.55)', glow: 'rgba(49,120,198,0.45)' },
+  { name: 'React 19', url: 'https://react.dev/', icon: 'https://cdn.jsdelivr.net/gh/devicons/devicon/icons/react/react-original.svg', ring: 'rgba(97,218,251,0.55)', glow: 'rgba(97,218,251,0.45)' },
+  { name: 'Next.js', url: 'https://nextjs.org/', icon: 'https://cdn.jsdelivr.net/gh/devicons/devicon/icons/nextjs/nextjs-original.svg', invert: true, ring: 'rgba(226,232,240,0.45)', glow: 'rgba(226,232,240,0.3)' },
+  { name: 'JavaScript', url: 'https://developer.mozilla.org/en-US/docs/Web/JavaScript', icon: 'https://cdn.jsdelivr.net/gh/devicons/devicon/icons/javascript/javascript-original.svg', ring: 'rgba(247,223,30,0.55)', glow: 'rgba(247,223,30,0.4)' },
+  { name: 'Node.js', url: 'https://nodejs.org/', icon: 'https://cdn.jsdelivr.net/gh/devicons/devicon/icons/nodejs/nodejs-original.svg', ring: 'rgba(104,160,99,0.55)', glow: 'rgba(104,160,99,0.45)' },
+  { name: 'Express', url: 'https://expressjs.com/', icon: 'https://cdn.jsdelivr.net/gh/devicons/devicon/icons/express/express-original.svg', invert: true, ring: 'rgba(203,213,225,0.4)', glow: 'rgba(203,213,225,0.28)' },
+  { name: 'PostgreSQL', url: 'https://www.postgresql.org/', icon: 'https://cdn.jsdelivr.net/gh/devicons/devicon/icons/postgresql/postgresql-original.svg', ring: 'rgba(51,103,145,0.6)', glow: 'rgba(51,103,145,0.5)' },
+  { name: 'Prisma', url: 'https://www.prisma.io/', icon: 'https://cdn.jsdelivr.net/gh/devicons/devicon/icons/prisma/prisma-original.svg', invert: true, ring: 'rgba(42,207,244,0.5)', glow: 'rgba(42,207,244,0.38)' },
+  { name: 'Tailwind CSS', url: 'https://tailwindcss.com/', icon: 'https://cdn.jsdelivr.net/gh/devicons/devicon/icons/tailwindcss/tailwindcss-original.svg', ring: 'rgba(56,189,248,0.55)', glow: 'rgba(56,189,248,0.45)' },
+  { name: 'Vite', url: 'https://vite.dev/', icon: 'https://cdn.jsdelivr.net/gh/devicons/devicon/icons/vite/vite-original.svg', ring: 'rgba(161,114,243,0.6)', glow: 'rgba(161,114,243,0.48)' },
 ];
 
 const MARQUEE_ROW_2 = [
   {
     name: 'Google Gemini AI',
+    url: 'https://ai.google.dev/',
     svg: '<svg viewBox="0 0 24 24" fill="url(#gemOrb)"><defs><linearGradient id="gemOrb" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#2ACFF4"/><stop offset="100%" stop-color="#A172F3"/></linearGradient></defs><path d="M12 2C12 7.5 16.5 12 22 12C16.5 12 12 16.5 12 22C12 16.5 7.5 12 2 12C7.5 12 12 7.5 12 2Z"/></svg>',
     ring: 'rgba(161,114,243,0.65)',
     glow: 'rgba(42,207,244,0.5)',
   },
-  { name: 'Redis', icon: 'https://cdn.jsdelivr.net/gh/devicons/devicon/icons/redis/redis-original.svg', ring: 'rgba(220,56,45,0.55)', glow: 'rgba(220,56,45,0.42)' },
-  { name: 'Socket.IO', icon: 'https://cdn.jsdelivr.net/gh/devicons/devicon/icons/socketio/socketio-original.svg', invert: true, ring: 'rgba(37,228,139,0.55)', glow: 'rgba(37,228,139,0.42)' },
-  { name: 'Docker', icon: 'https://cdn.jsdelivr.net/gh/devicons/devicon/icons/docker/docker-original.svg', ring: 'rgba(36,150,237,0.55)', glow: 'rgba(36,150,237,0.42)' },
-  { name: 'Playwright', icon: 'https://cdn.jsdelivr.net/gh/devicons/devicon/icons/playwright/playwright-original.svg', ring: 'rgba(46,173,51,0.55)', glow: 'rgba(46,173,51,0.45)' },
-  { name: 'Python', icon: 'https://cdn.jsdelivr.net/gh/devicons/devicon/icons/python/python-original.svg', ring: 'rgba(55,118,171,0.55)', glow: 'rgba(255,212,59,0.35)' },
-  { name: 'Java', icon: 'https://cdn.jsdelivr.net/gh/devicons/devicon/icons/java/java-original.svg', ring: 'rgba(237,139,0,0.55)', glow: 'rgba(237,139,0,0.4)' },
-  { name: 'C++', icon: 'https://cdn.jsdelivr.net/gh/devicons/devicon/icons/cplusplus/cplusplus-original.svg', ring: 'rgba(0,89,156,0.55)', glow: 'rgba(0,89,156,0.45)' },
-  { name: 'Azure', icon: 'https://cdn.jsdelivr.net/gh/devicons/devicon/icons/azure/azure-original.svg', ring: 'rgba(0,137,214,0.55)', glow: 'rgba(0,137,214,0.42)' },
-  { name: 'Git', icon: 'https://cdn.jsdelivr.net/gh/devicons/devicon/icons/git/git-original.svg', ring: 'rgba(240,80,50,0.55)', glow: 'rgba(240,80,50,0.4)' },
+  { name: 'Redis', url: 'https://redis.io/', icon: 'https://cdn.jsdelivr.net/gh/devicons/devicon/icons/redis/redis-original.svg', ring: 'rgba(220,56,45,0.55)', glow: 'rgba(220,56,45,0.42)' },
+  { name: 'Socket.IO', url: 'https://socket.io/', icon: 'https://cdn.jsdelivr.net/gh/devicons/devicon/icons/socketio/socketio-original.svg', invert: true, ring: 'rgba(37,228,139,0.55)', glow: 'rgba(37,228,139,0.42)' },
+  { name: 'Docker', url: 'https://www.docker.com/', icon: 'https://cdn.jsdelivr.net/gh/devicons/devicon/icons/docker/docker-original.svg', ring: 'rgba(36,150,237,0.55)', glow: 'rgba(36,150,237,0.42)' },
+  { name: 'Playwright', url: 'https://playwright.dev/', icon: 'https://cdn.jsdelivr.net/gh/devicons/devicon/icons/playwright/playwright-original.svg', ring: 'rgba(46,173,51,0.55)', glow: 'rgba(46,173,51,0.45)' },
+  { name: 'Python', url: 'https://www.python.org/', icon: 'https://cdn.jsdelivr.net/gh/devicons/devicon/icons/python/python-original.svg', ring: 'rgba(55,118,171,0.55)', glow: 'rgba(255,212,59,0.35)' },
+  { name: 'Java', url: 'https://www.java.com/', icon: 'https://cdn.jsdelivr.net/gh/devicons/devicon/icons/java/java-original.svg', ring: 'rgba(237,139,0,0.55)', glow: 'rgba(237,139,0,0.4)' },
+  { name: 'C++', url: 'https://isocpp.org/', icon: 'https://cdn.jsdelivr.net/gh/devicons/devicon/icons/cplusplus/cplusplus-original.svg', ring: 'rgba(0,89,156,0.55)', glow: 'rgba(0,89,156,0.45)' },
+  { name: 'Azure', url: 'https://azure.microsoft.com/', icon: 'https://cdn.jsdelivr.net/gh/devicons/devicon/icons/azure/azure-original.svg', ring: 'rgba(0,137,214,0.55)', glow: 'rgba(0,137,214,0.42)' },
+  { name: 'Git', url: 'https://git-scm.com/', icon: 'https://cdn.jsdelivr.net/gh/devicons/devicon/icons/git/git-original.svg', ring: 'rgba(240,80,50,0.55)', glow: 'rgba(240,80,50,0.4)' },
 ];
 
 const I18N = {
@@ -495,7 +496,7 @@ document.addEventListener('DOMContentLoaded', () => {
         const inner = item.svg
           ? item.svg
           : `<img src="${item.icon}" alt="${item.name}" class="${item.invert ? 'invert-dark' : ''}" loading="lazy" />`;
-        return `<div class="tech-orb" title="${item.name}" style="--orb-ring:${item.ring};--orb-glow:${item.glow}">${inner}</div>`;
+        return `<a class="tech-orb" href="${item.url}" target="_blank" rel="noopener noreferrer" data-label="${item.name}" aria-label="Visit ${item.name} official website" style="--orb-ring:${item.ring};--orb-glow:${item.glow}">${inner}</a>`;
       })
       .join('');
   }
