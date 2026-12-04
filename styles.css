@@ -1078,18 +1078,95 @@ html.dark .tech-orb img.invert-dark {
 .traffic-lights {
   display: flex;
   align-items: center;
-  gap: 0.42rem;
+  gap: 0.46rem;
 }
 
-.traffic-lights span {
-  width: 11px;
-  height: 11px;
+.traffic-lights span,
+.traffic-lights .tl-btn {
+  width: 12px;
+  height: 12px;
   border-radius: 999px;
+  border: 0;
+  padding: 0;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  position: relative;
+  transition: transform 0.15s ease, filter 0.15s ease;
+}
+
+.traffic-lights .tl-btn::after {
+  font-family: var(--font-mono);
+  font-size: 9px;
+  font-weight: 800;
+  line-height: 1;
+  color: rgba(0, 0, 0, 0.65);
+  opacity: 0;
+  transition: opacity 0.15s ease;
+}
+
+.traffic-lights:hover .tl-btn::after,
+.traffic-lights .tl-btn:focus-visible::after {
+  opacity: 1;
+}
+
+.traffic-lights .tl-btn:hover {
+  transform: scale(1.12);
+  filter: brightness(1.06);
 }
 
 .tl-red    { background: #ff5f56; }
 .tl-yellow { background: #ffbd2e; }
 .tl-green  { background: #27c93f; }
+
+.tl-red::after    { content: '×'; }
+.tl-yellow::after { content: '−'; }
+.tl-green::after  { content: '+'; }
+
+/* Window States: Minimized (Shaded) & Maximized (Expanded) */
+.terminal-window.is-minimized > :not(.terminal-bar) {
+  display: none !important;
+}
+
+.terminal-window.is-minimized .terminal-bar {
+  border-bottom: 0;
+}
+
+.terminal-window.is-maximized {
+  position: fixed !important;
+  inset: 1.5rem !important;
+  width: auto !important;
+  max-width: none !important;
+  max-height: none !important;
+  margin: 0 !important;
+  z-index: 95 !important;
+  display: flex;
+  flex-direction: column;
+  box-shadow: 0 30px 90px rgba(0, 0, 0, 0.78);
+}
+
+.terminal-window.is-maximized .terminal-output,
+.terminal-window.is-maximized .cmd-output {
+  flex: 1;
+  max-height: none !important;
+}
+
+.terminal-window.is-maximized .pm-scroll,
+.terminal-window.is-maximized .terminal-body,
+.terminal-window.is-maximized .about-hero-body,
+.terminal-window.is-maximized .cta-body {
+  flex: 1;
+  overflow-y: auto;
+}
+
+.window-max-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 90;
+  background: rgba(4, 6, 12, 0.78);
+  backdrop-filter: blur(8px);
+}
 
 .terminal-bar-title {
   font-family: var(--font-mono);

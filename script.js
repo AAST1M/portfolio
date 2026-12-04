@@ -620,6 +620,8 @@ document.addEventListener('DOMContentLoaded', () => {
 
   function closeProjectModal() {
     if (!projectModal) return;
+    const dlg = projectModal.querySelector('.terminal-window');
+    if (dlg) dlg.classList.remove('is-minimized', 'is-maximized');
     projectModal.hidden = true;
     document.body.style.overflow = '';
   }
@@ -639,6 +641,8 @@ document.addEventListener('DOMContentLoaded', () => {
   function openCmdModal() {
     if (!cmdModal) return;
     closeMobileMenu();
+    const dlg = cmdModal.querySelector('.terminal-window');
+    if (dlg) dlg.classList.remove('is-minimized', 'is-maximized');
     cmdModal.hidden = false;
     document.body.style.overflow = 'hidden';
     setTimeout(() => cmdInput && cmdInput.focus(), 40);
@@ -646,9 +650,102 @@ document.addEventListener('DOMContentLoaded', () => {
 
   function closeCmdModal() {
     if (!cmdModal) return;
+    const dlg = cmdModal.querySelector('.terminal-window');
+    if (dlg) dlg.classList.remove('is-minimized', 'is-maximized');
     cmdModal.hidden = true;
     document.body.style.overflow = '';
   }
+
+  // ── Functional macOS Traffic Lights (Red / Yellow / Green) ──────────────
+  let maxBackdrop = null;
+  let maximizedInlineWin = null;
+
+  function unmaximizeInline() {
+    if (maximizedInlineWin) {
+      maximizedInlineWin.classList.remove('is-maximized');
+      maximizedInlineWin = null;
+    }
+    if (maxBackdrop) {
+      maxBackdrop.remove();
+      maxBackdrop = null;
+    }
+    if (cmdModal.hidden && projectModal.hidden) {
+      document.body.style.overflow = '';
+    }
+  }
+
+  document.querySelectorAll('.terminal-window').forEach((win) => {
+    const lights = win.querySelector('.traffic-lights');
+    if (!lights) return;
+    lights.removeAttribute('aria-hidden');
+
+    const isCmdModal = Boolean(win.closest('#cmdModal'));
+    const isProjModal = Boolean(win.closest('#projectModal'));
+
+    const specs = [
+      { cls: 'tl-red', label: isCmdModal || isProjModal ? 'Close window' : 'Collapse window' },
+      { cls: 'tl-yellow', label: 'Minimize window' },
+      { cls: 'tl-green', label: 'Toggle fullscreen window' },
+    ];
+
+    lights.innerHTML = '';
+    specs.forEach(({cls, label}) => {
+      const btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = `tl-btn ${cls}`;
+      btn.setAttribute('aria-label', label);
+      btn.title = label;
+
+      btn.addEventListener('click', (e) => {
+        e.stopPropagation();
+
+        if (cls === 'tl-red') {
+          if (isCmdModal) {
+            closeCmdModal();
+          } else if (isProjModal) {
+            closeProjectModal();
+          } else if (win.classList.contains('is-maximized')) {
+            unmaximizeInline();
+          } else {
+            win.classList.toggle('is-minimized');
+          }
+          return;
+        }
+
+        if (cls === 'tl-yellow') {
+          if (win.classList.contains('is-maximized')) {
+            if (isCmdModal || isProjModal) {
+              win.classList.remove('is-maximized');
+            } else {
+              unmaximizeInline();
+            }
+          }
+          win.classList.toggle('is-minimized');
+          return;
+        }
+
+        if (cls === 'tl-green') {
+          win.classList.remove('is-minimized');
+          if (isCmdModal || isProjModal) {
+            win.classList.toggle('is-maximized');
+          } else if (win.classList.contains('is-maximized')) {
+            unmaximizeInline();
+          } else {
+            unmaximizeInline();
+            maxBackdrop = document.createElement('div');
+            maxBackdrop.className = 'window-max-backdrop';
+            maxBackdrop.addEventListener('click', unmaximizeInline);
+            document.body.appendChild(maxBackdrop);
+            win.classList.add('is-maximized');
+            maximizedInlineWin = win;
+            document.body.style.overflow = 'hidden';
+          }
+        }
+      });
+
+      lights.appendChild(btn);
+    });
+  });
 
   if (cmdTrigger) cmdTrigger.addEventListener('click', openCmdModal);
   if (mobileCmdBtn) mobileCmdBtn.addEventListener('click', openCmdModal);
@@ -661,6 +758,7 @@ document.addEventListener('DOMContentLoaded', () => {
     const typing = tag === 'INPUT' || tag === 'TEXTAREA';
 
     if (e.key === 'Escape') {
+      unmaximizeInline();
       closeCmdModal();
       closeProjectModal();
       return;
