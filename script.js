@@ -374,7 +374,11 @@ const I18N = {
     'hero.chip3': 'Systems & Security',
     'hero.ctaWork': 'view selected work',
     'hero.ctaContact': 'work with me',
-    'hero.ctaResume': 'credentials / cv',
+    'hero.ctaResume': 'resume / cv',
+    'hero.ctaCreds': 'credentials',
+    'cv.viewBtn': 'preview CV',
+    'cv.downloadBtn': 'download CV (PDF)',
+    'cv.openTabBtn': 'open in new tab',
     'metrics.m1': 'flagship apps shipped',
     'metrics.m2': 'Auto-Care AI built as lead',
     'metrics.m3': 'IBM, ITI & OHSC certs',
@@ -453,7 +457,11 @@ const I18N = {
     'hero.chip3': 'أنظمة وأمن سيبراني',
     'hero.ctaWork': 'تصفح أعمالي',
     'hero.ctaContact': 'اشتغل معايا',
-    'hero.ctaResume': 'الخبرات والشهادات',
+    'hero.ctaResume': 'السيرة الذاتية CV',
+    'hero.ctaCreds': 'الخبرات والشهادات',
+    'cv.viewBtn': 'معاينة الـ CV',
+    'cv.downloadBtn': 'تحميل الـ CV (PDF)',
+    'cv.openTabBtn': 'فتح في تبويب جديد',
     'metrics.m1': 'تطبيقات رئيسية منفذة',
     'metrics.m2': 'نسبة بناء Auto-Care AI كقائد',
     'metrics.m3': 'شهادات IBM وITI وOHSC',
@@ -755,6 +763,33 @@ document.addEventListener('DOMContentLoaded', () => {
   }
 
   document.querySelectorAll('[data-close="tech"]').forEach((el) => el.addEventListener('click', closeTechModal));
+
+  // ── CV Viewer Modal (hidden automatically in ?source=upwork) ────────────
+  const cvModal = document.getElementById('cvModal');
+  const cvIframe = document.getElementById('cvIframe');
+  const heroCvBtn = document.getElementById('heroCvBtn');
+  const expViewCvBtn = document.getElementById('expViewCvBtn');
+
+  function openCvModal() {
+    if (!cvModal || isUpworkSafe) return;
+    if (cvIframe && !cvIframe.getAttribute('src')) {
+      cvIframe.setAttribute('src', './Marwan-El-Sawy-CV.pdf#view=FitH');
+    }
+    cvModal.hidden = false;
+    document.body.style.overflow = 'hidden';
+  }
+
+  function closeCvModal() {
+    if (!cvModal) return;
+    cvModal.hidden = true;
+    if (cmdModal.hidden && projectModal.hidden && techModal.hidden && !maximizedInlineWin) {
+      document.body.style.overflow = '';
+    }
+  }
+
+  if (heroCvBtn) heroCvBtn.addEventListener('click', openCvModal);
+  if (expViewCvBtn) expViewCvBtn.addEventListener('click', openCvModal);
+  document.querySelectorAll('[data-close="cv"]').forEach((el) => el.addEventListener('click', closeCvModal));
 
   function buildMarqueeRow(containerId, items) {
     const el = document.getElementById(containerId);
@@ -1065,6 +1100,7 @@ document.addEventListener('DOMContentLoaded', () => {
       closeCmdModal();
       closeProjectModal();
       closeTechModal();
+      closeCvModal();
       return;
     }
     if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'k') {
@@ -1118,6 +1154,9 @@ document.addEventListener('DOMContentLoaded', () => {
         appendHelpCommand(outputEl, 'stack', 'core frontend, backend, AI & DevOps stack', isModal);
         appendHelpCommand(outputEl, 'experience', 'Klenka IT Solutions & AASTMT degree', isModal);
         appendHelpCommand(outputEl, 'certs', 'all 8 verified IBM, ITI & OHSC credentials', isModal);
+        if (!isUpworkSafe) {
+          appendHelpCommand(outputEl, 'cv', 'preview & download CV (PDF)', isModal);
+        }
         appendHelpCommand(outputEl, 'contact', 'jump to contact / links', isModal);
         appendHelpCommand(outputEl, 'socials', 'GitHub, Upwork & direct links', isModal);
         appendHelpCommand(outputEl, 'home', 'navigate to home', isModal);
@@ -1161,6 +1200,16 @@ document.addEventListener('DOMContentLoaded', () => {
         appendLine(outputEl, '  - Network Security (QSBICOXTbH) | Ethical Hacking (qrB1GmZcEi)');
         appendLine(outputEl, '  - Computer Network Fundamentals (MSkR7cxfJ0) | Cyber Security (822365)');
         appendLine(outputEl, 'IBM / Coursera: Cloud Computing · Agility · Git/GitHub · Web Dev');
+        break;
+      case 'cv':
+      case 'resume':
+        if (isUpworkSafe) {
+          appendLine(outputEl, 'Viewing from Upwork: inspect credentials under /experience or request CV via Upwork.', 'term-cyan');
+        } else {
+          appendLine(outputEl, 'Opening Marwan-El-Sawy-CV.pdf...', 'term-cyan');
+          if (isModal) closeCmdModal();
+          openCvModal();
+        }
         break;
       case 'socials':
         appendLine(outputEl, 'GitHub: https://github.com/AAST1M');

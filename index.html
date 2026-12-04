@@ -221,14 +221,21 @@
                   </svg>
                   <span data-i18n="hero.ctaContact">work with me</span>
                 </a>
-                <a href="#experience" class="btn btn-ghost" data-route="experience">
+                <button type="button" class="btn btn-ghost direct-contact" id="heroCvBtn">
                   <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                     <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z" />
                     <polyline points="14 2 14 8 20 8" />
                     <line x1="16" y1="13" x2="8" y2="13" />
                     <line x1="16" y1="17" x2="8" y2="17" />
                   </svg>
-                  <span data-i18n="hero.ctaResume">credentials / cv</span>
+                  <span data-i18n="hero.ctaResume">resume / cv</span>
+                </button>
+                <a href="#experience" class="btn btn-ghost upwork-only-group" data-route="experience" hidden>
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z" />
+                    <polyline points="14 2 14 8 20 8" />
+                  </svg>
+                  <span data-i18n="hero.ctaCreds">credentials</span>
                 </a>
               </div>
             </div>
@@ -743,6 +750,14 @@
                 <span data-i18n="exp.h1Pre">Experience, education &amp;</span>
                 <span class="text-gradient" data-i18n="exp.h1Accent">8 verified certs.</span>
               </h1>
+              <div class="exp-cv-bar direct-contact-group">
+                <button type="button" class="btn btn-primary" id="expViewCvBtn">
+                  <span data-i18n="cv.viewBtn">preview CV</span> &nearr;
+                </button>
+                <a href="./Marwan-El-Sawy-CV.pdf" download="Marwan-El-Sawy-CV.pdf" class="btn btn-outline">
+                  <span data-i18n="cv.downloadBtn">download CV (PDF)</span> &darr;
+                </a>
+              </div>
             </div>
 
             <div class="exp-grid">
@@ -1009,6 +1024,7 @@
             <a href="https://github.com/AAST1M" target="_blank" rel="noopener noreferrer">GitHub</a>
             <a href="https://www.upwork.com/freelancers/~0160098596f04b3d03" target="_blank" rel="noopener noreferrer">Upwork</a>
             <a href="https://wa.me/201202468444" target="_blank" rel="noopener noreferrer" class="direct-contact">WhatsApp</a>
+            <a href="./Marwan-El-Sawy-CV.pdf" target="_blank" rel="noopener noreferrer" class="direct-contact">CV (PDF)</a>
             <a href="#experience" data-route="experience">credentials</a>
           </div>
         </div>
@@ -1111,6 +1127,33 @@
             </a>
             <button type="button" class="btn btn-outline" data-close="tech" id="tmCloseBtn">close</button>
           </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- CV Viewer Pop-Out Window -->
+    <div class="modal-overlay" id="cvModal" role="dialog" aria-modal="true" aria-label="Marwan El-Sawy CV" hidden>
+      <div class="modal-backdrop" data-close="cv"></div>
+      <div class="terminal-window cv-dialog">
+        <div class="terminal-bar" dir="ltr">
+          <div class="traffic-lights">
+            <button type="button" class="tl-btn tl-red" data-close="cv" aria-label="Close CV viewer" title="Close"></button>
+            <span class="tl-yellow" aria-hidden="true"></span>
+            <span class="tl-green" aria-hidden="true"></span>
+          </div>
+          <span class="terminal-bar-title">marwan@cv: ~$ open Marwan-El-Sawy-CV.pdf</span>
+          <button type="button" class="modal-x" data-close="cv" aria-label="Close CV viewer">ESC</button>
+        </div>
+        <div class="cv-toolbar">
+          <a href="./Marwan-El-Sawy-CV.pdf" download="Marwan-El-Sawy-CV.pdf" class="btn btn-primary" style="padding:0.5rem 1rem;font-size:0.8rem;">
+            <span data-i18n="cv.downloadBtn">download CV (PDF)</span> &darr;
+          </a>
+          <a href="./Marwan-El-Sawy-CV.pdf" target="_blank" rel="noopener noreferrer" class="btn btn-outline" style="padding:0.5rem 1rem;font-size:0.8rem;">
+            <span data-i18n="cv.openTabBtn">open in new tab</span> &nearr;
+          </a>
+        </div>
+        <div class="cv-frame-wrap">
+          <iframe id="cvIframe" title="Marwan El-Sawy Resume PDF" class="cv-iframe"></iframe>
         </div>
       </div>
     </div>
