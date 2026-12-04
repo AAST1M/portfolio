@@ -656,7 +656,7 @@ document.addEventListener('DOMContentLoaded', () => {
     document.body.style.overflow = '';
   }
 
-  // ── Functional macOS Traffic Lights (Red / Yellow / Green) ──────────────
+  // ── Functional macOS Traffic Lights (ONLY on the two real terminals) ────
   let maxBackdrop = null;
   let maximizedInlineWin = null;
 
@@ -674,18 +674,17 @@ document.addEventListener('DOMContentLoaded', () => {
     }
   }
 
-  document.querySelectorAll('.terminal-window').forEach((win) => {
+  document.querySelectorAll('#cmdModal .cmd-dialog, .interactive-terminal').forEach((win) => {
     const lights = win.querySelector('.traffic-lights');
     if (!lights) return;
     lights.removeAttribute('aria-hidden');
 
     const isCmdModal = Boolean(win.closest('#cmdModal'));
-    const isProjModal = Boolean(win.closest('#projectModal'));
 
     const specs = [
-      { cls: 'tl-red', label: isCmdModal || isProjModal ? 'Close window' : 'Collapse window' },
-      { cls: 'tl-yellow', label: 'Minimize window' },
-      { cls: 'tl-green', label: 'Toggle fullscreen window' },
+      { cls: 'tl-red', label: isCmdModal ? 'Close terminal' : 'Collapse terminal' },
+      { cls: 'tl-yellow', label: 'Minimize terminal' },
+      { cls: 'tl-green', label: 'Toggle fullscreen terminal' },
     ];
 
     lights.innerHTML = '';
@@ -702,8 +701,6 @@ document.addEventListener('DOMContentLoaded', () => {
         if (cls === 'tl-red') {
           if (isCmdModal) {
             closeCmdModal();
-          } else if (isProjModal) {
-            closeProjectModal();
           } else if (win.classList.contains('is-maximized')) {
             unmaximizeInline();
           } else {
@@ -714,7 +711,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
         if (cls === 'tl-yellow') {
           if (win.classList.contains('is-maximized')) {
-            if (isCmdModal || isProjModal) {
+            if (isCmdModal) {
               win.classList.remove('is-maximized');
             } else {
               unmaximizeInline();
@@ -726,7 +723,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
         if (cls === 'tl-green') {
           win.classList.remove('is-minimized');
-          if (isCmdModal || isProjModal) {
+          if (isCmdModal) {
             win.classList.toggle('is-maximized');
           } else if (win.classList.contains('is-maximized')) {
             unmaximizeInline();
