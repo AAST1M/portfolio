@@ -1146,10 +1146,26 @@ html.dark .tech-orb img.invert-dark {
   max-width: none !important;
   max-height: none !important;
   margin: 0 !important;
-  z-index: 95 !important;
+  z-index: 100 !important;
   display: flex;
   flex-direction: column;
   box-shadow: 0 30px 90px rgba(0, 0, 0, 0.78);
+}
+
+.terminal-closed-bar {
+  max-width: 780px;
+  margin-inline: auto;
+  padding: 0.9rem 1.25rem;
+  border-radius: 14px;
+  background: var(--card);
+  border: 1px dashed var(--border-strong);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  font-family: var(--font-mono);
+  font-size: 0.84rem;
+  color: var(--muted-fg);
 }
 
 .terminal-window.is-maximized .terminal-output,

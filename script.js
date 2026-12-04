@@ -659,11 +659,17 @@ document.addEventListener('DOMContentLoaded', () => {
   // ── Functional macOS Traffic Lights (ONLY on the two real terminals) ────
   let maxBackdrop = null;
   let maximizedInlineWin = null;
+  let maximizedPlaceholder = null;
 
   function unmaximizeInline() {
     if (maximizedInlineWin) {
       maximizedInlineWin.classList.remove('is-maximized');
+      if (maximizedPlaceholder && maximizedPlaceholder.parentNode) {
+        maximizedPlaceholder.parentNode.insertBefore(maximizedInlineWin, maximizedPlaceholder);
+        maximizedPlaceholder.remove();
+      }
       maximizedInlineWin = null;
+      maximizedPlaceholder = null;
     }
     if (maxBackdrop) {
       maxBackdrop.remove();
@@ -680,9 +686,10 @@ document.addEventListener('DOMContentLoaded', () => {
     lights.removeAttribute('aria-hidden');
 
     const isCmdModal = Boolean(win.closest('#cmdModal'));
+    let closedBar = null;
 
     const specs = [
-      { cls: 'tl-red', label: isCmdModal ? 'Close terminal' : 'Collapse terminal' },
+      { cls: 'tl-red', label: 'Close terminal' },
       { cls: 'tl-yellow', label: 'Minimize terminal' },
       { cls: 'tl-green', label: 'Toggle fullscreen terminal' },
     ];
@@ -701,10 +708,29 @@ document.addEventListener('DOMContentLoaded', () => {
         if (cls === 'tl-red') {
           if (isCmdModal) {
             closeCmdModal();
-          } else if (win.classList.contains('is-maximized')) {
-            unmaximizeInline();
           } else {
-            win.classList.toggle('is-minimized');
+            if (win.classList.contains('is-maximized')) {
+              unmaximizeInline();
+            }
+            win.classList.remove('is-minimized');
+            win.hidden = true;
+            if (!closedBar) {
+              closedBar = document.createElement('div');
+              closedBar.className = 'terminal-closed-bar';
+              closedBar.setAttribute('dir', 'ltr');
+              closedBar.innerHTML = `
+                <span><span class="prompt-dollar">$</span> terminal session closed</span>
+                <button type="button" class="btn btn-outline" style="padding:0.42rem 0.9rem;font-size:0.78rem;">reopen terminal</button>
+              `;
+              closedBar.querySelector('button').addEventListener('click', () => {
+                win.hidden = false;
+                closedBar.hidden = true;
+                if (inlineTermInput) inlineTermInput.focus();
+              });
+              win.parentNode.insertBefore(closedBar, win.nextSibling);
+            } else {
+              closedBar.hidden = false;
+            }
           }
           return;
         }
@@ -733,9 +759,13 @@ document.addEventListener('DOMContentLoaded', () => {
             maxBackdrop.className = 'window-max-backdrop';
             maxBackdrop.addEventListener('click', unmaximizeInline);
             document.body.appendChild(maxBackdrop);
+            maximizedPlaceholder = document.createComment('terminal-portal-placeholder');
+            win.parentNode.insertBefore(maximizedPlaceholder, win);
+            document.body.appendChild(win);
             win.classList.add('is-maximized');
             maximizedInlineWin = win;
             document.body.style.overflow = 'hidden';
+            if (inlineTermInput) inlineTermInput.focus();
           }
         }
       });
