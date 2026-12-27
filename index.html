@@ -739,10 +739,10 @@
 
             <div class="filter-bar" id="projectFilters" role="tablist" aria-label="Filter projects by domain">
               <button type="button" class="filter-pill is-active" data-filter="all" data-i18n="projects.fAll">All (4)</button>
-              <button type="button" class="filter-pill" data-filter="ai">AI &amp; Real-Time</button>
-              <button type="button" class="filter-pill" data-filter="ecommerce">Live E-Commerce</button>
-              <button type="button" class="filter-pill" data-filter="saas">SaaS Monorepo</button>
-              <button type="button" class="filter-pill" data-filter="tools">Engineering Tool</button>
+              <button type="button" class="filter-pill" data-filter="ai" data-i18n="projects.fAi">AI &amp; Real-Time</button>
+              <button type="button" class="filter-pill" data-filter="ecommerce" data-i18n="projects.fEcom">Live E-Commerce</button>
+              <button type="button" class="filter-pill" data-filter="saas" data-i18n="projects.fSaas">SaaS Monorepo</button>
+              <button type="button" class="filter-pill" data-filter="tools" data-i18n="projects.fTools">Engineering Tool</button>
             </div>
 
             <div class="projects-grid" id="allProjectsGrid"></div>
@@ -964,6 +964,13 @@
                     </div>
                     <span class="social-arrow" aria-hidden="true">&nearr;</span>
                   </a>
+                  <a class="social-row direct-contact" href="https://www.linkedin.com/in/marwan--el-sawy/" target="_blank" rel="noopener noreferrer">
+                    <div>
+                      <strong>LinkedIn</strong>
+                      <span dir="ltr">linkedin.com/in/marwan--el-sawy</span>
+                    </div>
+                    <span class="social-arrow" aria-hidden="true">&nearr;</span>
+                  </a>
                   <a class="social-row" href="https://www.upwork.com/freelancers/~0160098596f04b3d03" target="_blank" rel="noopener noreferrer">
                     <div>
                       <strong>Upwork (Rising Talent)</strong>
@@ -1038,10 +1045,11 @@
           <div class="footer-links">
             <a href="mailto:marwan.sedky.elsawy@gmail.com" class="direct-contact">Email</a>
             <a href="https://github.com/AAST1M" target="_blank" rel="noopener noreferrer">GitHub</a>
+            <a href="https://www.linkedin.com/in/marwan--el-sawy/" target="_blank" rel="noopener noreferrer" class="direct-contact">LinkedIn</a>
             <a href="https://www.upwork.com/freelancers/~0160098596f04b3d03" target="_blank" rel="noopener noreferrer">Upwork</a>
             <a href="https://wa.me/201202468444" target="_blank" rel="noopener noreferrer" class="direct-contact">WhatsApp</a>
             <a href="./Marwan-El-Sawy-CV.pdf" target="_blank" rel="noopener noreferrer" class="direct-contact">CV (PDF)</a>
-            <a href="#experience" data-route="experience">credentials</a>
+            <a href="#experience" data-route="experience" data-i18n="hero.ctaCreds">credentials</a>
           </div>
         </div>
       </div>
@@ -1168,9 +1176,7 @@
             <span data-i18n="cv.openTabBtn">open in new tab</span> &nearr;
           </a>
         </div>
-        <div class="cv-frame-wrap">
-          <iframe id="cvIframe" title="Marwan El-Sawy Resume PDF" class="cv-iframe"></iframe>
-        </div>
+        <div class="cv-frame-wrap" id="cvFrameWrap"></div>
       </div>
     </div>
 

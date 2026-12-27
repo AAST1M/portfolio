@@ -430,6 +430,10 @@ const I18N = {
     'projects.h1Accent': 'shipped.',
     'projects.sub': 'Every project below has real architecture, live commercial traffic, or verified automated tests. Click any card to inspect the full case study.',
     'projects.fAll': 'All (4)',
+    'projects.fAi': 'AI & Real-Time',
+    'projects.fEcom': 'Live E-Commerce',
+    'projects.fSaas': 'SaaS Monorepo',
+    'projects.fTools': 'Engineering Tool',
     'exp.h1Pre': 'Experience, education &',
     'exp.h1Accent': '8 verified certs.',
     'contact.h1Pre': "Let's build something that",
@@ -442,7 +446,7 @@ const I18N = {
   ar: {
     'brand.name': 'مروان الصاوي',
     'brand.role': 'مهندس Full-Stack وذكاء اصطناعي',
-    'brand.badge': 'RISING TALENT',
+    'brand.badge': 'موهبة صاعدة',
     'nav.home': 'الرئيسية',
     'nav.about': 'عني',
     'nav.projects': 'المشاريع',
@@ -513,6 +517,10 @@ const I18N = {
     'projects.h1Accent': 'بنيتها وشغّلتها.',
     'projects.sub': 'كل مشروع هنا مبني بهيكلة حقيقية أو مستخدم فعليًا أو مختبر آليًا. اضغط على أي بطاقة لتفاصيل دراسة الحالة.',
     'projects.fAll': 'الكل (4)',
+    'projects.fAi': 'ذكاء اصطناعي ووقت حقيقي',
+    'projects.fEcom': 'تجارة إلكترونية حية',
+    'projects.fSaas': 'نظام SaaS متكامل',
+    'projects.fTools': 'أداة هندسية',
     'exp.h1Pre': 'الخبرات، التعليم و',
     'exp.h1Accent': '8 شهادات موثقة.',
     'contact.h1Pre': 'خلينا نبني حاجة',
@@ -549,6 +557,14 @@ document.addEventListener('DOMContentLoaded', () => {
 
   if (isUpworkSafe) {
     document.body.classList.add('upwork-safe');
+    // Expose Upwork-only CTAs to accessibility tree & DOM properly
+    document.querySelectorAll('.upwork-only-group').forEach((el) => {
+      el.removeAttribute('hidden');
+    });
+    // Scrub personal off-platform contact elements from DOM completely
+    document.querySelectorAll('.direct-contact, .direct-contact-group, #cvModal').forEach((el) => {
+      el.remove();
+    });
     const homeCtaCopy = document.getElementById('homeCtaCopy');
     if (homeCtaCopy) {
       homeCtaCopy.textContent =
@@ -764,16 +780,21 @@ document.addEventListener('DOMContentLoaded', () => {
 
   document.querySelectorAll('[data-close="tech"]').forEach((el) => el.addEventListener('click', closeTechModal));
 
-  // ── CV Viewer Modal (hidden automatically in ?source=upwork) ────────────
+  // ── CV Viewer Modal (removed automatically in ?source=upwork) ───────────
   const cvModal = document.getElementById('cvModal');
-  const cvIframe = document.getElementById('cvIframe');
+  const cvFrameWrap = document.getElementById('cvFrameWrap');
   const heroCvBtn = document.getElementById('heroCvBtn');
   const expViewCvBtn = document.getElementById('expViewCvBtn');
 
   function openCvModal() {
     if (!cvModal || isUpworkSafe) return;
-    if (cvIframe && !cvIframe.getAttribute('src')) {
-      cvIframe.setAttribute('src', './Marwan-El-Sawy-CV.pdf#view=FitH');
+    if (cvFrameWrap && !cvFrameWrap.querySelector('iframe')) {
+      const iframe = document.createElement('iframe');
+      iframe.id = 'cvIframe';
+      iframe.title = 'Marwan El-Sawy Resume PDF';
+      iframe.className = 'cv-iframe';
+      iframe.src = './Marwan-El-Sawy-CV.pdf#view=FitH';
+      cvFrameWrap.appendChild(iframe);
     }
     cvModal.hidden = false;
     document.body.style.overflow = 'hidden';
@@ -782,6 +803,9 @@ document.addEventListener('DOMContentLoaded', () => {
   function closeCvModal() {
     if (!cvModal) return;
     cvModal.hidden = true;
+    if (cvFrameWrap) {
+      cvFrameWrap.innerHTML = '';
+    }
     if (cmdModal.hidden && projectModal.hidden && techModal.hidden && !maximizedInlineWin) {
       document.body.style.overflow = '';
     }
@@ -908,7 +932,7 @@ document.addEventListener('DOMContentLoaded', () => {
     if (!projectModal) return;
     const isAr = currentLang === 'ar';
     pmBarTitle.textContent = `marwan@portfolio: ~/work/${p.id}`;
-    pmGallery.innerHTML = p.gallery.map((src, i) => `<img src="${src}" alt="${p.title} view ${i + 1}" />`).join('');
+    pmGallery.innerHTML = p.gallery.map((src, i) => `<img src="${src}" alt="${p.title} view ${i + 1}" loading="eager" decoding="async" />`).join('');
     pmCategory.textContent = isAr ? p.categoryAr : p.category;
     pmYear.textContent = p.year;
     pmTitle.textContent = isAr ? p.titleAr : p.title;
@@ -1212,11 +1236,12 @@ document.addEventListener('DOMContentLoaded', () => {
         }
         break;
       case 'socials':
-        appendLine(outputEl, 'GitHub: https://github.com/AAST1M');
-        appendLine(outputEl, 'Upwork: https://www.upwork.com/freelancers/~0160098596f04b3d03');
+        appendLine(outputEl, 'GitHub:   https://github.com/AAST1M');
+        appendLine(outputEl, 'Upwork:   https://www.upwork.com/freelancers/~0160098596f04b3d03');
         if (!isUpworkSafe) {
-          appendLine(outputEl, 'Email:  marwan.sedky.elsawy@gmail.com');
-          appendLine(outputEl, 'WA:     https://wa.me/201202468444');
+          appendLine(outputEl, 'LinkedIn: https://www.linkedin.com/in/marwan--el-sawy/');
+          appendLine(outputEl, 'Email:    marwan.sedky.elsawy@gmail.com');
+          appendLine(outputEl, 'WA:       https://wa.me/201202468444');
         }
         break;
       case 'home':
