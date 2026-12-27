@@ -106,6 +106,7 @@
             type="button"
             class="cmd-trigger"
             id="cmdTrigger"
+            dir="ltr"
             aria-label="Open command palette (press / or Ctrl+K)"
             title="Command palette (/ or Ctrl+K)"
           >
@@ -177,7 +178,7 @@
           <a href="#experience" class="mobile-link" data-route="experience" data-i18n="nav.experience">experience</a>
           <a href="#contact" class="mobile-link" data-route="contact" data-i18n="nav.contact">contact</a>
           <button type="button" class="mobile-cmd-btn" id="mobileCmdBtn">
-            <span>&gt;_</span>
+            <span dir="ltr">&gt;_</span>
             <span data-i18n="nav.runCommand">run a command</span>
           </button>
         </div>
@@ -1072,7 +1073,7 @@
         </div>
         <form class="terminal-input-row" id="cmdForm" autocomplete="off">
           <label class="term-prompt-label" for="cmdInput">marwan@work:~$</label>
-          <input type="text" id="cmdInput" class="term-input" placeholder="type a command or click below..." spellcheck="false" />
+          <input type="text" id="cmdInput" class="term-input" placeholder="type a command..." spellcheck="false" />
         </form>
         <div class="cmd-shortcuts">
           <button type="button" class="quick-cmd" data-modal-cmd="help">help</button>

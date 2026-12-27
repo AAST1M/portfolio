@@ -563,9 +563,9 @@ const TYPEWRITER_LINES = {
     'Shipped Auto-Care AI, Billy\'s Belly Egypt, Deskly & Mario Logic Pro.',
   ],
   ar: [
-    'مهندس Full-Stack وذكاء اصطناعي — React وNext.js وNode.js وPostgreSQL.',
+    'مهندس Full-Stack وذكاء اصطناعي — React و Next.js و Node.js و PostgreSQL.',
     'بكالوريوس هندسة البرمجيات · الأكاديمية العربية AASTMT · الجيزة، مصر.',
-    'بنيت Auto-Care AI وBilly\'s Belly مصر وDeskly وMario Logic Pro.',
+    'بنيت Auto-Care AI و Billy\'s Belly مصر و Deskly و Mario Logic Pro.',
   ],
 };
 
@@ -670,6 +670,9 @@ document.addEventListener('DOMContentLoaded', () => {
       }
     }
     renderProjects();
+    if (typeof resetTypewriter === 'function') {
+      resetTypewriter();
+    }
     if (persist) {
       try {
         localStorage.setItem('marwan-lang', currentLang);
@@ -814,13 +817,22 @@ document.addEventListener('DOMContentLoaded', () => {
 
   function openCvModal() {
     if (!cvModal || isUpworkSafe) return;
-    if (cvFrameWrap && !cvFrameWrap.querySelector('iframe')) {
-      const iframe = document.createElement('iframe');
-      iframe.id = 'cvIframe';
-      iframe.title = 'Marwan El-Sawy Resume PDF';
-      iframe.className = 'cv-iframe';
-      iframe.src = './Marwan-El-Sawy-CV.pdf#view=FitH';
-      cvFrameWrap.appendChild(iframe);
+    if (cvFrameWrap && !cvFrameWrap.firstElementChild) {
+      const isCompactViewport = window.innerWidth < 1024;
+      if (isCompactViewport) {
+        const img = document.createElement('img');
+        img.src = './Marwan-El-Sawy-CV-preview.png';
+        img.alt = 'Marwan El-Sawy Resume CV Preview';
+        img.className = 'cv-preview-img';
+        cvFrameWrap.appendChild(img);
+      } else {
+        const iframe = document.createElement('iframe');
+        iframe.id = 'cvIframe';
+        iframe.title = 'Marwan El-Sawy Resume PDF';
+        iframe.className = 'cv-iframe';
+        iframe.src = './Marwan-El-Sawy-CV.pdf#view=FitH';
+        cvFrameWrap.appendChild(iframe);
+      }
     }
     cvModal.hidden = false;
     document.body.style.overflow = 'hidden';
@@ -1362,6 +1374,19 @@ document.addEventListener('DOMContentLoaded', () => {
   let twLineIdx = 0;
   let twCharIdx = 0;
   let twDeleting = false;
+  let twTimer = null;
+
+  function resetTypewriter() {
+    if (twTimer) {
+      clearTimeout(twTimer);
+      twTimer = null;
+    }
+    twLineIdx = 0;
+    twCharIdx = 0;
+    twDeleting = false;
+    if (twEl) twEl.textContent = '';
+    tickTypewriter();
+  }
 
   function tickTypewriter() {
     if (!twEl) return;
@@ -1373,20 +1398,20 @@ document.addEventListener('DOMContentLoaded', () => {
       twEl.textContent = full.slice(0, twCharIdx);
       if (twCharIdx === full.length) {
         twDeleting = true;
-        setTimeout(tickTypewriter, 2600);
+        twTimer = setTimeout(tickTypewriter, 2600);
         return;
       }
-      setTimeout(tickTypewriter, 32);
+      twTimer = setTimeout(tickTypewriter, 32);
     } else {
       twCharIdx = Math.max(twCharIdx - 1, 0);
       twEl.textContent = full.slice(0, twCharIdx);
       if (twCharIdx === 0) {
         twDeleting = false;
         twLineIdx = (twLineIdx + 1) % lines.length;
-        setTimeout(tickTypewriter, 350);
+        twTimer = setTimeout(tickTypewriter, 350);
         return;
       }
-      setTimeout(tickTypewriter, 16);
+      twTimer = setTimeout(tickTypewriter, 16);
     }
   }
   tickTypewriter();
