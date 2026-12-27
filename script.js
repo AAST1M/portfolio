@@ -16,20 +16,26 @@ const PROJECTS = [
     title: 'Auto-Care AI Platform',
     titleAr: 'منصة Auto-Care AI',
     category: 'AI & Real-Time',
-    categoryAr: 'ذكاء اصطناعي ووقت حقيقي',
+    categoryAr: 'ذكاء اصطناعي وأنظمة لحظية',
     role: 'Full-Stack Architect & Graduation Team Lead (~95% built)',
-    roleAr: 'مهندس Full-Stack وقائد فريق التخرج (بنيت ~95% من المنصة)',
+    roleAr: 'مهندس Full-Stack وقائد فريق التخرج (95% من الكود)',
     image: ASSETS.autocare,
     gallery: [ASSETS.autocare, ASSETS.autocareDashboards],
     description:
       'Real-time roadside assistance platform connecting stranded drivers with tow trucks and workshops, featuring Google Gemini multimodal vehicle diagnostics and Socket.IO live GPS dispatch.',
     descriptionAr:
-      'منصة إنقاذ طرق في الوقت الحقيقي تربط السائقين بالونش ومراكز الصيانة، بتشخيص أعطال متعدد الوسائط عبر Google Gemini وتتبع GPS لحظي عبر Socket.IO.',
+      'منصة إنقاذ طرق لحظية تربط السائقين بأقرب ونش ومركز صيانة، مع تشخيص ذكي للأعطال بالصور والصوت عبر Google Gemini وتتبع GPS فوري بـ Socket.IO.',
     highlights: [
       'Architected and built ~95% of the decoupled monorepo across React 19, TypeScript, Vite, Node.js, Express, Prisma, PostgreSQL 16, and Redis.',
       'Delivered 4 role-specific dashboards (Car Owner, Winch Driver, Workshop Manager, Admin) packaged for Android via Capacitor.',
       'Integrated Google Gemini multimodal AI to turn uploaded vehicle photos and audio clips into structured fault reports and severity scores.',
       'Protected concurrent driver job claims with atomic PostgreSQL transactions, Redis mutex locks, JWT RBAC, Docker, and Playwright E2E tests.',
+    ],
+    highlightsAr: [
+      'تصميم وبناء نحو 95% من المنصة باستخدام React 19 وTypeScript وVite مع Node.js وExpress وPrisma وPostgreSQL 16 وRedis.',
+      'تطوير 4 لوحات تحكم حسب الدور (مالك السيارة، سائق الونش، مدير مركز الصيانة، الإدارة) مع نسخة Android عبر Capacitor.',
+      'دمج Google Gemini لتحليل صور وصوت أعطال السيارة وتحويلها إلى تقارير منظمة وتقييم لدرجة الخطورة.',
+      'منع ازدواج حجز الطلبات بين السائقين عبر معاملات PostgreSQL الذرية وأقفال Redis مع توثيق JWT واختبارات Playwright E2E.',
     ],
     repo: 'https://github.com/AAST1M/auto-CARe',
     liveUrl: null,
@@ -50,12 +56,18 @@ const PROJECTS = [
     description:
       "Live commercial online ordering and loyalty storefront for Billy's Belly in Egypt, built with Next.js (Pages Router) and React connected to the Prepits REST API.",
     descriptionAr:
-      "موقع طلبات أونلاين ونظام ولاء حي لمطعم Billy's Belly في مصر، مبني بـ Next.js وReact ومربوط بواجهة برمجية حية (Prepits REST API).",
+      "متجر طلبات أونلاين ونظام ولاء تجاري حي لمطعم Billy's Belly في مصر، مبني بـ Next.js وReact ومربوط مباشرة بـ Prepits REST API.",
     highlights: [
       'Shipped multi-branch dynamic menus, live item stock availability, instant search, grid/list views, and branch-aware cart pricing.',
       'Supported 4 fulfillment modes (Delivery, Car Pick-up, Pick-up, and Dine-in) in production.',
       'Built full English and Arabic bilingual UI alongside the BB Coins tiered rewards tracker (2,100 to 14,900 points).',
       'Integrated Prepits REST API, GlitchTip error tracking, and Meta Pixel conversion events.',
+    ],
+    highlightsAr: [
+      'بناء قوائم طعام ديناميكية لعدة فروع مع عرض التوفر اللحظي والبحث الفوري وحساب سلة المشتريات حسب الفرع.',
+      'دعم 4 طرق استلام فعلية في الإنتاج: التوصيل، الاستلام من السيارة، الاستلام من الفرع، وتناول الطعام داخل المطعم.',
+      'تصميم واجهة ثنائية اللغة (عربي/إنجليزي) كاملة مع نظام نقاط الولاء BB Coins (من 2,100 إلى 14,900 نقطة).',
+      'الربط مع Prepits REST API وتتبع الأخطاء عبر GlitchTip وقياس التحويلات بـ Meta Pixel.',
     ],
     repo: null,
     liveUrl: 'https://www.billysbellyeg.com',
@@ -76,12 +88,18 @@ const PROJECTS = [
     description:
       'TypeScript support ticketing monorepo with a strict finite state machine, 0-100 SLA health scoring, 5-column live Kanban board, and BullMQ + Redis cron workers.',
     descriptionAr:
-      'نظام تذاكر دعم فني مبني بـ TypeScript Monorepo مع آلة حالات صارمة (409 Conflict)، تقييم SLA من 0 لـ 100، لوحة Kanban لحظية، وعمال BullMQ.',
+      'نظام تذاكر دعم فني (TypeScript Monorepo) بقواعد صارمة لانتقال الحالات (HTTP 409)، ومؤشر SLA من 0 إلى 100، ولوحة Kanban لحظية، ومهام خلفية مجدولة بـ BullMQ وRedis.',
     highlights: [
       'Organized as a strict TypeScript monorepo (apps/web, apps/api, apps/worker, packages/shared) for shared end-to-end types.',
       'Enforced deterministic ticket lifecycle transitions with 409 Conflict guards, heuristic intake triage, and zero-login /status/:publicToken links.',
       'Built React 18, Tailwind CSS, and Recharts analytics synchronized live over Socket.IO.',
       'Secured with Argon2 + JWT auth and containerized with Docker Compose, Prisma, PostgreSQL, and BullMQ SLA workers.',
+    ],
+    highlightsAr: [
+      'هيكلة المشروع كـ TypeScript Monorepo من 4 حزم (الواجهة، الخادم، المهام الخلفية، والأنواع المشتركة) لضمان التوافق التام.',
+      'تطبيق قواعد دقيقة لدورة حياة التذاكر بحماية HTTP 409 مع فرز تلقائي وروابط متابعة عامة بدون تسجيل دخول.',
+      'تطوير لوحة تحليلات بـ React 18 وTailwind CSS وRecharts مع تحديث فوري عبر Socket.IO.',
+      'تأمين النظام بـ Argon2 وJWT وتشغيله عبر Docker Compose مع Prisma وPostgreSQL ومهام BullMQ لحساب SLA.',
     ],
     repo: 'https://github.com/AAST1M/deskly-helpdesk-lite',
     liveUrl: null,
@@ -102,12 +120,18 @@ const PROJECTS = [
     description:
       'Browser-based HTML5 Canvas 2D digital logic circuit simulator with real-time signal propagation, custom DIP ICs, automated Quine-McCluskey K-Map solver, and PDF exports.',
     descriptionAr:
-      'محاكي دوائر منطقية تفاعلي على HTML5 Canvas 2D مع انتشار إشارات لحظي، شرائح DIP مخصصة، محلل خرائط كارنو بـ Quine-McCluskey، وتصدير PDF.',
+      'محاكي دوائر منطقية رقمية يعمل على المتصفح بـ HTML5 Canvas 2D مع محاكاة لحظية للإشارات، شرائح DIP مخصصة، وتبسيط تلقائي لخرائط كارنو بخوارزمية Quine-McCluskey مع تصدير PDF.',
     highlights: [
       'Engineered live gate-level simulation on HTML5 Canvas 2D with reusable custom DIP IC packaging and timing waveform plots.',
       'Implemented an automated 2-, 3-, and 4-variable Karnaugh Map minimizer using Quine-McCluskey plus a boolean parser and truth table generator.',
       'Added multi-format exports for printable PDF spec sheets, PNG schematics, CSV tables, and JSON circuit saves.',
       'Verified solver and parser accuracy with 21/21 passing automated unit tests via Node.js Test Runner.',
+    ],
+    highlightsAr: [
+      'بناء محاكاة لحظية للبوابات المنطقية على HTML5 Canvas 2D مع إمكانية إنشاء شرائح DIP قابلة لإعادة الاستخدام ورسم موجات التوقيت.',
+      'تطوير أداة تبسيط تلقائي لخرائط كارنو (2 و3 و4 متغيرات) بخوارزمية Quine-McCluskey مع محلل تعبيرات بولينية وجدول الحقيقة.',
+      'إضافة التصدير بأربع صيغ: تقارير PDF للطباعة، صور PNG، جداول CSV، وحفظ الدوائر بصيغة JSON.',
+      'التحقق من دقة الخوارزمية عبر 21 اختبار وحدة آلي (Unit Tests) ناجح بالكامل باستخدام Node.js Test Runner.',
     ],
     repo: 'https://github.com/AAST1M/mario-logic-algo',
     liveUrl: null,
@@ -171,7 +195,7 @@ const MARQUEE_ROW_1 = [
     ring: 'rgba(104,160,99,0.55)',
     glow: 'rgba(104,160,99,0.45)',
     howIUse: 'Powers my REST APIs, real-time WebSocket servers, BullMQ background cron workers, and native Node Test Runner unit test suites.',
-    howIUseAr: 'العمود الفقري لواجهات REST APIs وخوادم WebSockets اللحظية وعمال BullMQ واختبارات الوحدة الأصلية.',
+    howIUseAr: 'العمود الفقري لخدمات REST APIs وخوادم WebSockets اللحظية والمهام الخلفية بـ BullMQ واختبارات Unit Tests الأصلية.',
     projects: ['auto-care-ai', 'deskly-helpdesk', 'mario-logic'],
     extra: ['Klenka IT Solutions'],
   },
@@ -256,7 +280,7 @@ const MARQUEE_ROW_2 = [
     ring: 'rgba(220,56,45,0.55)',
     glow: 'rgba(220,56,45,0.42)',
     howIUse: 'Used for distributed mutex locks preventing double-claimed dispatch jobs, caching, and backing BullMQ SLA background queues.',
-    howIUseAr: 'تُستخدم لأقفال Mutex لمنع ازدواج حجز الطلبات، والتخزين المؤقت، وتشغيل طوابير BullMQ للخلفية.',
+    howIUseAr: 'تُستخدم لمنع ازدواج حجز الطلبات (Mutex Locks)، وللتخزين المؤقت، وتشغيل طوابير BullMQ للمهام الخلفية.',
     projects: ['auto-care-ai', 'deskly-helpdesk'],
   },
   {
@@ -279,7 +303,7 @@ const MARQUEE_ROW_2 = [
     ring: 'rgba(36,150,237,0.55)',
     glow: 'rgba(36,150,237,0.42)',
     howIUse: 'Multi-service Docker Compose stacks orchestrating web frontends, APIs, PostgreSQL, Redis, and background worker containers cleanly.',
-    howIUseAr: 'تجهيز بيئات Docker Compose متعددة الخدمات لتشغيل الواجهة والخادم وPostgreSQL وRedis وعمال الخلفية بسهولة.',
+    howIUseAr: 'إعداد بيئات Docker Compose متعددة الخدمات لتشغيل الواجهة والخادم وPostgreSQL وRedis والمهام الخلفية بسهولة.',
     projects: ['auto-care-ai', 'deskly-helpdesk'],
   },
   {
@@ -455,80 +479,80 @@ const I18N = {
     'nav.runCommand': 'تشغيل أمر',
     'hero.firstName': 'مروان',
     'hero.lastName': 'الصاوي',
-    'hero.subtitle': 'مهندس برمجيات Full-Stack وذكاء اصطناعي توليدي. أحوّل متطلبات المنتج المعقدة لأنظمة سريعة، مختبرة، وجاهزة للإنتاج.',
+    'hero.subtitle': 'مهندس برمجيات Full-Stack وذكاء اصطناعي. أحوّل متطلبات المنتجات المعقدة إلى أنظمة سريعة، مختبرة، وجاهزة للإنتاج.',
     'hero.chip1': 'تطوير Full-Stack',
     'hero.chip2': 'ذكاء اصطناعي توليدي',
     'hero.chip3': 'أنظمة وأمن سيبراني',
-    'hero.ctaWork': 'تصفح أعمالي',
-    'hero.ctaContact': 'اشتغل معايا',
+    'hero.ctaWork': 'استعرض أعمالي',
+    'hero.ctaContact': 'تواصل للعمل',
     'hero.ctaResume': 'السيرة الذاتية CV',
     'hero.ctaCreds': 'الخبرات والشهادات',
-    'cv.viewBtn': 'معاينة الـ CV',
-    'cv.downloadBtn': 'تحميل الـ CV (PDF)',
+    'cv.viewBtn': 'معاينة السيرة الذاتية',
+    'cv.downloadBtn': 'تحميل السيرة الذاتية (PDF)',
     'cv.openTabBtn': 'فتح في تبويب جديد',
-    'metrics.m1': 'تطبيقات رئيسية منفذة',
-    'metrics.m2': 'نسبة بناء Auto-Care AI كقائد',
-    'metrics.m3': 'شهادات IBM وITI وOHSC',
-    'metrics.m4': 'اختبارات وحدة ناجحة',
-    'caps.title': 'ببني إيه وإزاي بيصمد في الإنتاج.',
-    'caps.lead': 'أصمم قواعد بيانات علائقية نظيفة، وأبني واجهات React وNext.js بـ TypeScript، وأربطها بخوادم Node.js لحظية ودمج Google Gemini AI.',
+    'metrics.m1': 'مشاريع متكاملة منفّذة',
+    'metrics.m2': 'نسبة بنائي لـ Auto-Care AI',
+    'metrics.m3': 'شهادات من IBM وITI وOHSC',
+    'metrics.m4': 'اختبارات Unit Tests ناجحة',
+    'caps.title': 'ماذا أبني وكيف يصمد في الإنتاج.',
+    'caps.lead': 'أصمّم قواعد بيانات علائقية منظمة، وأبني واجهات React وNext.js بـ TypeScript، وأربطها بخوادم Node.js لحظية مع دمج Google Gemini AI.',
     'caps.item1Title': 'منصات ويب وSaaS متكاملة:',
-    'caps.item1Desc': 'React 19 وNext.js وTypeScript وTailwind CSS مع Node.js وExpress وPrisma وPostgreSQL بهيكلة نظيفة.',
+    'caps.item1Desc': 'React 19 وNext.js وTypeScript وTailwind CSS مع Node.js وExpress وPrisma وPostgreSQL بهيكلة قابلة للصيانة والتوسع.',
     'caps.item2Title': 'ذكاء اصطناعي متعدد الوسائط وأنظمة لحظية:',
-    'caps.item2Desc': 'تحليل صور وصوت عبر Google Gemini، تتبع GPS ولوحات Kanban عبر Socket.IO، وأقفال Redis وعمال BullMQ.',
-    'caps.item3Title': 'أمان واختبارات وتجربة ثنائية اللغة:',
-    'caps.item3Desc': 'توثيق Argon2/JWT، اختبارات Playwright E2E، Docker Compose، أساسيات أمان ITI، وواجهات عربي/إنجليزي RTL-LTR.',
-    'principles.p1Title': 'مسؤولية الـ Stack بالكامل',
-    'principles.p1Desc': 'من قيود جداول PostgreSQL لحد تجربة الموبايل PWA، بقفّل الميزة من الأول للآخر بدون ثغرات بين الواجهة والسيرفر.',
-    'principles.p2Title': 'حماية الحالة قبل النشر',
-    'principles.p2Desc': 'آلات حالات صارمة (409 Conflict)، معاملات ذرية، وأقفال Redis تمنع تداخل الطلبات وتلف البيانات قبل ما المستخدم يشوفها.',
-    'principles.p3Title': 'اختبار اللي ممكن يبوظ فعلاً',
-    'principles.p3Desc': 'اختبارات Playwright الشاملة واختبارات الوحدة معناها إن كل تعديل بينزل بدليل فعلي مش بالتخمين.',
-    'term.titlePre': 'اختار اللي عايز',
-    'term.titleAccent': 'تفحصه.',
-    'term.sub': 'اكتب projects أو whoami أو stack أو certs أو help للوصول المباشر لأي تفصيلة.',
+    'caps.item2Desc': 'تحليل الصور والصوت عبر Google Gemini، وتتبع GPS ولوحات Kanban عبر Socket.IO، وحماية التزامن بـ Redis ومهام BullMQ.',
+    'caps.item3Title': 'الأمان والاختبارات وتجربة ثنائية اللغة:',
+    'caps.item3Desc': 'توثيق Argon2 وJWT، واختبارات Playwright E2E، وDocker Compose، وشهادات ITI الأمنية، وواجهات عربي/إنجليزي (RTL/LTR).',
+    'principles.p1Title': 'ملكية كاملة للنظام من البداية للنهاية',
+    'principles.p1Desc': 'من قيود قواعد بيانات PostgreSQL حتى تجربة الموبايل، أسلّم كل ميزة مكتملة دون فجوات بين الواجهة والخادم.',
+    'principles.p2Title': 'حماية البيانات والحالات قبل الإطلاق',
+    'principles.p2Desc': 'قواعد انتقال حالات دقيقة (HTTP 409)، ومعاملات ذرية، وأقفال Redis تمنع تداخل الطلبات وتلف البيانات في الإنتاج.',
+    'principles.p3Title': 'اختبار ما قد يتعطل فعلياً في الإنتاج',
+    'principles.p3Desc': 'اختبارات Playwright الشاملة واختبارات الوحدة تضمن أن كل تحديث يُسلَّم بدليل عملي لا بالتخمين.',
+    'term.titlePre': 'اختر ما تريد',
+    'term.titleAccent': 'استعراضه.',
+    'term.sub': 'جرّب أوامر projects أو whoami أو stack أو certs أو help للوصول السريع لأي تفصيلة.',
     'work.title': 'أعمال مختارة',
     'work.sub': 'أنظمة ذكاء اصطناعي، متجر إلكتروني تجاري حي، أنظمة SaaS لحظية، وأدوات هندسية تفاعلية.',
     'work.allBtn': 'كل المشاريع',
     'whoami.titlePre': 'انضباط هندسي وسرعة تنفيذ،',
-    'whoami.titleAccent': 'في شخص واحد.',
-    'whoami.p1': 'أنا مروان الصاوي، خريج هندسة برمجيات من الأكاديمية العربية (AASTMT - القرية الذكية) ومتدرب Full-Stack سابق في Klenka IT Solutions بتكريم من إدارة الموارد البشرية لأدائي في مشاريع React وNode.js وPostgreSQL.',
-    'whoami.p2': 'سواء في قيادة فريق من 6 مهندسين لبناء منصة Auto-Care AI أو تطوير تجربة طلبات ثنائية اللغة لمطعم تجاري حي، تركيزي دايمًا على كود نظيف قابل للتوسع واختبار الحالات الحرجة.',
-    'whoami.cta': 'طريقة شغلي',
+    'whoami.titleAccent': 'في مهندس واحد.',
+    'whoami.p1': 'أنا مروان الصاوي، خريج هندسة البرمجيات من الأكاديمية العربية للعلوم والتكنولوجيا (AASTMT — القرية الذكية، الجيزة) ومتدرب Full-Stack سابق في Klenka IT Solutions، حيث نلت تكريماً من إدارة الموارد البشرية لأدائي في ميزات React وNode.js وPostgreSQL.',
+    'whoami.p2': 'سواء في قيادة فريق من 6 مهندسين لبناء منصة Auto-Care AI بتشخيص Gemini الذكي، أو تطوير تجربة طلبات ثنائية اللغة لمطعم تجاري حي، أركّز دائماً على كود نظيف واختبار الحالات الحرجة وسهولة التوسع بعد التسليم.',
+    'whoami.cta': 'منهجية عملي',
     'whoami.ctaExp': 'الخبرات و8 شهادات',
-    'cta.titlePre': 'بتبني تطبيق ويب أو ميزة ذكاء اصطناعي؟',
-    'cta.titleAccent': 'خلينا نطلّعها صح.',
-    'cta.copy': 'متاح لمشاريع Full-Stack TypeScript، متاجر Next.js، أنظمة SaaS، ودمج Google Gemini AI.',
+    'cta.titlePre': 'تبني تطبيق ويب أو منتج ذكاء اصطناعي؟',
+    'cta.titleAccent': 'لنطلقه بأعلى جودة.',
+    'cta.copy': 'متاح لمشاريع Full-Stack TypeScript، ومتاجر Next.js، وأنظمة SaaS، ودمج Google Gemini AI.',
     'cta.btnStart': 'ابدأ محادثة',
     'cta.upworkBtn': 'راسلني على Upwork',
     'about.h1Pre': 'عمق هندسي،',
     'about.h1Accent': 'ونتائج مثبتة.',
-    'about.story1': 'أنا مروان الصاوي، مهندس برمجيات خريج الأكاديمية العربية للعلوم والتكنولوجيا (AASTMT، القرية الذكية، الجيزة). أبني تطبيقات ويب متكاملة، وأنظمة وقت حقيقي، وميزات ذكاء اصطناعي باستخدام React وNext.js وTypeScript وNode.js وPostgreSQL.',
-    'about.story2': 'في Klenka IT Solutions عملت داخل كود فعلي بـ React.js وNode.js وPostgreSQL لتصميم الجداول وربط REST APIs وحل الأخطاء. وفي مشروع تخرجي Auto-Care AI قدت فريقًا من 6 طلاب وبنيت نحو 95% من المنصة بالكامل.',
+    'about.story1': 'أنا مروان الصاوي، مهندس برمجيات خريج الأكاديمية العربية للعلوم والتكنولوجيا (AASTMT، القرية الذكية، الجيزة). أبني تطبيقات ويب متكاملة، وأنظمة لحظية، وميزات ذكاء اصطناعي باستخدام React وNext.js وTypeScript وNode.js وPostgreSQL.',
+    'about.story2': 'في Klenka IT Solutions عملت داخل كود إنتاجي بـ React.js وNode.js وPostgreSQL لتصميم الجداول وربط REST APIs ومعالجة الأخطاء وفق المتطلبات الرسمية. وفي مشروع تخرجي Auto-Care AI قدت فريقاً من 6 مهندسين وبنيت نحو 95% من المنصة بالكامل.',
     'about.d1Title': 'ذكاء اصطناعي وWebSockets',
-    'about.d1Desc': 'تحليل صور وصوت عبر Google Gemini في تقارير JSON منظمة مع تتبع لحظي عبر Socket.IO وأقفال Redis.',
+    'about.d1Desc': 'تحليل الصور والصوت عبر Google Gemini في تقارير JSON منظمة مع تتبع لحظي عبر Socket.IO وأقفال Redis.',
     'about.d2Title': 'متاجر إلكترونية حية',
-    'about.d2Desc': 'تجارب طلب أونلاين ثنائية اللغة عربي/إنجليزي بـ Next.js مربوطة بـ REST APIs للفروع ونقاط الولاء.',
+    'about.d2Desc': 'تجارب طلب أونلاين ثنائية اللغة (عربي/إنجليزي) بـ Next.js مربوطة بـ REST APIs للفروع ونقاط الولاء.',
     'about.d3Title': 'هندسة SaaS وMonorepo',
-    'about.d3Desc': 'مشاريع TypeScript Monorepo مع Prisma وPostgreSQL، آلات حالات صارمة، BullMQ، وDocker Compose.',
+    'about.d3Desc': 'مشاريع TypeScript Monorepo مع Prisma وPostgreSQL وقواعد حالات صارمة ومهام BullMQ وDocker Compose.',
     'about.d4Title': 'الاختبار الآلي والأمن السيبراني',
-    'about.d4Desc': 'اختبارات Playwright E2E، توثيق Argon2/JWT، وشهادات موثقة من ITI في أمن الشبكات والاختراق الأخلاقي.',
+    'about.d4Desc': 'اختبارات Playwright E2E، وتوثيق Argon2 وJWT، وشهادات موثقة من ITI في أمن الشبكات والاختراق الأخلاقي.',
     'projects.h1Pre': 'منتجات',
-    'projects.h1Accent': 'بنيتها وشغّلتها.',
-    'projects.sub': 'كل مشروع هنا مبني بهيكلة حقيقية أو مستخدم فعليًا أو مختبر آليًا. اضغط على أي بطاقة لتفاصيل دراسة الحالة.',
+    'projects.h1Accent': 'بنيتها وأطلقتها.',
+    'projects.sub': 'كل مشروع هنا مبني بهيكلة حقيقية أو يعمل في الإنتاج أو مختبر آلياً. اضغط على أي بطاقة لعرض دراسة الحالة كاملة.',
     'projects.fAll': 'الكل (4)',
-    'projects.fAi': 'ذكاء اصطناعي ووقت حقيقي',
+    'projects.fAi': 'ذكاء اصطناعي وأنظمة لحظية',
     'projects.fEcom': 'تجارة إلكترونية حية',
     'projects.fSaas': 'نظام SaaS متكامل',
     'projects.fTools': 'أداة هندسية',
     'exp.h1Pre': 'الخبرات، التعليم و',
     'exp.h1Accent': '8 شهادات موثقة.',
-    'contact.h1Pre': 'خلينا نبني حاجة',
-    'contact.h1Accent': 'تشتغل صح.',
-    'contact.sub': 'للشركات الناشئة وفرق الهندسة: لو محتاج تطبيق ويب، نظام SaaS، أو دمج Gemini AI بكود نظيف، ابعتلي.',
-    'contact.sendGmail': 'إرسال بالإيميل',
+    'contact.h1Pre': 'لنبني معاً منتجاً',
+    'contact.h1Accent': 'يعمل بكفاءة.',
+    'contact.sub': 'للشركات الناشئة والمؤسسين وفرق الهندسة: إذا كنت تحتاج تطبيق ويب أو نظام SaaS أو دمج Gemini AI بكود نظيف، يسعدني التواصل معك.',
+    'contact.sendGmail': 'إرسال عبر الإيميل',
     'contact.copyEmail': 'نسخ الإيميل',
-    'footer.status': 'متاح — فريلانس · دوام كامل · بناء MVP',
+    'footer.status': 'متاح للعمل — فريلانس · دوام كامل · بناء MVP',
   },
 };
 
@@ -766,6 +790,8 @@ document.addEventListener('DOMContentLoaded', () => {
 
     tmOfficialLink.href = item.url;
     tmOfficialLabel.textContent = isAr ? `زيارة موقع ${item.name} الرسمي` : `Visit ${item.name} official site`;
+    const tmCloseBtn = document.getElementById('tmCloseBtn');
+    if (tmCloseBtn) tmCloseBtn.textContent = isAr ? 'إغلاق' : 'close';
     techModal.hidden = false;
     document.body.style.overflow = 'hidden';
   }
@@ -938,15 +964,15 @@ document.addEventListener('DOMContentLoaded', () => {
     pmTitle.textContent = isAr ? p.titleAr : p.title;
     pmRole.textContent = isAr ? p.roleAr : p.role;
     pmDesc.textContent = isAr ? p.descriptionAr : p.description;
-    pmHighlights.innerHTML = p.highlights.map((h) => `<li>${h}</li>`).join('');
+    pmHighlights.innerHTML = (isAr && p.highlightsAr ? p.highlightsAr : p.highlights).map((h) => `<li>${h}</li>`).join('');
     pmTags.innerHTML = p.tags.map((t) => `<span>${t}</span>`).join('');
 
     const links = [];
     if (p.liveUrl) {
-      links.push(`<a class="btn btn-primary" href="${p.liveUrl}" target="_blank" rel="noopener noreferrer">live demo &nearr;</a>`);
+      links.push(`<a class="btn btn-primary" href="${p.liveUrl}" target="_blank" rel="noopener noreferrer">${isAr ? 'معاينة حية' : 'live demo'} &nearr;</a>`);
     }
     if (p.repo) {
-      links.push(`<a class="btn ${p.liveUrl ? 'btn-outline' : 'btn-primary'}" href="${p.repo}" target="_blank" rel="noopener noreferrer">GitHub repo &nearr;</a>`);
+      links.push(`<a class="btn ${p.liveUrl ? 'btn-outline' : 'btn-primary'}" href="${p.repo}" target="_blank" rel="noopener noreferrer">${isAr ? 'كود GitHub' : 'GitHub repo'} &nearr;</a>`);
     }
     pmLinks.innerHTML = links.join('');
     projectModal.hidden = false;
