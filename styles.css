@@ -876,7 +876,7 @@ html:not(.dark) .corner-frame {
 /* ── Profile Terminal Card + 6 Floating Rotated Pills ───────────────────── */
 .profile-card-wrap {
   position: relative;
-  padding-block: 1.5rem;
+  padding-block: 1.65rem 2.35rem;
 }
 
 .profile-card {
@@ -2398,6 +2398,12 @@ html.dark .tm-orb img.invert-dark {
 }
 
 /* ── Responsive Breakpoints ─────────────────────────────────────────────── */
+@media (max-width: 1140px) and (min-width: 1024px) {
+  .badge-pill {
+    display: none;
+  }
+}
+
 @media (max-width: 1023px) {
   .nav-links {
     display: none;
