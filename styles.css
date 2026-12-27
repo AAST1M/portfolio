@@ -27,7 +27,7 @@
   --shadow-glow: 0 20px 60px -24px rgba(29, 114, 83, 0.34);
   --font-sans: 'Inter', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
   --font-mono: 'JetBrains Mono', 'Cascadia Code', 'SFMono-Regular', ui-monospace, monospace;
-  --font-ar: 'Cairo', 'Inter', system-ui, sans-serif;
+  --font-ar: 'IBM Plex Sans Arabic', 'Inter', system-ui, sans-serif;
   --radius-sm: 8px;
   --radius-md: 12px;
   --radius-lg: 18px;
@@ -83,6 +83,8 @@ body {
 
 html[dir='rtl'] body {
   font-family: var(--font-ar);
+  font-size: 1.04rem;
+  line-height: 1.82;
 }
 
 h1, h2, h3, h4, code, pre, kbd, .font-mono {
@@ -93,14 +95,120 @@ h1, h2, h3, h4, code, pre, kbd, .font-mono {
 
 html[dir='rtl'] h1,
 html[dir='rtl'] h2,
-html[dir='rtl'] h3 {
+html[dir='rtl'] h3,
+html[dir='rtl'] h4 {
+  font-family: var(--font-ar);
+  font-feature-settings: normal;
+  letter-spacing: 0;
+  line-height: 1.38;
+}
+
+/* Override mono font & letter-spacing on all Arabic UI controls so letters stay connected and readable */
+html[dir='rtl'] .nav-name,
+html[dir='rtl'] .nav-role,
+html[dir='rtl'] .badge-pill,
+html[dir='rtl'] .nav-link,
+html[dir='rtl'] .mobile-link,
+html[dir='rtl'] .mobile-cmd-btn,
+html[dir='rtl'] .btn,
+html[dir='rtl'] .cap-chip,
+html[dir='rtl'] .metric-label,
+html[dir='rtl'] .filter-pill,
+html[dir='rtl'] .project-badge,
+html[dir='rtl'] .case-link,
+html[dir='rtl'] .pm-category,
+html[dir='rtl'] .pm-role,
+html[dir='rtl'] .pm-desc,
+html[dir='rtl'] .pm-highlights li,
+html[dir='rtl'] .tm-desc,
+html[dir='rtl'] .tm-proj-chip,
+html[dir='rtl'] .footer-status,
+html[dir='rtl'] .footer-links,
+html[dir='rtl'] .hero-subtitle,
+html[dir='rtl'] .section-sub,
+html[dir='rtl'] .narrative-p,
+html[dir='rtl'] .caps-lead,
+html[dir='rtl'] .caps-list li,
+html[dir='rtl'] .principle-card p,
+html[dir='rtl'] .domain-card p,
+html[dir='rtl'] .project-card-content p,
+html[dir='rtl'] .cta-copy,
+html[dir='rtl'] .about-story p {
   font-family: var(--font-ar);
   letter-spacing: 0;
-  line-height: 1.32;
+  text-transform: none;
+}
+
+html[dir='rtl'] .nav-name {
+  font-size: 1.02rem;
+}
+
+html[dir='rtl'] .nav-role {
+  font-size: 0.82rem;
+}
+
+html[dir='rtl'] .badge-pill {
+  font-size: 0.78rem;
+  padding: 0.28rem 0.75rem;
+}
+
+html[dir='rtl'] .nav-link {
+  font-size: 0.96rem;
+  font-weight: 500;
+}
+
+html[dir='rtl'] .btn {
+  font-size: 0.95rem;
+  font-weight: 600;
+}
+
+html[dir='rtl'] .cap-chip,
+html[dir='rtl'] .filter-pill,
+html[dir='rtl'] .project-badge,
+html[dir='rtl'] .pm-category {
+  font-size: 0.86rem;
+  font-weight: 600;
+}
+
+html[dir='rtl'] .metric-label {
+  font-size: 0.9rem;
+}
+
+html[dir='rtl'] .hero-subtitle,
+html[dir='rtl'] .caps-lead,
+html[dir='rtl'] .narrative-p,
+html[dir='rtl'] .about-story p,
+html[dir='rtl'] .cta-copy {
+  font-size: 1.08rem;
+  line-height: 1.88;
+}
+
+html[dir='rtl'] .section-sub,
+html[dir='rtl'] .caps-list li,
+html[dir='rtl'] .principle-card p,
+html[dir='rtl'] .domain-card p,
+html[dir='rtl'] .project-card-content p,
+html[dir='rtl'] .pm-desc,
+html[dir='rtl'] .pm-highlights li {
+  font-size: 0.98rem;
+  line-height: 1.82;
+}
+
+html[dir='rtl'] .pm-role,
+html[dir='rtl'] .case-link,
+html[dir='rtl'] .footer-status,
+html[dir='rtl'] .footer-links {
+  font-size: 0.9rem;
+}
+
+html[dir='rtl'] .typewriter-line {
+  font-family: var(--font-ar);
+  font-size: 0.98rem;
+  letter-spacing: 0;
 }
 
 html[dir='rtl'] .text-gradient {
-  padding-bottom: 0.12em;
+  padding-bottom: 0.14em;
 }
 
 a {
